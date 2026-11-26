@@ -8,17 +8,18 @@ const pages = [
     description: 'Documentação do aidaemon, um daemon de agente de IA pessoal de código aberto. Converse pelo Telegram, Slack ou Discord. Estenda com MCP e use qualquer LLM.',
     content: () => `
 <h1><span class="ai">AID</span>aemon</h1>
-<p class="lead">Um agente de IA pessoal que roda como daemon. Sempre ligado, sempre aprendendo. Converse pelo app do AIDaemon ou pelo Telegram, Slack e Discord, estenda com MCP e use o LLM que preferir.</p>
+<p class="lead">Um agente de IA pessoal que roda como daemon no seu próprio computador. Sempre ligado, sempre aprendendo. Converse pelo app do AIDaemon no desktop, na web, no terminal ou no celular, ou pelo Telegram, Slack e Discord; estenda-o com MCP; use o LLM que preferir.</p>
 
-${callout('success', 'Novo por aqui?', 'Comece pela <a href="/getting-started/build">Instalação</a>: baixe o app para macOS, Windows ou Linux e abra-o. Versão atual: <strong>0.21.0</strong>.')}
+${callout('success', 'Novo por aqui?', 'Comece pela <a href="/getting-started/build">Instalação</a>: baixe o app para macOS, Windows ou Linux e abra-o. Versão atual: <strong>__AIDAEMON_VERSION__</strong>.')}
 
-<p>O aidaemon é um agente de IA auto-hospedado, escrito em Rust, que roda como serviço em segundo plano na sua máquina. Ele se conecta ao ChatGPT, Anthropic, Gemini, xAI ou a qualquer provedor de LLM compatível com a OpenAI, conversa por meio do seu próprio app (desktop, web e terminal) e pelo Telegram, Slack ou Discord, e pode executar ferramentas, gerenciar a própria configuração, lembrar de fatos, navegar na web e criar subagentes — tudo de forma autônoma.</p>
+<p>O aidaemon é um agente de IA auto-hospedado, escrito em Rust, que roda como serviço em segundo plano na sua máquina. Ele se conecta ao ChatGPT, Anthropic, Gemini, xAI ou a qualquer provedor de LLM compatível com a OpenAI, conversa por meio do seu próprio app (desktop, web, terminal, iOS e Android) e pelo Telegram, Slack ou Discord, e pode executar ferramentas, gerenciar a própria configuração, lembrar de fatos, navegar na web e criar subagentes — tudo de forma autônoma.</p>
 
 <h2>Principais Recursos</h2>
 <ul>
-  <li><strong>O app do AIDaemon</strong> — um único app para desktop, web e terminal: respostas em streaming, leitura em voz alta, aprovações, configurações e uso. Veja <a href="/app">O App do AIDaemon</a></li>
+  <li><strong>O app do AIDaemon</strong> — um único app para desktop, web, terminal e celular: respostas em streaming, leitura em voz alta, aprovações, um terminal por conversa, configurações e uso. Veja <a href="/app">O App do AIDaemon</a></li>
+  <li><strong>Acesse de qualquer lugar</strong> — pareie um celular com um QR code; ele se conecta por um link peer-to-peer criptografado de ponta a ponta ou por um relay, sem túnel, porta aberta nem conta. Veja <a href="/app/gateway">Client Gateway &amp; Pareamento</a></li>
   <li><strong>Visualizações ao vivo</strong> — acompanhe o navegador do agente e assuma o controle quando ele precisar de um login</li>
-  <li><strong>Agentes de código</strong> — Claude Code, Codex, Antigravity e qualquer agente do Agent Client Protocol, no modo de permissão que você escolher</li>
+  <li><strong>Agentes de código em equipe</strong> — Claude Code, Codex, Antigravity e qualquer agente do Agent Client Protocol passam trabalho uns aos outros, entram na fila em vez de falhar e pausam quando o plano deles fica sem uso, cada um dentro do nível de permissão que você escolher</li>
   <li><strong>Arquitetura de daemon</strong> — roda como serviço systemd/launchd, sempre disponível</li>
   <li><strong>Multicanal</strong> — converse pelo Telegram, Slack ou Discord, com controle de acesso para vários usuários</li>
   <li><strong>Uso agêntico de ferramentas</strong> — raciocínio autônomo em várias etapas, com aprovações para efeitos colaterais</li>
@@ -41,14 +42,14 @@ ${callout('success', 'Novo por aqui?', 'Comece pela <a href="/getting-started/bu
   <li><strong>Metas + tarefas</strong> — divida trabalhos maiores em tarefas rastreáveis e mantenha o progresso andando</li>
   <li><strong>Monitoramento de saúde</strong> — sondas HTTP, TCP, de comando e de arquivo, com alertas</li>
   <li><strong>Skills dinâmicas</strong> — instale a partir de registros ou promova automaticamente procedimentos repetidos</li>
-  <li><strong>Autoatualizador</strong> — atualização automática a partir das versões do GitHub, com modos configuráveis</li>
+  <li><strong>Autoatualizador</strong> — instala somente versões assinadas com a chave do projeto, com modos configuráveis</li>
   <li><strong>Integração com Discord</strong> — comandos de barra, botões de aprovação interativos, suporte a vários bots</li>
   <li><strong>Aprovações de comandos</strong> — uma checagem de segurança do que cada comando faz decide se pergunta a você; os cartões são classificados como Safe, Medium, High ou Critical</li>
   <li><strong>Inteligência de pessoas</strong> — uma agenda de contatos pessoal que lembra aniversários, preferências e relacionamentos por você</li>
 </ul>
 
 <h2>Arquitetura em Resumo</h2>
-${codeBlock(`AIDaemon app ──┐  (desktop, web, terminal: Client Gateway, port 8788)
+${codeBlock(`AIDaemon app ──┐  (desktop, web, terminal, phone: Client Gateway on 8788, or over iroh)
 Telegram     ──┤
 Slack        ──┼──> Turn runner ──> Turn engine ──> Kernel (aidaemon-core)
 Discord      ──┘                                    │
@@ -87,13 +88,14 @@ Health: GET /health`, 'text', 'architecture')}
 <h1>Primeiros Passos</h1>
 <p class="lead">Baixe o app do AIDaemon, abra, conecte um modelo e comece a conversar. Não é preciso terminal no macOS nem no Windows.</p>
 
-<p>A versão atual é <strong>0.21.0</strong>.</p>
+<p>A versão atual é <strong>__AIDAEMON_VERSION__</strong>.</p>
 
 <h2>O que você precisa</h2>
 <ul>
   <li><strong>Um computador</strong> &mdash; um Mac (Apple silicon ou Intel), um PC com Windows ou Linux (x86_64 ou ARM64).</li>
   <li><strong>Um modelo</strong> &mdash; um plano do ChatGPT no qual você faz login, ou uma chave de API de um provedor como Anthropic, Google Gemini, OpenAI ou OpenRouter, ou um modelo rodando na sua própria máquina (Ollama, llama.cpp). O app encontra um que já esteja no seu computador, quando consegue.</li>
-  <li><strong>Opcional:</strong> um bot do Telegram, Slack ou Discord, se você também quiser falar com seu agente pelos apps de chat do celular. Você pode adicioná-lo depois.</li>
+  <li><strong>Opcional:</strong> um celular. Pareie-o pelo app desktop para usar o mesmo agente de qualquer lugar (o app Android ou o app web no navegador de qualquer celular).</li>
+  <li><strong>Opcional:</strong> um bot do Telegram, Slack ou Discord, se você também quiser falar com seu agente pelos seus apps de chat. Você pode adicioná-lo depois.</li>
 </ul>
 
 <h2>Passos</h2>
@@ -114,7 +116,7 @@ Health: GET /health`, 'text', 'architecture')}
 <h1>Instalar o AIDaemon</h1>
 <p class="lead">Escolha seu computador abaixo e siga os passos. Leva poucos minutos e, no macOS e no Windows, você nunca precisa de um terminal.</p>
 
-<p>Todos os downloads estão na <a href="https://github.com/davo20019/aidaemon/releases/latest" target="_blank" rel="noopener">página da última versão</a>. A versão atual é <strong>0.21.0</strong>.</p>
+<p>Todos os downloads estão na <a href="https://github.com/davo20019/aidaemon/releases/latest" target="_blank" rel="noopener">página da última versão</a>. A versão atual é <strong>__AIDAEMON_VERSION__</strong>.</p>
 
 <h2>macOS</h2>
 <p><strong>Primeiro, descubra qual Mac você tem:</strong> clique no menu Apple (o logotipo da maçã no canto superior esquerdo da tela) &rarr; <strong>Sobre Este Mac</strong>. Se a linha <strong>Chip</strong> disser <em>Apple M&hellip;</em>, você tem Apple silicon. Se aparecer uma linha <strong>Processador</strong> com <em>Intel</em>, você tem um Mac Intel.</p>
@@ -153,6 +155,14 @@ ${codeBlock(`curl -sSfL https://get.aidaemon.ai | bash`, 'bash')}
 ${codeBlock(`brew install davo20019/tap/aidaemon`, 'bash')}
 <p>Depois execute <code>aidaemon-app</code>.</p>
 
+<h2>Celular</h2>
+<p>Um celular nunca roda o assistente; ele se pareia com o que está no seu computador e o acessa de qualquer lugar.</p>
+<ul>
+  <li><strong>Android:</strong> instale o <a href="https://github.com/davo20019/aidaemon/releases/latest/download/aidaemon-android.apk"><code>aidaemon-android.apk</code></a> da última versão.</li>
+  <li><strong>Qualquer celular:</strong> o app web funciona no navegador do celular, sem nada para instalar.</li>
+</ul>
+<p>Depois, no app desktop, abra <strong>Settings &rarr; Paired devices &rarr; Pair a phone</strong> e escaneie o QR code com a câmera do celular. Veja <a href="/app/gateway">Client Gateway &amp; Pareamento</a>.</p>
+
 <h2>O que acontece em seguida</h2>
 <p>Na primeira vez que o app abre, ele inicia o assistente neste computador (agora e a cada login, sem precisar de senha de administrador) e ajuda você a conectar um modelo. Veja <a href="/getting-started/wizard">Primeira execução</a>.</p>
 
@@ -170,17 +180,18 @@ cargo build --release`, 'bash')}
 <p>O binário fica em <code>./target/release/aidaemon</code>. Os recursos padrão são <code>discord</code>, <code>slack</code>, <code>encryption</code>, <code>browser</code>, <code>terminal-bridge</code>, <code>otel</code> e <code>execution-docker</code>. Os recursos opcionais incluem <code>computer_use</code> e <code>computer_use-macos</code> (operam apps nativos do macOS) e <code>sdk-memory</code>. O próprio app fica em <code>clients/app</code> e é compilado separadamente.</p>
 
 <h3>Rodando em um servidor</h3>
-<p>Em um servidor, execute <code>aidaemon</code> sem configuração, na pasta que guardará a configuração: <code>~/.aidaemon</code>, a pasta que o <code>aidaemon service install</code> usa. Ele imprime um link e um código de uso único. Acesse a porta <code>8788</code> da máquina por um túnel SSH ou pelo seu próprio túnel HTTPS, abra o link no seu notebook ou celular e conclua a configuração por lá (o código pareia somente o primeiro dispositivo):</p>
+<p>Por SSH, execute <code>aidaemon setup</code> para conectar um modelo, depois <code>aidaemon service install</code> para mantê-lo rodando e <code>aidaemon pair</code> para um QR code: seu celular e seu notebook passam a se conectar pelo relay criptografado, sem túnel nem porta aberta.</p>
+<p>Para configurá-lo por um navegador, execute <code>aidaemon</code> sem configuração, na pasta que guardará a configuração: <code>~/.aidaemon</code>, a pasta que o <code>aidaemon service install</code> usa. Ele imprime um link e um código de uso único. Acesse a porta <code>8788</code> da máquina por um túnel SSH ou pelo seu próprio túnel HTTPS, abra o link no seu notebook ou celular e conclua a configuração por lá (o código pareia somente o primeiro dispositivo):</p>
 ${codeBlock(`# on the server
 mkdir -p ~/.aidaemon && cd ~/.aidaemon && aidaemon
 
 # on your laptop
 ssh -L 8788:127.0.0.1:8788 you@your-server
 # then open the printed link in your browser`, 'bash')}
-<p>Prefere um terminal? Execute <code>aidaemon setup</code> nessa pasta para conectar o modelo ali mesmo. Para manter o daemon rodando, veja <a href="/service-install">Executar como serviço</a>. Para acessar o app de outros dispositivos sem SSH, veja <a href="/app/gateway">Client Gateway &amp; pareamento</a>.</p>
+<p>O túnel só é necessário até a configuração terminar. Para manter o daemon rodando, veja <a href="/service-install">Executar como serviço</a>; para acessá-lo de outros dispositivos, veja <a href="/app/gateway">Client Gateway &amp; pareamento</a>.</p>
 
 <h3>Verificar um download</h3>
-<p>Todo arquivo de versão tem um arquivo <code>.sha256</code> correspondente na página da versão. O instalador de uma linha faz essa verificação por você.</p>
+<p>Todo arquivo de versão tem um checksum <code>.sha256</code> correspondente e uma assinatura <code>.sig</code> feita com a chave de release ed25519 do projeto (<code>scripts/release-signing-key.pub.pem</code> no repositório). O instalador de uma linha verifica os dois, e o <a href="/updates">autoatualizador</a> recusa uma versão sem assinatura ou assinada com outra chave.</p>
 `
   },
   {
@@ -224,21 +235,24 @@ ssh -L 8788:127.0.0.1:8788 you@your-server
 <p>Estas são apenas as escolhas iniciais; o app oferece o que a sua conta realmente lista. Veja <a href="/providers">Provedores</a> para a configuração que cada um grava.</p>
 ${callout('info', 'llama.cpp e a porta 8080', 'O <code>llama-server</code> e a verificação de saúde do daemon usam a porta 8080 por padrão. Inicie um deles em outra porta (<code>llama-server --port 8081</code>, ou <code>[daemon] health_port</code>) e informe o endereço do llama.cpp no formulário dele.')}
 
-<h2>3. Sua primeira conversa</h2>
-<p>Em seguida vem uma etapa opcional, <strong>Reach it from your phone</strong>: conecte um bot do Telegram, Slack ou Discord pelo token dele (a etapa termina quando sua primeira mensagem ali for respondida), ou toque em <strong>Not now</strong>. Então sua primeira conversa se abre. A saudação diz o que o agente faz por conta própria, sobre o que ele pergunta primeiro e oferece prompts para tocar. Para falar com seu agente pelo Telegram, Slack ou Discord mais tarde, use <strong>Settings &rarr; Reach it from your phone</strong>: conecte um bot pelo token dele, e essa etapa termina quando sua primeira mensagem ali for respondida.</p>
+<h2>3. Seu celular</h2>
+<p>Em seguida, <strong>Use AIDaemon from your phone?</strong> mostra um QR code: escaneie-o com a câmera do celular para abrir o app (ou o app web) no celular, já pareado, ou toque em <strong>Skip for now</strong>. Você pode parear depois em Settings &rarr; Paired devices &rarr; Pair a phone.</p>
+
+<h2>4. Sua primeira conversa</h2>
+<p>Em seguida vem uma etapa opcional, <strong>Reach it from your phone</strong>: conecte um bot do Telegram, Slack ou Discord pelo token dele e depois envie ao bot o código de reivindicação que a tela mostra (<code>/claim XXXX-XXXX-XXXX</code>), para que ele saiba que você é o proprietário (a etapa termina quando sua primeira mensagem ali for respondida), ou toque em <strong>Not now</strong>. Então sua primeira conversa se abre. A saudação diz o que o agente faz por conta própria, sobre o que ele pergunta primeiro e oferece prompts para tocar. Para falar com seu agente pelo Telegram, Slack ou Discord mais tarde, use <strong>Settings &rarr; Reach it from your phone</strong>: conecte um bot pelo token dele, e essa etapa termina quando sua primeira mensagem ali for respondida.</p>
 
 <h2>Configuração pelo terminal</h2>
-<p>Sem um <code>config.toml</code> na sua pasta (a pasta de onde é iniciado), o <code>aidaemon</code> roda em <em>modo de configuração</em>: o Client Gateway no endereço loopback de sempre (porta 8788), sem nenhum agente por trás, além de um link e um código de uso único para um dispositivo em outro lugar. O primeiro dispositivo a resgatá-lo se torna o dispositivo proprietário. O <code>aidaemon setup</code> faz a etapa do modelo no terminal. O antigo assistente de configuração interativo não existe mais; o <code>aidaemon setup low-latency</code> continua igual. Um segundo daemon na mesma máquina pode usar outra porta de configuração com <code>AIDAEMON_GATEWAY_PORT</code>.</p>
+<p>O daemon lê a configuração de <code>$AIDAEMON_HOME</code> quando definido, depois de <code>~/.aidaemon</code> quando ela contém um <code>config.toml</code> e, por fim, da pasta de onde é iniciado. Sem um <code>config.toml</code> ali, o <code>aidaemon</code> roda em <em>modo de configuração</em>: o Client Gateway no endereço loopback de sempre (porta 8788), sem nenhum agente por trás, além de um link e um código de uso único para um dispositivo em outro lugar. O primeiro dispositivo a resgatá-lo se torna o dispositivo proprietário. O <code>aidaemon setup</code> faz a etapa do modelo no terminal. O antigo assistente de configuração interativo não existe mais; o <code>aidaemon setup low-latency</code> continua igual. Um segundo daemon na mesma máquina pode usar outra porta de configuração com <code>AIDAEMON_GATEWAY_PORT</code>.</p>
 `
   },
   {
     slug: '/app',
     section: 'App',
     title: 'O App do AIDaemon',
-    description: 'O app do AIDaemon para desktop, web e terminal: chat, aprovações, visualizações ao vivo do navegador do agente, arquivos de projeto, leitura em voz alta, configurações e uso.',
+    description: 'O app do AIDaemon para desktop, web, terminal e celular: chat, aprovações, agentes de código, visualizações ao vivo, um terminal por conversa, arquivos de projeto, configurações e uso.',
     content: () => `
 <h1>O App do AIDaemon</h1>
-<p class="lead">Um único app para desktop, web e terminal: converse com seu agente, responda às aprovações dele, acompanhe o trabalho e altere as configurações.</p>
+<p class="lead">Um único app para desktop, web, terminal e o seu celular: converse com seu agente, responda às aprovações dele, acompanhe o trabalho e altere as configurações.</p>
 
 <h2>Abrindo o app</h2>
 <table class="config-table">
@@ -247,7 +261,8 @@ ${callout('info', 'llama.cpp e a porta 8080', 'O <code>llama-server</code> e a v
 <tr><td>Janela do desktop</td><td>Abra o AIDaemon (macOS, Windows) ou execute <code>aidaemon-app</code> (Linux). Depois de configurado, <code>aidaemon app</code> executado a partir de <code>~/.aidaemon</code> também funciona.</td></tr>
 <tr><td>Terminal</td><td><code>aidaemon-app --tui</code>, ou <code>aidaemon tui</code> executado a partir de <code>~/.aidaemon</code></td></tr>
 <tr><td>Navegador nesta máquina</td><td><code>aidaemon web</code> (executado a partir de <code>~/.aidaemon</code>) abre a versão web e a pareia (confirme no terminal)</td></tr>
-<tr><td>Celular ou outro computador</td><td>Pareie-o e depois abra o endereço do gateway. Veja <a href="/app/gateway">Client Gateway &amp; pareamento</a>.</td></tr>
+<tr><td>Celular</td><td>O app Android (<code>aidaemon-android.apk</code> na página da versão) ou o app web no navegador de qualquer celular. Pareie-o pelo app desktop: Settings &rarr; Paired devices &rarr; <strong>Pair a phone</strong>. Veja <a href="/app/gateway">Client Gateway &amp; pareamento</a>.</td></tr>
+<tr><td>Outro computador</td><td>Abra no navegador dele um link de pareamento do <code>aidaemon pair</code> ou do <code>/pair_device</code>.</td></tr>
 </tbody>
 </table>
 <p>O app conversa com o daemon por meio do <a href="/app/gateway">Client Gateway</a>. Os downloads e o instalador o configuram para você; com o gateway desligado, o app explica como ligá-lo.</p>
@@ -262,16 +277,25 @@ ${callout('info', 'llama.cpp e a porta 8080', 'O <code>llama-server</code> e a v
   <li><strong>Archive</strong> &mdash; arquive ou restaure uma conversa pelo menu dela. As arquivadas ficam em Archived, no filtro da barra lateral, e a busca também as procura. Escrever em um chat arquivado o restaura.</li>
   <li><strong>Pull to refresh</strong> &mdash; puxe uma lista para baixo além do topo ou, no desktop, pressione Cmd/Ctrl+R. Ao voltar depois de 30 segundos ou mais fora, o app se atualiza sozinho.</li>
   <li><strong>As etapas sobrevivem a uma reconexão</strong> &mdash; reconectar durante um turno mostra o que cada etapa recebeu e o que devolveu.</li>
+  <li><strong>Mensagens enviadas enquanto um trabalho roda</strong> aguardam em "Waiting to send", onde você pode editá-las ou removê-las, ou tocar em <strong>Send now</strong> para entregar uma ao trabalho em andamento na próxima etapa dele.</li>
+  <li><strong>Modelo e esforço por conversa</strong> &mdash; escolha Auto ou um modelo que você fixar, e esforço Auto, Low, Medium ou High. Uma conversa de código pode ser configurada para um agente de código em vez de um modelo.</li>
+</ul>
+
+<h2>Detalhes da conversa</h2>
+<p>O painel de detalhes de uma conversa tem as abas <strong>Changes</strong>, <strong>Files</strong>, <strong>Agents</strong>, <strong>Steps</strong>, <strong>Terminal</strong> e <strong>Browser</strong>.</p>
+<ul>
+  <li><strong>Terminal</strong> &mdash; o shell da própria conversa no computador do daemon, iniciado na pasta do projeto dela com um ambiente limpo e mantido rodando, com End e Restart. O agente pode lê-lo (<code>shared_terminal</code>) e digitar uma linha nele somente depois que você permitir aquele texto exato. Só um dispositivo que pode responder a todas as aprovações consegue abrir um; <code>[shells]</code> os desliga.</li>
+  <li><strong>Browser</strong> &mdash; o navegador ao vivo do agente, encaixado no painel (veja abaixo).</li>
 </ul>
 
 <h2>Teclado</h2>
-<p>O app prioriza o teclado: <kbd>Esc</kbd> interrompe o trabalho da sessão, <kbd>y</kbd>/<kbd>s</kbd>/<kbd>a</kbd>/<kbd>n</kbd> respondem a um cartão de aprovação depois que ele ficou na tela tempo suficiente para ser lido, e uma única paleta (<kbd>Ctrl/Cmd+K</kbd>) reúne sessões e comandos. A linha de status sempre diz se o daemon está conectado, reconectando, parado ou se desconectou o dispositivo.</p>
+<p>O app prioriza o teclado: <kbd>Esc</kbd> interrompe o trabalho da sessão, <kbd>y</kbd>/<kbd>s</kbd>/<kbd>a</kbd>/<kbd>n</kbd> respondem a um cartão de aprovação depois que ele ficou um segundo na tela, e uma única paleta (<kbd>Ctrl/Cmd+K</kbd>) reúne sessões e comandos. A linha de status sempre diz se o daemon está conectado, reconectando, parado ou se desconectou o dispositivo.</p>
 
 <h2>Aprovações</h2>
-<p>Todo cartão de aprovação de qualquer chat pode ser respondido pelo app; a primeira resposta vale, e o cartão no chat passa a dizer quem respondeu. O primeiro cartão em cada dispositivo explica sobre o que o agente pergunta e o que cada resposta faz.</p>
+<p>Todo cartão de aprovação de qualquer chat pode ser respondido pelo app; a primeira resposta vale, e o cartão no chat passa a dizer quem respondeu. O primeiro cartão em cada dispositivo explica sobre o que o agente pergunta e o que cada resposta faz. Os botões Allow se armam um segundo depois que um cartão aparece, e de novo sempre que um cartão se move para baixo do ponteiro, para que um clique destinado a outro lugar não possa aprová-lo.</p>
 
 <h2>Visualizações ao vivo: acompanhe e assuma o controle</h2>
-<p>O cabeçalho de uma conversa abre uma visualização ao vivo do navegador do agente: acompanhe o trabalho dele, assuma o controle e devolva-o. No celular funciona como um navegador (toque para clicar, arraste para rolar, pince para dar zoom, digite com o teclado do celular); com mouse e teclado funciona como uma janela de área de trabalho remota. Quando o agente precisa de você (um login, um captcha), ele passa a aba para você com um cartão de assumir controle em todos os canais (Open the live view, Done, Not now). Você mesmo digita o login; o agente nunca o vê.</p>
+<p>A aba Browser da conversa mostra uma visualização ao vivo do navegador do agente: acompanhe o trabalho dele, assuma o controle e devolva-o. No celular funciona como um navegador (toque para clicar, arraste para rolar, pince para dar zoom, digite com o teclado do celular); com mouse e teclado funciona como uma janela de área de trabalho remota. Quando o agente precisa de você (um login, um captcha), ele passa a aba para você com um cartão de assumir controle em todos os canais (Open the live view, Done, Not now). Você mesmo digita o login; o agente nunca o vê.</p>
 <p>Com <code>[surfaces] desktop = true</code> (desligado por padrão, macOS com computer use), as telas deste computador podem ser observadas e controladas da mesma forma, e o <code>aidaemon share-screen</code> pareia outro computador uma única vez e compartilha a tela principal dele. Veja <a href="/configuration">Configuração &rarr; [surfaces]</a>.</p>
 
 <h2>Projetos e arquivos</h2>
@@ -279,11 +303,17 @@ ${callout('info', 'llama.cpp e a porta 8080', 'O <code>llama-server</code> e a v
 <p>Uma conversa em um projeto guarda o que aprende nas notas do próprio projeto, em <code>~/.aidaemon/projects/&lt;project-id&gt;/memory/</code>, separadas da sua memória pessoal. Ela também recebe as skills do próprio repositório (<code>.agents/skills</code>, <code>.claude/skills</code>) e pode iniciar os servidores MCP que o <code>.mcp.json</code> dele declara, cada um somente depois que você aprova o comando exato. O seu <code>~/.aidaemon/AGENTS.md</code> é carregado como o arquivo de instruções mais abrangente de todo projeto.</p>
 
 <h2>Agentes de código</h2>
-<p>Cada agente de código roda em um modo de permissão que você escolhe por agente em Settings, e Settings mostra se cada um pode trabalhar agora. Veja <a href="/tools/cli-agents">Delegação a Agentes de CLI</a>.</p>
+<p>As execuções dos agentes de código aparecem acima do compositor e na transcrição, sob a resposta que as iniciou: o que cada uma está fazendo, o tempo decorrido e Stop enquanto roda, depois como terminou e quais arquivos alterou. As execuções iniciadas por um mesmo pedido aparecem como um único trabalho ("2 agents working together &middot; 1 done"), com Stop all. A visão de cada execução resume o trabalho concluído em uma linha ("Changed 3 files &middot; read 6 files &middot; ran 2 commands"), e cada arquivo alterado abre o diff dele.</p>
+<p>A aba <strong>Agents</strong> lista as sessões de agente da conversa pelo nome que você der a elas. Cada uma é uma participante com a própria thread: um agente que terminou recebe uma continuação na própria sessão, e o compositor pode se dirigir a um deles, até com uma nota enquanto ele ainda trabalha. Um agente cujo plano ficou sem uso mostra "out of usage until &hellip;" e depois <strong>Continue</strong> quando o uso é renovado. A lista de conversas mostra o nome do agente de código para o qual a conversa está configurada.</p>
+<p>Cada agente roda dentro do nível de permissão que você escolhe em Settings. Veja <a href="/tools/cli-agents">Delegação a Agentes de CLI</a>.</p>
 
 <h2>Settings</h2>
-<p>A página Settings (desktop, web e terminal) mostra todas as configurações que o <code>config.toml</code> contém ou documenta, por tabela, com seu valor ou padrão, se alterá-la pede confirmação e se ela entra em vigor com um reload ou uma reinicialização. Edite as configurações no próprio lugar, guarde segredos no chaveiro, troque de provedor e adicione failovers, gerencie servidores MCP e bots, e use Reload ou Restart. Alterações sensíveis à segurança (segredos, <code>base_url</code>, usuários permitidos, o gateway, comandos de MCP e de agentes de CLI) aguardam sua aprovação como qualquer cartão.</p>
+<p>Settings, Automations, Memory e System compartilham uma única barra de navegação; no celular, Settings é a engrenagem no cabeçalho da gaveta. A página Settings (desktop, web e terminal) mostra todas as configurações que o <code>config.toml</code> contém ou documenta, por tabela, com seu valor ou padrão, se alterá-la pede confirmação e se ela entra em vigor com um reload ou uma reinicialização. Edite as configurações no próprio lugar, guarde segredos no chaveiro, troque de provedor e adicione failovers, gerencie servidores MCP e bots, e use Reload ou Restart. Alterações sensíveis à segurança (segredos, <code>base_url</code>, usuários permitidos, o gateway, comandos de MCP e de agentes de CLI) aguardam sua aprovação como qualquer cartão.</p>
 <p>Settings também mostra <strong>o que cada conta usou e o que ainda tem</strong>: os limites de 5 horas e semanais de um plano do ChatGPT e o saldo de uma chave do OpenRouter, cada um com um medidor e a sua renovação.</p>
+<p><strong>AIDaemon permissions</strong> define o único nível de permissão dele: Read only, Standard ou Full access (<code>[authority] owner_default</code>; <code>/trustall</code> liga e desliga o Full access). É o máximo que o AIDaemon, os subagentes dele e todo agente de código podem fazer. Aumentá-lo por um app ou um chat exige uma aprovação de um dispositivo pareado; reduzi-lo é imediato.</p>
+
+<h2>Página System</h2>
+<p>A página System lista as versões do daemon e deste app, o modelo e seus fallbacks, como o app acessa o daemon (este computador, peer-to-peer direto ou via relay, ou um túnel), o uso de tokens, as tarefas em segundo plano, as verificações de saúde, os bots de chat, os dispositivos pareados e cada Node com seu tipo, firmware e se está online.</p>
 
 <h2>Automações</h2>
 <p>Os agendamentos podem nomear um fuso horário IANA ("todo dia útil às 8h Europe/Madrid") e seguem o horário de verão dele. Os cartões de automação mostram o fuso do agendamento e as execuções no seu horário; uma execução perdida enquanto o daemon estava desligado aparece como Missed. Veja <a href="/scheduler">Tarefas Agendadas</a>.</p>
@@ -293,10 +323,10 @@ ${callout('info', 'llama.cpp e a porta 8080', 'O <code>llama-server</code> e a v
     slug: '/app/gateway',
     section: 'App',
     title: 'Client Gateway & Pareamento',
-    description: 'O Client Gateway atende o app do AIDaemon e os dispositivos pareados: chaves de configuração, comandos, pareamento, túneis e o protocolo do cliente.',
+    description: 'O Client Gateway atende o app do AIDaemon e os dispositivos pareados: pareamento de um celular, acesso remoto por iroh sem túnel, chaves de configuração, comandos e o protocolo do cliente.',
     content: () => `
 <h1>Client Gateway &amp; Pareamento</h1>
-<p class="lead">O Client Gateway serve o AIDaemon Client Protocol para seus próprios apps e dispositivos pareados. Ele escuta somente em loopback; os outros dispositivos o acessam por um túnel.</p>
+<p class="lead">O Client Gateway serve o AIDaemon Client Protocol para seus próprios apps e dispositivos pareados. Ele escuta somente em loopback; celulares e outros computadores o acessam por um link peer-to-peer criptografado de ponta a ponta, sem túnel, porta aberta nem conta.</p>
 
 <h2>Ligando</h2>
 <p>Os downloads do macOS e do Windows e a configuração da primeira execução o ligam para você. Manualmente:</p>
@@ -319,27 +349,45 @@ ${configTable([
   ['app_dir', 'string', 'null', 'Diretório da versão web do app, servido em <code>/client/v1/next/</code>. O instalador a coloca em <code>~/.aidaemon/app-web</code>. Vazio: essa versão instalada é servida quando presente.'],
 ])}
 
+<h3>[client_gateway.remote]</h3>
+${configTable([
+  ['enabled', 'bool', 'true', 'Acesso remoto por iroh, ligado sempre que o gateway estiver'],
+  ['relays', 'array', '[]', 'As URLs dos seus próprios <code>iroh-relay</code>. Vazio: o relay do projeto, <code>relay.aidaemon.ai</code>, e a busca de endereço dele'],
+  ['web_app', 'string', '"https://app.aidaemon.ai"', 'De onde um celular sem o app pareia a partir de um QR code: o app web do projeto ou a sua própria cópia da versão web; <code>""</code> para links que abrem somente o app'],
+])}
+
 <h2>Endpoints</h2>
 <ul>
   <li><code>/client/v1/ws</code> &mdash; WebSocket</li>
   <li><code>POST /client/v1/commands</code> e long-poll <code>GET /client/v1/events</code></li>
   <li><code>/client/v1/next/</code> &mdash; o app web (<code>/client/v1/app</code> redireciona para lá)</li>
 </ul>
-<p>O protocolo de cliente atual é o <strong>1.39</strong>. Os clientes retomam do último evento sem perdas nem duplicatas.</p>
+<p>O protocolo de cliente atual é o <strong>1.58</strong>. Os clientes retomam do último evento sem perdas nem duplicatas. O login por desafio nomeia o daemon a que se destina (1.51), então apps anteriores à 0.23.0 precisam de uma atualização antes de fazer login por desafio a partir de outro dispositivo.</p>
 
 <h2>O token local</h2>
 <p>Os apps na mesma máquina fazem login com o token local salvo em <code>~/.aidaemon/client-token</code> (somente para o proprietário), gerado no primeiro uso. O <code>aidaemon client-token</code> gera um novo e o salva ali (o token antigo para de funcionar de imediato); adicione <code>--print</code> para imprimi-lo para scripts. Execute <code>aidaemon client-token</code>, <code>aidaemon pair</code> e <code>aidaemon web</code> a partir de <code>~/.aidaemon</code>, a pasta do daemon.</p>
 
 <h2>Pareando celulares e navegadores</h2>
+<p>O jeito mais rápido: no app desktop, abra <strong>Settings &rarr; Paired devices &rarr; Pair a phone</strong>. Ele mostra um QR code para a câmera do celular, um botão <strong>Send to my phone</strong> (o menu de compartilhamento do sistema) e <strong>Copy link</strong>; você aprova o celular ali mesmo. Ou:</p>
 <ol>
-  <li>Envie <code>/pair_device</code> em um chat, ou execute <code>aidaemon pair</code> em um terminal a partir de <code>~/.aidaemon</code> (ele mostra um QR code). Isso gera um código de uso único válido por dez minutos.</li>
-  <li>Abra o link no dispositivo. Ele resgata o código com a própria chave.</li>
-  <li>Confirme nesse chat ou terminal.</li>
+  <li>Envie <code>/pair_device</code> em um chat, ou execute <code>aidaemon pair</code> em um terminal (ele mostra um QR code). Isso gera um código de uso único válido por dez minutos.</li>
+  <li>Abra o link no dispositivo e toque em <strong>Open AIDaemon</strong>. O link abre a página de pareamento do seu próprio daemon (<code>/client/v1/pair</code>), que entrega o pareamento ao app (ou à página dele na loja), ou então pareia aquele navegador. Os dados do pareamento vão depois do <code>#</code>, que os navegadores nunca enviam a um servidor. Colar o link no app também funciona.</li>
+  <li>Confirme nesse chat ou terminal. Os links de pareamento sempre pedem sua confirmação e nomeiam o daemon.</li>
 </ol>
-<p>Cada dispositivo pareado recebe tokens de curta duração com os seus escopos (observar, conversar, aprovar e controlar, para as visualizações ao vivo). <code>/devices</code> lista os dispositivos e <code>/revoke_device &lt;id&gt;</code> encerra de imediato os tokens e as conexões abertas de um dispositivo.</p>
+<p>Um celular sem o app abre o app web em <code>https://app.aidaemon.ai</code> (ou no seu <code>web_app</code>), já pareado, e acessa o seu daemon pela chave dele através do relay. O celular guarda a própria chave no chaveiro do iOS ou no armazenamento privado do app no Android. Um app que o daemon recusou, ou que não o alcança há dois minutos, oferece <strong>Pair again</strong>.</p>
+<p>Cada dispositivo pareado recebe tokens de curta duração com os seus escopos (observar, conversar, aprovar e controlar, para as visualizações ao vivo). <code>/devices</code> lista os dispositivos e <code>/revoke_device &lt;id&gt;</code> encerra de imediato os tokens, as conexões abertas e os links de arquivos de um dispositivo. Um dispositivo pareado não pode parear nem desparear dispositivos por conta própria.</p>
 
-<h2>Acessando de outros dispositivos</h2>
-<p>O gateway escuta apenas em loopback. Deixe o próprio daemon rodar o túnel:</p>
+<h2>Acesso remoto por iroh</h2>
+<p>O acesso remoto fica ligado sempre que o Client Gateway estiver. O daemon mantém uma chave própria (<code>~/.aidaemon/remote-key</code>), e os links de pareamento e os QR codes carregam o endereço dele. O app se conecta direto ao seu computador quando a rede permite e, caso contrário, por um relay: o <code>relay.aidaemon.ai</code> do projeto por padrão, ou os seus próprios servidores <code>iroh-relay</code> em <code>relays</code>. O tráfego é criptografado de ponta a ponta, então um relay vê o endereço do seu computador, mas nunca o que ele diz.</p>
+<ul>
+  <li>Por esse caminho, um dispositivo só pode parear e fazer login até ter uma sessão, uma sessão só funciona a partir do dispositivo que fez login para ela, e o token local do proprietário é recusado.</li>
+  <li>Imagens e arquivos, visualizações ao vivo, terminais de conversa e o <code>aidaemon share-screen</code> também funcionam por ele, através de uma ponte local no app.</li>
+  <li>No relay do projeto, o daemon publica em <code>dns.aidaemon.ai</code> em qual relay está (somente a URL do relay, assinada com a chave dele, nunca um endereço IP), para que um app cujo relay salvo ficou desatualizado ainda o encontre. Relays auto-hospedados não usam nenhum dos dois.</li>
+  <li><code>[client_gateway.remote] enabled = false</code> o desliga. Os servidores de relay e de busca do projeto são configurados como em <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a>.</li>
+</ul>
+
+<h2>Túneis (opcional)</h2>
+<p>Você não precisa de um túnel para acessar o AIDaemon. Use um somente se quiser o gateway em um endereço próprio. Deixe o próprio daemon rodar o túnel:</p>
 ${codeBlock(`[exposure.client_gateway]
 adapter = "tailscale"        # private to your tailnet; mode = "funnel" makes it public`, 'toml', 'config.toml')}
 <p>Adaptadores: <code>tailscale</code> (<code>serve</code> ou <code>funnel</code>), <code>cloudflare</code> (<code>named</code>, ou <code>quick</code> para um endereço descartável), <code>manual</code> (a <code>url</code> de um proxy reverso que você mantém) e <code>command</code>. O <code>cloudflared</code> ou o <code>tailscale</code> precisa estar no <code>PATH</code> ou ser indicado com <code>binary = "..."</code>. As alterações valem após uma reinicialização; <code>/exposure</code> mostra o estado de cada túnel. Um túnel SSH para a porta 8788 também funciona.</p>
@@ -384,7 +432,7 @@ ${callout('warn', 'Orientação para o Nível Fast', 'Defina <code>provider.mode
 <h2>[telegram]</h2>
 ${configTable([
   ['bot_token', 'string', '—', 'Token do bot do Telegram obtido com o @BotFather (obrigatório)'],
-  ['allowed_user_ids', 'array', '[]', 'IDs numéricos de usuário do Telegram autorizados a conversar. Vazio: a primeira pessoa a enviar mensagem direta ao bot torna-se a proprietária, e mais ninguém é autorizado.'],
+  ['allowed_user_ids', 'array', '[]', 'IDs numéricos de usuário do Telegram autorizados a conversar. Vazio: o bot ainda não tem proprietário e só responde a uma mensagem direta com o código de reivindicação de uso único dele (<code>/claim XXXX-XXXX-XXXX</code>); quem o enviar torna-se o proprietário, e mais ninguém é autorizado.'],
 ])}
 
 <h2>[slack]</h2>
@@ -393,7 +441,7 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Ativa o canal do Slack'],
   ['app_token', 'string', '—', 'Token de nível de app do Slack para o Socket Mode (<code>xapp-...</code>)'],
   ['bot_token', 'string', '—', 'Token de bot do Slack para a Web API (<code>xoxb-...</code>)'],
-  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Slack autorizados a interagir. Vazio: a primeira pessoa a enviar mensagem direta ao bot torna-se a proprietária, e mais ninguém é autorizado.'],
+  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Slack autorizados a interagir. Vazio: o bot ainda não tem proprietário e só responde a uma mensagem direta com o código de reivindicação de uso único dele (<code>/claim XXXX-XXXX-XXXX</code>); quem o enviar torna-se o proprietário, e mais ninguém é autorizado.'],
   ['use_threads', 'bool', 'true', 'Responde em threads por padrão'],
 ])}
 
@@ -401,7 +449,7 @@ ${configTable([
 <p>Requer a flag de funcionalidade <code>discord</code> na compilação. Veja <a href="/discord">Discord</a> para o guia completo de configuração.</p>
 ${configTable([
   ['bot_token', 'string', '&mdash;', 'Token do bot do Discord obtido no Developer Portal'],
-  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Discord autorizados a interagir. Vazio: a primeira pessoa a enviar mensagem direta ao bot torna-se a proprietária, e mais ninguém é autorizado.'],
+  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Discord autorizados a interagir. Vazio: o bot ainda não tem proprietário e só responde a uma mensagem direta com o código de reivindicação de uso único dele (<code>/claim XXXX-XXXX-XXXX</code>); quem o enviar torna-se o proprietário, e mais ninguém é autorizado.'],
   ['guild_id', 'integer', 'null', 'ID opcional de guild/servidor para restringir o bot a um único servidor'],
 ])}
 
@@ -442,8 +490,8 @@ ${configTable([
 ${configTable([
   ['allowed_prefixes', 'array', '(see below)', 'Prefixos de comando aprovados automaticamente, sem confirmação do usuário'],
   ['initial_timeout_secs', 'integer', '30', 'Tempo limite, em segundos, para a execução inicial do comando'],
-  ['max_output_chars', 'integer', '4000', 'Trunca a saída do comando além deste tamanho'],
-  ['permission_mode', 'string', '"default"', 'Modo de permissão de risco: <code>default</code>, <code>cautious</code> ou <code>yolo</code>. Veja <a href="/tools/command-risk">Risco de Comandos</a>.'],
+  ['max_output_chars', 'integer', '16000', 'Saída mantida inline; uma saída mais longa é salva inteira na pasta de spill da sessão, e o corte mantém o início e o fim e nomeia esse arquivo'],
+  ['permission_mode', 'string', '"default"', 'Quanto tempo duram as aprovações: <code>default</code> ou <code>cautious</code>. Veja <a href="/tools/command-risk">Risco de Comandos</a>. Um <code>yolo</code> antigo vira <code>[authority] owner_default = "full_access"</code> na inicialização.'],
   ['confinement', 'string', '"host"', '<code>host</code> executa os comandos como você; <code>sandbox</code> executa cada um no sandbox do sistema operacional (seatbelt no macOS, bubblewrap ou o sandbox do Codex no Linux) com acesso a arquivos e à rede restrito à tarefa'],
 ])}
 
@@ -452,6 +500,19 @@ ${codeBlock(`ls, cat, head, tail, echo, date, whoami, pwd, find, wc,
 grep, tree, file, stat, uname, df, du, ps, which, env, printenv`, 'text')}
 
 ${callout('warn', 'Operadores de Shell', 'Um comando encadeado (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) roda sem perguntar somente quando cada parte começa com um programa de <code>allowed_prefixes</code>. Comandos com <code>$()</code> ou crases, redirecionamentos para arquivos ou programas iniciados por meio de outro programa sempre perguntam.')}
+
+<h2>[authority]</h2>
+<p>O único nível de permissão do AIDaemon (Settings: AIDaemon permissions). É o máximo que o AIDaemon, os subagentes dele e todo agente de código podem fazer.</p>
+${configTable([
+  ['owner_default', 'string', '"full"', '<code>read_only</code> (somente ferramentas que leem), <code>full</code> (Standard: todas as ferramentas, com os comandos de terminal arriscados perguntados antes) ou <code>full_access</code> (todo comando de terminal roda sem perguntar; <code>/trustall</code> o liga e desliga). Aumentá-lo por um app ou chat exige uma aprovação de um dispositivo pareado; reduzi-lo é imediato.'],
+])}
+
+<h2>[shells]</h2>
+<p>Um terminal por conversa no app (a aba Terminal do painel de detalhes), compartilhado por você e pelo agente.</p>
+${configTable([
+  ['enabled', 'bool', 'true', 'Oferece terminais de conversa'],
+  ['max_shells', 'integer', '16', 'Shells rodando ao mesmo tempo, somando todas as conversas'],
+])}
 
 <h2>[daemon]</h2>
 ${configTable([
@@ -511,8 +572,9 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Serve o Client Gateway'],
   ['bind', 'string', '"127.0.0.1"', 'Somente loopback'],
   ['port', 'integer', '8788', 'Porta de escuta'],
-  ['public_url', 'string', 'null', 'Endereço do túnel HTTPS para os links de pareamento'],
+  ['public_url', 'string', 'null', 'Endereço do túnel HTTPS para os links de pareamento (opcional; o acesso remoto por iroh não precisa de um)'],
 ])}
+<p><code>[client_gateway.remote]</code> (<code>enabled</code>, <code>relays</code>, <code>web_app</code>) controla o acesso remoto por iroh; veja <a href="/app/gateway">Client Gateway &amp; Pareamento</a>.</p>
 
 <h2>[surfaces]</h2>
 <p>Visualizações ao vivo: acompanhe e assuma o controle do navegador do agente a partir de um app pareado.</p>
@@ -533,7 +595,13 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Ativa a ferramenta de delegação a agentes de CLI'],
   ['timeout_secs', 'integer', '600', 'Depois deste tempo, um agente de CLI continua rodando em segundo plano e seu resultado é entregue quando ele termina'],
   ['max_output_chars', 'integer', '16000', 'Tamanho máximo global da saída dos agentes de CLI'],
+  ['max_concurrent', 'integer', '6', 'Agentes de código rodando ao mesmo tempo, somando todas as conversas; os lançamentos seguintes aguardam na fila e começam sozinhos'],
+  ['background_timeout_secs', 'integer', '0', 'Limite opcional de tempo total para uma execução em segundo plano (pausado enquanto aguarda uma aprovação). <code>0</code>: nenhum'],
+  ['idle_timeout_secs', 'integer', '600', 'Uma execução em segundo plano em silêncio por este tempo é interrompida como travada (pausado enquanto aguarda uma aprovação)'],
 ])}
+
+<h2>[cli_agents.permissions]</h2>
+<p>Quanto cada agente de código pode fazer por conta própria, pelo nome, nunca mais do que <code>[authority] owner_default</code> permite: <code>same</code> (igual ao AIDaemon), <code>checked</code>, <code>every_command</code> ou <code>full_access</code>. Um agente não listado roda em checked quando possível. Settings: Coding agent permissions.</p>
 
 <h2>[cli_agents.tools.&lt;name&gt;]</h2>
 ${configTable([
@@ -591,7 +659,7 @@ ${configTable([
 <p>Operação de apps nativos do macOS (compile com <code>--features computer_use-macos</code>). <code>enabled = false</code> por padrão.</p>
 
 <h2>[exposure.client_gateway]</h2>
-<p>Um túnel que o daemon executa para que outros dispositivos alcancem o app. Veja <a href="/app/gateway">Client Gateway &amp; Pareamento</a>.</p>
+<p>Um túnel opcional que o daemon executa para que o gateway tenha um endereço próprio; os celulares o alcançam sem ele. Veja <a href="/app/gateway">Client Gateway &amp; Pareamento</a>.</p>
 
 <h2>Gerenciamento de Segredos</h2>
 <p>Os valores sensíveis da configuração aceitam dois métodos de resolução além do texto simples, mais um modo opcional de armazenamento somente em variáveis de ambiente:</p>
@@ -958,7 +1026,7 @@ ${codeBlock(`[telegram]
 bot_token = "keychain"   # or the token itself, or "\${TELEGRAM_BOT_TOKEN}"
 allowed_user_ids = [123456789]`, 'toml', 'config.toml')}
 
-${callout('warn', 'Controle de Acesso', 'Se <code>allowed_user_ids</code> estiver vazio, a <strong>primeira pessoa a enviar mensagem privada ao bot</strong> se torna a proprietária, e esse ID é salvo no config.toml. Mensagens de grupo são recusadas até existir um proprietário. Defina <code>allowed_user_ids</code> antes de compartilhar o nome do bot.')}
+${callout('warn', 'Controle de Acesso', 'Se <code>allowed_user_ids</code> estiver vazio, o bot só responde a uma mensagem direta com o <strong>código de reivindicação</strong> de uso único dele (<code>/claim XXXX-XXXX-XXXX</code>). O código aparece onde o bot foi conectado: na resposta do <code>/connect</code>, na tela de configuração ou no log do daemon, para um bot do config.toml. Quem o enviar se torna o proprietário, e esse ID é salvo no config.toml. Mensagens de grupo são recusadas até existir um proprietário.')}
 
 <h2>Proprietários e Convidados</h2>
 <p>Os proprietários são listados por plataforma em <code>[users] owner_ids</code>. Se nenhum for definido, todo usuário autorizado é proprietário. Apenas os proprietários podem responder a aprovações e executar comandos que alteram coisas; os demais usuários autorizados são convidados.</p>
@@ -1159,7 +1227,11 @@ ${callout('info', 'Expiração', 'Um cartão sem resposta expira em 5 minutos, c
   <li>Comandos que pedem capacidades além da tarefa</li>
   <li>Comandos que tocam caminhos protegidos de credenciais, mesmo que já permitidos antes</li>
   <li>Novos comandos que continuariam rodando em segundo plano (destacados)</li>
+  <li>Gravações que plantariam persistência: arquivos de inicialização do shell, LaunchAgents, unidades do systemd, cron, git hooks, <code>~/.aidaemon/AGENTS.md</code></li>
+  <li>Alterar a configuração, OAuth, autenticação HTTP, skills, servidores MCP, agentes de código ou as instruções, o workspace ou o agendamento de uma automação</li>
+  <li>Depois que o agente leu um texto escrito por outra pessoa (uma página web, um e-mail, as instruções de um projeto de fora das suas pastas confiáveis), toda ação externa que ele tentar em seguida é verificada somente contra o que <em>você</em> pediu</li>
 </ul>
+<p>Uma permissão &ldquo;para a sessão&rdquo; cobre somente o próprio chat e o subcomando daquele programa, nunca uma chamada que executa algo a mais por meio das suas flags (<code>git -c</code>, <code>curl -d @file</code>, o <code>-c</code> de um interpretador). Em um chat de grupo, somente as mensagens do próprio solicitante avalizam um endereço para o qual o agente envia algo.</p>
 
 ${callout('warn', 'Comandos Encadeados', 'Um comando encadeado (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) só conta como permitido se o programa de cada parte estiver na sua lista de permissões permanente. Uma permissão que você deu para uma sessão nunca libera uma cadeia. A substituição de comandos (<code>$()</code>, crases) nunca é coberta por uma permissão.')}
 
@@ -1224,7 +1296,7 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Mantido para configurações antigas; o bot inicia sempre que os dois tokens estão definidos.'],
   ['app_token', 'string', '&mdash;', 'App-Level Token para o Socket Mode (<code>xapp-...</code>). Aceita <code>"keychain"</code> e <code>$&#123;ENV&#125;</code>.'],
   ['bot_token', 'string', '&mdash;', 'Bot User OAuth Token (<code>xoxb-...</code>). Aceita <code>"keychain"</code> e <code>$&#123;ENV&#125;</code>.'],
-  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Slack autorizados a usar o bot. Se vazio e sem proprietários definidos, a primeira pessoa a enviar DM ao bot o reivindica.'],
+  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Slack autorizados a usar o bot. Se vazio e sem proprietários definidos, o bot é reivindicado por uma DM com o código de reivindicação de uso único dele.'],
   ['use_threads', 'bool', 'true', 'Responde em threads por padrão. Cada thread tem seu próprio contexto de sessão.'],
 ])}
 
@@ -1256,7 +1328,7 @@ ${configTable([
 <p>Com <code>use_threads</code> ativado, o bot responde a uma mensagem de canal de nível superior em uma nova thread, de modo que essa conversa tenha sua própria sessão. Os IDs de sessão levam o nome do bot como prefixo, então vários bots nunca compartilham uma sessão.</p>
 <p>Cada sessão mantém seu próprio histórico de conversa, memória de trabalho e contexto de fatos.</p>
 
-${callout('warn', 'Controle de Acesso', 'Se <code>allowed_user_ids</code> e a lista de proprietários do Slack estiverem vazios, a primeira pessoa a enviar DM ao bot se torna a proprietária e é salva na configuração. Quem não está na lista e menciona o bot com @ recebe um papel público limitado, que não pode executar comandos. Defina <code>allowed_user_ids</code> em produção.')}
+${callout('warn', 'Controle de Acesso', 'Se <code>allowed_user_ids</code> e a lista de proprietários do Slack estiverem vazios, o bot só responde a uma DM com o código de reivindicação de uso único dele (<code>/claim XXXX-XXXX-XXXX</code>, mostrado na tela de configuração ou no log do daemon); quem o enviar se torna o proprietário e é salvo na configuração. Quem não está na lista e menciona o bot com @ recebe um papel público limitado, que não pode executar comandos. Defina <code>allowed_user_ids</code> em produção.')}
 `
   },
   {
@@ -1398,7 +1470,11 @@ ${callout('info', 'Expiração', 'Um cartão sem resposta expira em 5 minutos, c
   <li>Comandos que pedem capacidades além da tarefa</li>
   <li>Comandos que tocam caminhos protegidos de credenciais, mesmo que já permitidos antes</li>
   <li>Novos comandos que continuariam rodando em segundo plano (destacados)</li>
+  <li>Gravações que plantariam persistência: arquivos de inicialização do shell, LaunchAgents, unidades do systemd, cron, git hooks, <code>~/.aidaemon/AGENTS.md</code></li>
+  <li>Alterar a configuração, OAuth, autenticação HTTP, skills, servidores MCP, agentes de código ou as instruções, o workspace ou o agendamento de uma automação</li>
+  <li>Depois que o agente leu um texto escrito por outra pessoa (uma página web, um e-mail, as instruções de um projeto de fora das suas pastas confiáveis), toda ação externa que ele tentar em seguida é verificada somente contra o que <em>você</em> pediu</li>
 </ul>
+<p>Uma permissão &ldquo;para a sessão&rdquo; cobre somente o próprio chat e o subcomando daquele programa, nunca uma chamada que executa algo a mais por meio das suas flags (<code>git -c</code>, <code>curl -d @file</code>, o <code>-c</code> de um interpretador). Em um chat de grupo, somente as mensagens do próprio solicitante avalizam um endereço para o qual o agente envia algo.</p>
 
 ${callout('warn', 'Comandos Encadeados', 'Um comando encadeado (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) só conta como permitido se o programa de cada parte estiver na sua lista de permissões permanente. Uma permissão que você deu para uma sessão nunca libera uma cadeia. A substituição de comandos (<code>$()</code>, crases) nunca é coberta por uma permissão.')}
 
@@ -1438,7 +1514,7 @@ owner_ids = { discord = ["123456789012345678"] }`, 'toml', 'config.toml')}
 
 ${configTable([
   ['bot_token', 'string', '&mdash;', 'Token do bot do Discord obtido no Developer Portal. Aceita <code>"keychain"</code>.'],
-  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Discord (inteiros) autorizados a enviar DM ao bot. Se vazio e sem proprietários definidos, a primeira pessoa a enviar DM ao bot o reivindica.'],
+  ['allowed_user_ids', 'array', '[]', 'IDs de usuário do Discord (inteiros) autorizados a enviar DM ao bot. Se vazio e sem proprietários definidos, o bot é reivindicado por uma DM com o código de reivindicação de uso único dele.'],
   ['guild_id', 'integer', 'null', 'ID opcional de servidor. Os comandos de barra são registrados nesse servidor, onde aparecem na hora, em vez de globalmente, o que pode levar até uma hora. Isso não limita onde o bot responde.'],
 ])}
 
@@ -1611,7 +1687,11 @@ ${callout('info', 'Expiração', 'Um cartão sem resposta expira em 5 minutos, c
   <li>Comandos que pedem capacidades além da tarefa</li>
   <li>Comandos que tocam caminhos protegidos de credenciais, mesmo que já permitidos antes</li>
   <li>Novos comandos que continuariam rodando em segundo plano (destacados)</li>
+  <li>Gravações que plantariam persistência: arquivos de inicialização do shell, LaunchAgents, unidades do systemd, cron, git hooks, <code>~/.aidaemon/AGENTS.md</code></li>
+  <li>Alterar a configuração, OAuth, autenticação HTTP, skills, servidores MCP, agentes de código ou as instruções, o workspace ou o agendamento de uma automação</li>
+  <li>Depois que o agente leu um texto escrito por outra pessoa (uma página web, um e-mail, as instruções de um projeto de fora das suas pastas confiáveis), toda ação externa que ele tentar em seguida é verificada somente contra o que <em>você</em> pediu</li>
 </ul>
+<p>Uma permissão &ldquo;para a sessão&rdquo; cobre somente o próprio chat e o subcomando daquele programa, nunca uma chamada que executa algo a mais por meio das suas flags (<code>git -c</code>, <code>curl -d @file</code>, o <code>-c</code> de um interpretador). Em um chat de grupo, somente as mensagens do próprio solicitante avalizam um endereço para o qual o agente envia algo.</p>
 
 ${callout('warn', 'Comandos Encadeados', 'Um comando encadeado (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) só conta como permitido se o programa de cada parte estiver na sua lista de permissões permanente. Uma permissão que você deu para uma sessão nunca libera uma cadeia. A substituição de comandos (<code>$()</code>, crases) nunca é coberta por uma permissão.')}
 
@@ -1709,7 +1789,7 @@ ${configTable([
   ['description', 'string', '—', 'Algumas palavras mostradas a você enquanto roda'],
   ['pid', 'integer', '—', 'ID do processo, obrigatório para check/kill'],
 ])}
-<p>O modo de confiança total é o comando <code>/trustall</code> do proprietário, nunca uma ação da ferramenta.</p>
+<p>O Full access (todo comando sem perguntar) é o nível de permissão do AIDaemon, definido em Settings ou com o comando <code>/trustall</code> do proprietário, nunca por uma ação da ferramenta. Veja <a href="/configuration">Configuração &rarr; [authority]</a>.</p>
 
 <h2>Lógica de Aprovação</h2>
 <p>Um comando roda sem perguntar quando uma destas condições é verdadeira:</p>
@@ -1725,7 +1805,7 @@ ${codeBlock(`ls, cat, head, tail, echo, date, whoami, pwd, find, wc,
 grep, tree, file, stat, uname, df, du, ps, which, env, printenv`, 'text')}
 
 <h2>Saída</h2>
-<p>Retorna primeiro o stdout, depois o stderr (se houver). A saída é truncada em <code>terminal.max_output_chars</code> (padrão de 4000 caracteres).</p>
+<p>Retorna primeiro o stdout, depois o stderr (se houver). Até <code>terminal.max_output_chars</code> (padrão de 16.000 caracteres) é mantido inline; uma saída mais longa é salva inteira na pasta de spill da sessão, e o corte mantém o início e o fim dela e nomeia esse arquivo. Os logs em INFO e WARN mostram o programa de um comando e uma impressão digital, nunca o texto dele.</p>
 
 <h2>Comandos em Segundo Plano</h2>
 <p>Se um comando excede o tempo limite inicial, ele vai para segundo plano e retorna um PID.</p>
@@ -1743,20 +1823,21 @@ grep, tree, file, stat, uname, df, du, ps, which, env, printenv`, 'text')}
 ${codeBlock(`[terminal]
 allowed_prefixes = ["ls", "cat", "head", "tail", "echo", "date"]
 initial_timeout_secs = 30
-max_output_chars = 4000
+max_output_chars = 16000
 permission_mode = "default"
 confinement = "host"   # or "sandbox"`, 'toml', 'config.toml')}
 <p><code>confinement = "host"</code> (padrão) executa os comandos nesta máquina, com o seu ambiente e as suas credenciais. <code>"sandbox"</code> executa cada comando no sandbox do sistema operacional (seatbelt no macOS, bubblewrap ou o sandbox do Codex no Linux), sem rede e apenas com os arquivos da tarefa, a menos que concedido.</p>
 
 <h2>Allow Always (Persistente)</h2>
-<p>Os cartões de aprovação oferecem Allow Once, Allow Session (até reiniciar) ou Allow Always, e Deny, em qualquer canal ou no app. O modo cauteloso, e os comandos Critical no modo padrão, oferecem Allow Session em vez de Allow Always. Quando você escolhe "Allow Always":</p>
+<p>Os cartões de aprovação oferecem Allow Once, Allow Session (até reiniciar, somente para este chat e o subcomando deste programa) ou Allow Always, e Deny, em qualquer canal ou no app. O modo cauteloso, e os comandos Critical no modo padrão, oferecem Allow Session em vez de Allow Always. Quando você escolhe "Allow Always":</p>
 <ol>
   <li>O programa do comando (a primeira palavra, ou o programa de cada segmento em um comando encadeado) passa a ser o prefixo permitido</li>
   <li>O prefixo é adicionado à lista de permitidos em memória</li>
   <li>O prefixo é salvo no banco de dados para o workspace atual (<code>terminal_backend_allowed_prefixes</code>), de modo que cada destino de execução mantém as próprias aprovações</li>
   <li>Na reinicialização, os prefixos persistidos são mesclados com os prefixos da configuração</li>
 </ol>
-<p>Isso significa que as aprovações "Allow Always" sobrevivem às reinicializações do daemon sem modificar o config.toml.</p>
+<p>Isso significa que as aprovações "Allow Always" sobrevivem às reinicializações do daemon sem modificar o config.toml. Uma aprovação que você remove continua removida.</p>
+<p>Depois de conteúdo não confiável, builds e testes no host contam como saída de rede, e o nível confinado recusa pastas home, ocultas, do sistema e de segredos e não pode gravar git hooks nem configuração (<code>.git/hooks</code>, <code>.git/config</code> e <code>.husky</code> continuam somente leitura dentro das pastas de gravação dele no macOS e no Linux).</p>
 
 ${callout('danger', 'Sessões Não Confiáveis', 'As sessões de gatilhos (e-mail etc.) são marcadas como não confiáveis. <strong>Todos</strong> os comandos em sessões não confiáveis exigem aprovação, independentemente da lista de permissões.')}
 `
@@ -1783,11 +1864,12 @@ ${callout('danger', 'Sessões Não Confiáveis', 'As sessões de gatilhos (e-mai
 <p>O nível vem da checagem de segurança, não de uma lista fixa. Deploys, pushes, envios, exclusões, alterações de sistema, escalonamento de privilégios, execução de código baixado e tudo o que ela não consegue determinar precisam de aprovação. Builds, testes e edições dentro do workspace, e acesso de rede somente leitura, não precisam.</p>
 
 <h2>Modos de Permissão</h2>
+<p><code>terminal.permission_mode</code> define quanto tempo duram as aprovações:</p>
 ${configTable([
   ['default', '—', '—', 'Os cartões oferecem Allow Always, exceto os Critical, que oferecem Allow Session (até reiniciar).'],
   ['cautious', '—', '—', 'Todas as aprovações valem somente por sessão.'],
-  ['yolo', '—', '—', 'Todo comando roda sem perguntar (caminhos de credenciais e sessões não confiáveis ainda perguntam), e toda aprovação persiste, inclusive as Critical.'],
 ])}
+<p>Se os comandos são perguntados ou não depende do nível de permissão do AIDaemon, <code>[authority] owner_default</code>: Read only, Standard (comandos arriscados perguntados antes) ou Full access (todo comando roda sem perguntar; caminhos de credenciais e sessões não confiáveis ainda perguntam). <code>/trustall</code> liga e desliga o Full access. Um <code>permission_mode = "yolo"</code> antigo vira Full access na inicialização.</p>
 
 <h2>O que um programa permitido não cobre</h2>
 <p>Permitir um programa cobre a execução desse programa, nada além. Uma cadeia exige que o programa de cada segmento esteja permitido. Redirecionar para um arquivo, uma atribuição de variável no início ou iniciar outro programa por meio dele (<code>env</code>, <code>xargs</code>, <code>find -exec</code>/<code>-delete</code>, <code>sh -c</code>) é julgado como qualquer comando novo.</p>
@@ -2022,7 +2104,7 @@ enabled = true`, 'toml', 'config.toml')}
 </table>
 
 <h2>Aprovações</h2>
-<p>A navegação pública e a leitura de páginas não precisam de aprovação. Abrir um site neste computador pergunta uma vez por site, alterações em páginas podem perguntar, e o <code>execute_js</code> sempre pergunta.</p>
+<p>A navegação pública e a leitura de páginas não precisam de aprovação. Abrir um site neste computador pergunta uma vez por site, alterações em páginas podem perguntar, e o <code>execute_js</code> sempre pergunta. Enviar um formulário ou preencher um campo de senha pergunta toda vez. Os cartões nomeiam a página ao vivo e mostram qualquer script; uma aprovação para a sessão cobre somente um site.</p>
 
 <h2>Persistência de Sessão</h2>
 <p>A ferramenta browser usa um perfil dedicado do Chrome em <code>~/.aidaemon/chrome-profile/</code>, que guarda cookies, armazenamento local e sessões de login. Isso significa que:</p>
@@ -2146,10 +2228,10 @@ ${callout('info', 'Sem limite de tempo real', 'Um subagente só é interrompido 
     slug: '/tools/cli-agents',
     section: 'Tools',
     title: 'Delegação a Agentes de CLI',
-    description: 'Delegue trabalho de programação ao Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider ou a qualquer agente do Agent Client Protocol, em um modo de permissão que você escolher.',
+    description: 'Delegue trabalho de programação ao Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider ou a qualquer agente do Agent Client Protocol: execuções ao vivo, continuações, agentes trabalhando em equipe, fila e níveis de permissão.',
     content: () => `
 <h1>Delegação a Agentes de CLI</h1>
-<p class="lead">Delegue tarefas a agentes de código externos (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider) ou a qualquer agente que fale o Agent Client Protocol, cada um em um modo de permissão que você escolher.</p>
+<p class="lead">Delegue tarefas a agentes de código externos (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider) ou a qualquer agente que fale o Agent Client Protocol, cada um dentro do nível de permissão que você escolher. Os agentes podem trabalhar em equipe: passam trabalho uns aos outros, entram na fila em vez de falhar e pausam quando o plano deles fica sem uso.</p>
 
 <h2>Nome da Ferramenta</h2>
 <p><code>cli_agent</code></p>
@@ -2160,6 +2242,8 @@ ${configTable([
   ['tool', 'string', '—', 'Nome do agente, por exemplo claude, codex, agy'],
   ['prompt', 'string', '—', 'A tarefa'],
   ['title', 'string', '—', 'Algumas palavras mostradas no cartão da execução'],
+  ['continue_run', 'string', '—', 'Uma execução anterior desta conversa a ser continuada; o agente dela segue na própria sessão, sabendo o que fez'],
+  ['files', 'array', '—', 'Arquivos que o agente precisa ver (uma captura de tela, um relatório, um log): nomeados no prompt dele e copiados para a pasta de trabalho dele somente quando o sandbox não consegue alcançá-los. Nunca um segredo; no máximo 8, de 20 MB cada'],
   ['working_dir', 'string', '—', 'Diretório absoluto; legível, mas não gravável por si só'],
   ['workspace_mode', 'string', '—', 'read_only ou read_write'],
   ['write_paths', 'array', '—', 'Arquivos/pastas que uma execução read_write pode alterar (obrigatório para read_write)'],
@@ -2168,6 +2252,7 @@ ${configTable([
   ['new_folders', 'array', '—', 'Novas pastas criadas para a execução'],
   ['async_mode', 'bool', 'false', 'Executa em segundo plano'],
   ['system_instruction', 'string', '—', 'Molda o agente em um especialista'],
+  ['checklist_items', 'array', '—', 'Os itens da checklist que esta execução realiza, para que uma alteração feita por ela os conclua'],
 ])}
 <p><code>manage_cli_agents</code> adiciona, remove, lista, ativa e desativa agentes em tempo de execução e mostra o histórico de execuções, sem reiniciar.</p>
 
@@ -2189,16 +2274,34 @@ ${configTable([
 <p>Quando uma chamada não indica nenhuma ferramenta, é usado o primeiro disponível entre <code>claude</code>, <code>codex</code>, <code>agy</code>, <code>copilot</code>, <code>aider</code>. O Gemini CLI não está nessa ordem (o Google agora o oferece apenas para licenças corporativas e chaves de API pagas); ele é usado quando indicado, e a verificação de prontidão dele informa um login pessoal recusado.</p>
 
 <h2>Modos de Permissão</h2>
-<p>Cada agente de código roda em um de três modos, definido por agente na página Settings do app:</p>
+<p>Cada agente de código segue o nível de permissão do AIDaemon (<strong>Same as AIDaemon</strong>) ou é mais restrito, definido por agente em Settings &rarr; Coding agent permissions (<code>[cli_agents.permissions]</code>: <code>same</code>, <code>checked</code>, <code>every_command</code> ou <code>full_access</code>). Um modo acima do nível do AIDaemon é limitado quando roda, e Settings avisa isso.</p>
 <table class="config-table">
 <thead><tr><th>Modo</th><th>Comportamento</th></tr></thead>
 <tbody>
-<tr><td><strong>Checked by AIDaemon</strong> (padrão)</td><td>Confinado à pasta do projeto pelo sandbox do próprio agente; tudo além disso é perguntado antes e julgado pelas suas próprias regras</td></tr>
+<tr><td><strong>Checked by AIDaemon</strong> (padrão para um agente não listado)</td><td>Confinado à pasta do projeto pelo sandbox do próprio agente; tudo além disso é perguntado antes e julgado pelas suas próprias regras</td></tr>
 <tr><td><strong>Every command checked</strong></td><td>Roda na própria máquina, com todo comando e alteração de arquivo (exceto a curta lista de comandos somente leitura do próprio agente) perguntados antes</td></tr>
 <tr><td><strong>Full access</strong></td><td>Roda na máquina sem perguntar nada. Escolhê-lo pergunta antes a você.</td></tr>
 </tbody>
 </table>
 <p>O Claude Code e o Codex perguntam ao AIDaemon em vez de recusar por conta própria, então as suas concessões respondem ao que cobrem e um cartão pergunta o resto. Settings também mostra se cada agente pode trabalhar agora (<strong>Ready</strong>, ou <strong>Not usable</strong> com o motivo e a correção, e <strong>Check again</strong>); o trabalho nunca é encaminhado a um agente que não consegue rodar.</p>
+
+<h2>Execuções ao vivo e continuações</h2>
+<p>O Claude Code, o Codex e os agentes ACP informam eventos tipados (cada etapa, o plano, o uso, o fim), e o app mostra cada execução acima do compositor e sob a resposta que a iniciou. O Claude Code e o Codex terminam com um relatório tipado (resumo, arquivos alterados, verificações), então um turno que os agentes dele responderam por completo não traz uma repetição. Cada sessão de agente em uma conversa é uma participante com a própria thread: um agente que terminou recebe uma continuação na própria sessão (<code>continue_run</code>, ou o compositor se dirigindo a ele), e um que está rodando pode receber uma nota. Uma conversa de código pode ser configurada para um agente de código em vez de um modelo, pelo seletor do compositor; Settings &rarr; Models lista os modelos de cada agente.</p>
+
+<h2>Agentes trabalhando em equipe</h2>
+<p>Um agente líder alcança os outros por meio de um servidor MCP local com escopo, <code>aidaemon_peers</code>, com <code>list_peers</code>, <code>delegate_cli</code>, <code>message_peer</code>, <code>check_peer</code>, <code>cancel_peer</code>, <code>post_board</code>, <code>read_board</code> e <code>send_file</code>. Um par que grava recebe uma Git worktree própria (ou acesso somente leitura, para uma revisão) e nunca roda com mais acesso do que o líder dele. <code>delegate_cli</code>, <code>message_peer</code> e <code>post_board</code> aceitam <code>files</code> como o <code>cli_agent</code>. A árvore de um pedido permite delegação em até dois níveis, 8 agentes e 64 mensagens.</p>
+
+<h2>Fila e limites de uso</h2>
+<ul>
+  <li>Até <code>cli_agents.max_concurrent</code> (6) agentes rodam ao mesmo tempo. Um lançamento acima do limite, ou uma mensagem cuja pasta está ocupada por outra execução, aguarda na fila e começa sozinho. Agentes que recebem a mesma tarefa lado a lado começam todos quando o que podem alterar não se sobrepõe.</li>
+  <li>Uma execução em segundo plano não tem limite de tempo total por padrão (<code>background_timeout_secs = 0</code>); uma que fica em silêncio por <code>idle_timeout_secs</code> (600) é interrompida como travada.</li>
+  <li>Quando uma execução falha, o AIDaemon pergunta à própria conta do agente se ele ficou sem uso (o Codex, por exemplo). A execução então mostra &ldquo;Codex ran out of usage on its plan; it resets at &hellip;&rdquo;, o agente não é iniciado de novo até lá, um líder é avisado para passar o trabalho a outro, e a aba Agents mostra <strong>Continue</strong> quando o uso é renovado.</li>
+  <li>Depois de uma reinicialização, o AIDaemon informa os agentes que interrompeu e reinicia os que nunca rodaram.</li>
+</ul>
+<p>O resultado de um agente de código é saída não confiável onde quer que tenha rodado, já que ele pode seguir instruções que encontrou em um projeto.</p>
+
+<h2>Login do Antigravity CLI</h2>
+<p>Settings &rarr; Models &rarr; Coding agents oferece ao <code>agy</code> o próprio login dele (o padrão) ou uma <strong>Gemini API key</strong>: a chave fica no chaveiro e é entregue ao <code>agy acp</code> na inicialização, em uma pasta de dados própria (<code>~/.gemini/aidaemon-agy</code>), então o seu próprio login e as suas sessões do agy não são tocados.</p>
 
 <h2>Qualquer agente do Agent Client Protocol</h2>
 <p>Um agente que fala o <a href="https://agentclientprotocol.com" target="_blank" rel="noopener">Agent Client Protocol</a> pode ser adicionado em <code>[cli_agents.tools.&lt;name&gt;]</code> com <code>protocol = "acp"</code>. O AIDaemon o hospeda por meio do protocolo, e cada ação dele é perguntada antes, de modo que todas possam ser julgadas.</p>
@@ -2213,6 +2316,10 @@ ${codeBlock(`[cli_agents]
 enabled = true
 timeout_secs = 600
 max_output_chars = 16000
+max_concurrent = 6
+
+[cli_agents.permissions]
+claude = "same"   # same, checked, every_command or full_access
 
 [cli_agents.tools.claude]
 command = "claude"
@@ -3081,7 +3188,7 @@ ${callout('info', 'Última Versão Funcional', 'Após cada chamada de modelo bem
 <h2>O banco de dados</h2>
 <ul>
   <li><strong>Arquivo:</strong> <code>[state] db_path</code> (padrão <code>aidaemon.db</code>).</li>
-  <li><strong>Criptografia:</strong> SQLCipher, integrado por padrão. Se não existir chave, uma é gerada no <code>.env</code>, e um banco de dados em texto simples existente é migrado automaticamente. <code>AIDAEMON_ALLOW_PLAINTEXT_DB=1</code> é um desvio de emergência.</li>
+  <li><strong>Criptografia:</strong> SQLCipher, integrado por padrão. Se não existir chave, uma é gerada, e um banco de dados em texto simples existente é migrado automaticamente; as cópias em texto simples deixadas pela migração são excluídas assim que o banco criptografado é verificado. Onde há um chaveiro do sistema disponível, a chave passa para ele depois que o banco de dados abre. <code>AIDAEMON_ALLOW_PLAINTEXT_DB=1</code> é um desvio de emergência.</li>
   <li><strong>Modo:</strong> journal WAL e um pool de 10 conexões compartilhando um único cache de páginas (<code>[state] sqlite_cache_mib</code>, padrão 64).</li>
   <li><strong>Backups na atualização:</strong> quando uma nova versão inicia em um banco existente, ela primeiro grava uma cópia consistente em <code>backups/</code>, ao lado dele, e mantém as <code>[state] upgrade_backups</code> mais recentes (padrão 2; <code>0</code> desativa).</li>
 </ul>
@@ -3148,7 +3255,7 @@ aidaemon service uninstall`, 'bash')}
 <h2>Em todo o sistema (legado)</h2>
 ${codeBlock(`./aidaemon install-service`, 'bash')}
 
-<p>O <code>install-service</code> ainda grava a unidade de todo o sistema no Linux (precisa de sudo) ou o agente de inicialização no macOS e imprime os comandos para iniciá-lo; ele mesmo não inicia nada. No Windows ele não está disponível: use <code>aidaemon service install</code>. Ele detecta a plataforma automaticamente:</p>
+<p>O <code>install-service</code> ainda grava a unidade de todo o sistema no Linux (precisa de sudo; a unidade roda como o usuário do sudo) ou o agente de inicialização no macOS e imprime os comandos para iniciá-lo; ele mesmo não inicia nada. No Windows ele não está disponível: use <code>aidaemon service install</code>. Ele detecta a plataforma automaticamente:</p>
 
 <h2>Linux (systemd)</h2>
 <p>Cria o <code>/etc/systemd/system/aidaemon.service</code>:</p>
@@ -3210,6 +3317,9 @@ ${codeBlock(`curl http://127.0.0.1:8080/health
 # {"status": "ok", "components": {"database": {...}, "provider": {...}}}`, 'bash')}
 
 <p>O endpoint de saúde é servido em <code>[daemon] health_bind</code>:<code>health_port</code> (padrão <code>127.0.0.1:8080</code>). Ele responde <code>200</code> com <code>"ok"</code>, ou <code>503</code> com <code>"degraded"</code> quando o banco de dados não responde ou o provedor de modelo está indisponível. Veja <a href="/health-monitoring">Monitoramento de Saúde</a> para a resposta completa.</p>
+
+<h2>Depois de uma reinicialização</h2>
+<p>Uma tarefa em segundo plano que uma reinicialização interrompeu é iniciada mais uma vez no chat dela, com a instrução de verificar o que a execução interrompida fez e continuar; uma tarefa que estava no meio de uma chamada externa, ou que foi interrompida de novo, é apenas informada.</p>
 `
   },
   {
@@ -3431,10 +3541,14 @@ ${callout('info', 'Sondas em tempo de execução', 'Com as sondas ativadas, o ag
     description: 'Atualize o aidaemon automaticamente a partir das versões do GitHub. Três modos: enable (instala automaticamente), check_only (pergunta antes) e disable.',
     content: () => `
 <h1>Autoatualizador</h1>
-<p class="lead">O aidaemon pode verificar novas versões no GitHub e se atualizar sozinho.</p>
+<p class="lead">O aidaemon pode verificar novas versões no GitHub e se atualizar sozinho. Ele instala somente versões assinadas com a chave de release do projeto.</p>
 
 <h2>Destaques das Versões Recentes</h2>
 <ul>
+  <li><strong>v0.25.0</strong> &mdash; os agentes de código passam arquivos uns aos outros e pausam quando o plano deles fica sem uso, depois continuam; dirija-se a uma sessão de agente pelo compositor; uma visão de execução mais clara; Antigravity CLI com uma Gemini API key; mais reforços de segurança</li>
+  <li><strong>v0.24.0</strong> &mdash; segurança: instruções de projeto de fora das suas pastas confiáveis, e a configuração do git em um repositório, não conseguem mais direcionar o agente; os links de arquivos expiram após 24 horas; os botões Allow se armam depois de um segundo</li>
+  <li><strong>v0.23.1</strong> &mdash; os agentes de código mostram o trabalho ao vivo, recebem continuações na própria sessão, se coordenam como pares e entram na fila em vez de falhar; os bots são reivindicados com um código de uso único; a autoatualização instala somente versões assinadas; uma auditoria de segurança completa foi concluída</li>
+  <li><strong>v0.22.1</strong> &mdash; acesse o daemon pelo celular sem túnel (acesso remoto por iroh); o app para iOS e Android e o app web em app.aidaemon.ai; Pair a phone pelo app desktop; um terminal por conversa; um único nível de permissão; as tarefas em segundo plano são retomadas depois de uma reinicialização</li>
   <li><strong>v0.21.0</strong> &mdash; Read aloud no app, respostas que chegam em streaming conforme são escritas, o cache de prompt de uma hora da Anthropic mantido entre carregamentos de ferramentas adiadas e correções para URLs base da Anthropic terminadas em <code>/v1</code> e para chamadas de ferramentas do Gemini</li>
   <li><strong>v0.20.0</strong> &mdash; o app do AIDaemon para desktop, web e terminal; downloads para macOS, Windows e Linux ARM64; primeira execução pelo app; visualizações ao vivo do navegador do agente; modos de permissão dos agentes de código; arquivos e memória de projetos; atualizações automáticas de modelo; medidores de uso; agendamentos em qualquer fuso horário</li>
   <li><strong>v0.12.9</strong> &mdash; correções de memória: as execuções agendadas não gravam mais as instruções delas na sua memória, extratores automáticos não conseguem sobrescrever o que você disse e duplicatas parafraseadas são mescladas</li>
@@ -3470,8 +3584,9 @@ ${configTable([
   <li><strong>Comparar</strong> &mdash; comparação semver</li>
   <li><strong>Avisar</strong> &mdash; envia as notas da versão aos canais</li>
   <li><strong>Aprovar</strong> (check_only) &mdash; pedido de aprovação com tempo limite</li>
-  <li><strong>Baixar</strong> &mdash; binário específico da plataforma</li>
-  <li><strong>Substituir</strong> &mdash; sobrescreve o binário atual</li>
+  <li><strong>Baixar</strong> &mdash; arquivo específico da plataforma</li>
+  <li><strong>Verificar assinatura</strong> &mdash; confere a assinatura ed25519 do arquivo contra a chave de release do projeto (<code>scripts/release-signing-key.pub.pem</code>); uma versão sem assinatura ou com assinatura incorreta é recusada</li>
+  <li><strong>Substituir</strong> &mdash; sobrescreve o binário atual (nunca como root)</li>
   <li><strong>Reiniciar</strong> &mdash; sai com o código 75 para acionar a reinicialização do serviço</li>
 </ol>
 

@@ -20,7 +20,7 @@ ${callout('success', 'New here?', 'Start with <a href="/getting-started/build">I
   <li><strong>The AIDaemon app</strong> — one app for desktop, web, terminal and phone: streaming replies, Read aloud, approvals, a terminal per conversation, settings and usage. See <a href="/app">The AIDaemon App</a></li>
   <li><strong>Reach it from anywhere</strong> — pair a phone with a QR code; it connects over an end-to-end encrypted peer-to-peer link or relay, with no tunnel, open port or account. See <a href="/app/gateway">Client Gateway &amp; Pairing</a></li>
   <li><strong>Live views</strong> — watch the agent's browser and take over when it needs a sign-in</li>
-  <li><strong>Coding agents as a team</strong> — Claude Code, Codex, Antigravity and any Agent Client Protocol agent hand work to each other, queue instead of failing, and pause when their plan runs out of usage, each within the permission level you choose
+  <li><strong>Coding agents as a team</strong> — Claude Code, Codex, Antigravity and any Agent Client Protocol agent hand work to each other, queue instead of failing, and pause when their plan runs out of usage, each within the permission level you choose</li>
   <li><strong>Daemon architecture</strong> — runs as systemd/launchd service, always available</li>
   <li><strong>Multi-channel</strong> — chat via Telegram, Slack, or Discord, multi-user access control</li>
   <li><strong>Agentic tool use</strong> — autonomous multi-step reasoning with approvals for side effects</li>

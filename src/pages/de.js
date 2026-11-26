@@ -8,17 +8,18 @@ const pages = [
     description: 'Dokumentation für aidaemon, einen quelloffenen persönlichen KI-Agent-Daemon. Chatte über Telegram, Slack oder Discord, erweitere ihn mit MCP und nutze jedes beliebige LLM.',
     content: () => `
 <h1><span class="ai">AID</span>aemon</h1>
-<p class="lead">Ein persönlicher KI-Agent, der als Daemon läuft. Immer aktiv, lernt ständig dazu. Chatte über die AIDaemon-App oder über Telegram, Slack und Discord, erweitere ihn mit MCP, angetrieben von jedem beliebigen LLM.</p>
+<p class="lead">Ein persönlicher KI-Agent, der als Daemon auf deinem eigenen Computer läuft. Immer aktiv, lernt ständig dazu. Chatte über die AIDaemon-App auf Desktop, Web, Terminal oder Handy oder über Telegram, Slack und Discord; erweitere ihn mit MCP; betreibe ihn mit jedem beliebigen LLM.</p>
 
-${callout('success', 'Neu hier?', 'Starte mit der <a href="/getting-started/build">Installation</a>: Lade die App für macOS, Windows oder Linux herunter und öffne sie. Aktuelle Version: <strong>0.21.0</strong>.')}
+${callout('success', 'Neu hier?', 'Starte mit der <a href="/getting-started/build">Installation</a>: Lade die App für macOS, Windows oder Linux herunter und öffne sie. Aktuelle Version: <strong>__AIDAEMON_VERSION__</strong>.')}
 
-<p>aidaemon ist ein selbst gehosteter KI-Agent, geschrieben in Rust, der als Hintergrunddienst auf deinem Rechner läuft. Er verbindet sich mit ChatGPT, Anthropic, Gemini, xAI oder jedem OpenAI-kompatiblen LLM-Anbieter, kommuniziert über seine eigene App (Desktop, Web und Terminal) sowie über Telegram, Slack oder Discord und kann Tools ausführen, seine eigene Konfiguration verwalten, Fakten merken, im Web browsen und Sub-Agenten starten — alles autonom.</p>
+<p>aidaemon ist ein selbst gehosteter KI-Agent, geschrieben in Rust, der als Hintergrunddienst auf deinem Rechner läuft. Er verbindet sich mit ChatGPT, Anthropic, Gemini, xAI oder jedem OpenAI-kompatiblen LLM-Anbieter, kommuniziert über seine eigene App (Desktop, Web, Terminal, iOS und Android) sowie über Telegram, Slack oder Discord und kann Tools ausführen, seine eigene Konfiguration verwalten, Fakten merken, im Web browsen und Sub-Agenten starten — alles autonom.</p>
 
 <h2>Hauptmerkmale</h2>
 <ul>
-  <li><strong>Die AIDaemon-App</strong> — eine App für Desktop, Web und Terminal: gestreamte Antworten, Read aloud (Vorlesen), Genehmigungen, Settings (Einstellungen) und Nutzung. Siehe <a href="/app">Die AIDaemon-App</a></li>
+  <li><strong>Die AIDaemon-App</strong> — eine App für Desktop, Web, Terminal und Handy: gestreamte Antworten, Read aloud (Vorlesen), Genehmigungen, ein Terminal pro Unterhaltung, Settings (Einstellungen) und Nutzung. Siehe <a href="/app">Die AIDaemon-App</a></li>
+  <li><strong>Von überall erreichbar</strong> — koppel ein Handy per QR-Code; es verbindet sich über eine Ende-zu-Ende-verschlüsselte Peer-to-Peer-Verbindung oder ein Relay, ohne Tunnel, offenen Port oder Konto. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a></li>
   <li><strong>Live-Ansichten</strong> — sieh dem Browser des Agenten bei der Arbeit zu und übernimm, wenn eine Anmeldung nötig ist</li>
-  <li><strong>Coding-Agenten</strong> — Claude Code, Codex, Antigravity und jeder Agent Client Protocol Agent, in einem Berechtigungsmodus deiner Wahl</li>
+  <li><strong>Coding-Agenten als Team</strong> — Claude Code, Codex, Antigravity und jeder Agent Client Protocol Agent geben sich gegenseitig Arbeit weiter, reihen sich in eine Warteschlange ein, statt zu scheitern, und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat, jeder innerhalb der Berechtigungsstufe, die du wählst</li>
   <li><strong>Daemon-Architektur</strong> — läuft als systemd-/launchd-Dienst, immer verfügbar</li>
   <li><strong>Multi-Channel</strong> — chatte über Telegram, Slack oder Discord, Zugriffskontrolle für mehrere Benutzer</li>
   <li><strong>Agentische Tool-Nutzung</strong> — autonomes mehrstufiges Reasoning mit Genehmigungen für Seiteneffekte</li>
@@ -41,14 +42,14 @@ ${callout('success', 'Neu hier?', 'Starte mit der <a href="/getting-started/buil
   <li><strong>Ziele + Aufgaben</strong> — teile größere Arbeit in nachverfolgbare Aufgaben auf und halte den Fortschritt in Gang</li>
   <li><strong>Gesundheitsüberwachung</strong> — HTTP-, TCP-, Befehls- und Datei-Probes mit Alarmierung</li>
   <li><strong>Dynamische Skills</strong> — installiere aus Registries oder befördere wiederholte Prozeduren automatisch</li>
-  <li><strong>Selbst-Updater</strong> — Auto-Update von GitHub-Releases mit konfigurierbaren Modi</li>
+  <li><strong>Selbst-Updater</strong> — installiert nur Releases, die mit dem Schlüssel des Projekts signiert sind, mit konfigurierbaren Modi</li>
   <li><strong>Discord-Integration</strong> — Slash-Befehle, interaktive Genehmigungsschaltflächen, Multi-Bot-Unterstützung</li>
   <li><strong>Befehlsgenehmigungen</strong> — eine Sicherheitsprüfung dessen, was jeder Befehl tut, entscheidet, ob du gefragt wirst; Karten werden als Safe, Medium, High oder Critical eingestuft</li>
   <li><strong>Personen-Intelligenz</strong> — ein persönliches Kontaktbuch, das Geburtstage, Vorlieben und Beziehungen für dich merkt</li>
 </ul>
 
 <h2>Architektur auf einen Blick</h2>
-${codeBlock(`AIDaemon app ──┐  (desktop, web, terminal: Client Gateway, port 8788)
+${codeBlock(`AIDaemon app ──┐  (desktop, web, terminal, phone: Client Gateway on 8788, or over iroh)
 Telegram     ──┤
 Slack        ──┼──> Turn runner ──> Turn engine ──> Kernel (aidaemon-core)
 Discord      ──┘                                    │
@@ -87,13 +88,14 @@ Health: GET /health`, 'text', 'architecture')}
 <h1>Erste Schritte</h1>
 <p class="lead">Lade die AIDaemon-App herunter, öffne sie, verbinde ein Modell und chatte los. Unter macOS und Windows brauchst du kein Terminal.</p>
 
-<p>Die aktuelle Version ist <strong>0.21.0</strong>.</p>
+<p>Die aktuelle Version ist <strong>__AIDAEMON_VERSION__</strong>.</p>
 
 <h2>Was du brauchst</h2>
 <ul>
   <li><strong>Einen Computer</strong> &mdash; einen Mac (Apple Silicon oder Intel), einen Windows-PC oder Linux (x86_64 oder ARM64).</li>
   <li><strong>Ein Modell</strong> &mdash; einen ChatGPT-Tarif, bei dem du dich anmeldest, oder einen API-Schlüssel eines Anbieters wie Anthropic, Google Gemini, OpenAI oder OpenRouter, oder ein Modell, das auf deinem eigenen Rechner läuft (Ollama, llama.cpp). Die App findet eines, das schon auf deinem Computer ist, wenn sie kann.</li>
-  <li><strong>Optional:</strong> ein Telegram-, Slack- oder Discord-Bot, falls du mit deinem Agenten auch über die Chat-Apps auf deinem Handy sprechen möchtest. Das kannst du später hinzufügen.</li>
+  <li><strong>Optional:</strong> ein Handy. Koppel es über die Desktop-App, um denselben Agenten von überall zu nutzen (die Android-App oder die Web-App im Browser jedes Handys).</li>
+  <li><strong>Optional:</strong> ein Telegram-, Slack- oder Discord-Bot, falls du mit deinem Agenten auch über deine Chat-Apps sprechen möchtest. Das kannst du später hinzufügen.</li>
 </ul>
 
 <h2>Schritte</h2>
@@ -114,7 +116,7 @@ Health: GET /health`, 'text', 'architecture')}
 <h1>AIDaemon installieren</h1>
 <p class="lead">Wähle unten deinen Computer und folge den Schritten. Es dauert ein paar Minuten, und unter macOS und Windows brauchst du nie ein Terminal.</p>
 
-<p>Alle Downloads findest du auf der <a href="https://github.com/davo20019/aidaemon/releases/latest" target="_blank" rel="noopener">Seite des neuesten Releases</a>. Die aktuelle Version ist <strong>0.21.0</strong>.</p>
+<p>Alle Downloads findest du auf der <a href="https://github.com/davo20019/aidaemon/releases/latest" target="_blank" rel="noopener">Seite des neuesten Releases</a>. Die aktuelle Version ist <strong>__AIDAEMON_VERSION__</strong>.</p>
 
 <h2>macOS</h2>
 <p><strong>Prüfe zuerst, welchen Mac du hast:</strong> Klicke auf das Apple-Menü (das Apple-Logo oben links auf dem Bildschirm) &rarr; <strong>Über diesen Mac</strong>. Wenn in der Zeile <strong>Chip</strong> <em>Apple M&hellip;</em> steht, hast du Apple Silicon. Wenn eine Zeile <strong>Prozessor</strong> mit <em>Intel</em> erscheint, hast du einen Intel-Mac.</p>
@@ -153,6 +155,14 @@ ${codeBlock(`curl -sSfL https://get.aidaemon.ai | bash`, 'bash')}
 ${codeBlock(`brew install davo20019/tap/aidaemon`, 'bash')}
 <p>Führe dann <code>aidaemon-app</code> aus.</p>
 
+<h2>Handy</h2>
+<p>Ein Handy führt den Assistenten nie selbst aus; es koppelt sich mit dem auf deinem Computer und erreicht ihn von überall.</p>
+<ul>
+  <li><strong>Android:</strong> installiere <a href="https://github.com/davo20019/aidaemon/releases/latest/download/aidaemon-android.apk"><code>aidaemon-android.apk</code></a> aus dem neuesten Release.</li>
+  <li><strong>Jedes Handy:</strong> die Web-App funktioniert im Browser des Handys, ohne etwas zu installieren.</li>
+</ul>
+<p>Öffne dann in der Desktop-App <strong>Settings &rarr; Paired devices &rarr; Pair a phone</strong> und scanne den QR-Code mit der Kamera des Handys. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</p>
+
 <h2>Wie es danach weitergeht</h2>
 <p>Beim ersten Öffnen startet die App den Assistenten auf diesem Computer (jetzt und bei jeder Anmeldung, ohne Administratorpasswort) und hilft dir, ein Modell zu verbinden. Siehe <a href="/getting-started/wizard">Erster Start</a>.</p>
 
@@ -170,17 +180,18 @@ cargo build --release`, 'bash')}
 <p>Die Binärdatei liegt unter <code>./target/release/aidaemon</code>. Die Standard-Features sind <code>discord</code>, <code>slack</code>, <code>encryption</code>, <code>browser</code>, <code>terminal-bridge</code>, <code>otel</code> und <code>execution-docker</code>. Optionale Features sind unter anderem <code>computer_use</code> und <code>computer_use-macos</code> (native macOS-Apps bedienen) sowie <code>sdk-memory</code>. Die App selbst liegt in <code>clients/app</code> und wird separat gebaut.</p>
 
 <h3>Auf einem Server betreiben</h3>
-<p>Führe auf einem Server <code>aidaemon</code> ohne Konfiguration aus, und zwar in dem Ordner, der seine Konfiguration enthalten wird: <code>~/.aidaemon</code>, der Ordner, den <code>aidaemon service install</code> verwendet. Er gibt einen Link und einen Einmalcode aus. Erreiche den Port <code>8788</code> der Maschine über einen SSH-Tunnel oder deinen eigenen HTTPS-Tunnel, öffne den Link auf deinem Laptop oder Handy und schließe die Einrichtung dort ab (der Code koppelt nur das erste Gerät):</p>
+<p>Führe über SSH <code>aidaemon setup</code> aus, um ein Modell zu verbinden, dann <code>aidaemon service install</code>, damit er weiterläuft, und <code>aidaemon pair</code> für einen QR-Code: Dein Handy und dein Laptop verbinden sich dann über das verschlüsselte Relay, ohne Tunnel oder offenen Port.</p>
+<p>Um ihn stattdessen über einen Browser einzurichten, führe <code>aidaemon</code> ohne Konfiguration aus, und zwar in dem Ordner, der seine Konfiguration enthalten wird: <code>~/.aidaemon</code>, der Ordner, den <code>aidaemon service install</code> verwendet. Er gibt einen Link und einen Einmalcode aus. Erreiche den Port <code>8788</code> der Maschine über einen SSH-Tunnel oder deinen eigenen HTTPS-Tunnel, öffne den Link auf deinem Laptop oder Handy und schließe die Einrichtung dort ab (der Code koppelt nur das erste Gerät):</p>
 ${codeBlock(`# on the server
 mkdir -p ~/.aidaemon && cd ~/.aidaemon && aidaemon
 
 # on your laptop
 ssh -L 8788:127.0.0.1:8788 you@your-server
 # then open the printed link in your browser`, 'bash')}
-<p>Lieber im Terminal? Führe <code>aidaemon setup</code> in diesem Ordner aus, um das Modell direkt dort zu verbinden. Damit der Daemon weiterläuft, siehe <a href="/service-install">Als Dienst betreiben</a>. Um die App ohne SSH von anderen Geräten zu erreichen, siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</p>
+<p>Der Tunnel wird nur gebraucht, bis die Einrichtung abgeschlossen ist. Damit der Daemon weiterläuft, siehe <a href="/service-install">Als Dienst betreiben</a>; um ihn von anderen Geräten zu erreichen, siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</p>
 
 <h3>Einen Download prüfen</h3>
-<p>Jede Release-Datei hat auf der Release-Seite eine passende <code>.sha256</code>-Datei. Der Einzeiler-Installer prüft sie für dich.</p>
+<p>Jede Release-Datei hat eine passende <code>.sha256</code>-Prüfsumme und eine <code>.sig</code>-Signatur, erstellt mit dem ed25519-Release-Schlüssel des Projekts (<code>scripts/release-signing-key.pub.pem</code> im Repository). Der Einzeiler-Installer prüft beides, und der <a href="/updates">Selbst-Updater</a> lehnt ein Release ab, das unsigniert oder mit einem anderen Schlüssel signiert ist.</p>
 `
   },
   {
@@ -224,21 +235,24 @@ ssh -L 8788:127.0.0.1:8788 you@your-server
 <p>Das sind nur die Startvorschläge; die App bietet an, was dein Konto tatsächlich auflistet. Siehe <a href="/providers">Anbieter</a> für die Konfiguration, die jeder schreibt.</p>
 ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der Health-Check des Daemons verwenden beide standardmäßig Port 8080. Starte einen von beiden auf einem anderen Port (<code>llama-server --port 8081</code> oder <code>[daemon] health_port</code>) und gib die Adresse von llama.cpp in dessen Formular an.')}
 
-<h2>3. Deine erste Unterhaltung</h2>
-<p>Als Nächstes folgt ein optionaler Schritt, <strong>Reach it from your phone</strong>: Verbinde einen Telegram-, Slack- oder Discord-Bot über sein Token (der Schritt ist erledigt, sobald deine erste Nachricht dort beantwortet wurde), oder drücke <strong>Not now</strong>. Dann öffnet sich deine erste Unterhaltung. Ihre Begrüßung sagt, was der Agent von sich aus tut, wonach er dich zuerst fragt, und bietet Prompts zum Antippen an. Um später von Telegram, Slack oder Discord aus mit deinem Agenten zu sprechen, nutze <strong>Settings &rarr; Reach it from your phone</strong>: Verbinde einen Bot über sein Token, und dieser Schritt ist erledigt, sobald deine erste Nachricht dort beantwortet wurde.</p>
+<h2>3. Dein Handy</h2>
+<p>Als Nächstes zeigt <strong>Use AIDaemon from your phone?</strong> einen QR-Code: Scanne ihn mit der Kamera des Handys, um die App (oder die Web-App) auf dem Handy bereits gekoppelt zu öffnen, oder drücke <strong>Skip for now</strong>. Du kannst später über Settings &rarr; Paired devices &rarr; Pair a phone koppeln.</p>
+
+<h2>4. Deine erste Unterhaltung</h2>
+<p>Als Nächstes folgt ein optionaler Schritt, <strong>Reach it from your phone</strong>: Verbinde einen Telegram-, Slack- oder Discord-Bot über sein Token und sende dem Bot dann den Claim-Code, den der Bildschirm zeigt (<code>/claim XXXX-XXXX-XXXX</code>), damit er weiß, dass du sein Owner bist (der Schritt ist erledigt, sobald deine erste Nachricht dort beantwortet wurde), oder drücke <strong>Not now</strong>. Dann öffnet sich deine erste Unterhaltung. Ihre Begrüßung sagt, was der Agent von sich aus tut, wonach er dich zuerst fragt, und bietet Prompts zum Antippen an. Um später von Telegram, Slack oder Discord aus mit deinem Agenten zu sprechen, nutze <strong>Settings &rarr; Reach it from your phone</strong>: Verbinde einen Bot über sein Token, und dieser Schritt ist erledigt, sobald deine erste Nachricht dort beantwortet wurde.</p>
 
 <h2>Einrichtung über ein Terminal</h2>
-<p>Ohne <code>config.toml</code> in seinem Ordner (dem Ordner, aus dem er gestartet wird) läuft <code>aidaemon</code> im <em>Setup-Modus</em>: das Client Gateway auf seiner üblichen Loopback-Adresse (Port 8788) ohne Agent dahinter, dazu ein Einmal-Link und ein Code für ein Gerät an anderer Stelle. Das erste Gerät, das ihn einlöst, wird zum Owner-Gerät. <code>aidaemon setup</code> übernimmt den Modellschritt stattdessen im Terminal. Der alte interaktive Einrichtungsassistent ist entfernt; <code>aidaemon setup low-latency</code> ist unverändert. Ein zweiter Daemon auf derselben Maschine kann mit <code>AIDAEMON_GATEWAY_PORT</code> einen anderen Setup-Port verwenden.</p>
+<p>Der Daemon liest seine Konfiguration aus <code>$AIDAEMON_HOME</code>, wenn gesetzt, dann aus <code>~/.aidaemon</code>, wenn dort eine <code>config.toml</code> liegt, dann aus dem Ordner, aus dem er gestartet wird. Ohne <code>config.toml</code> dort läuft <code>aidaemon</code> im <em>Setup-Modus</em>: das Client Gateway auf seiner üblichen Loopback-Adresse (Port 8788) ohne Agent dahinter, dazu ein Einmal-Link und ein Code für ein Gerät an anderer Stelle. Das erste Gerät, das ihn einlöst, wird zum Owner-Gerät. <code>aidaemon setup</code> übernimmt den Modellschritt stattdessen im Terminal. Der alte interaktive Einrichtungsassistent ist entfernt; <code>aidaemon setup low-latency</code> ist unverändert. Ein zweiter Daemon auf derselben Maschine kann mit <code>AIDAEMON_GATEWAY_PORT</code> einen anderen Setup-Port verwenden.</p>
 `
   },
   {
     slug: '/app',
     section: 'App',
     title: 'Die AIDaemon-App',
-    description: 'Die AIDaemon-App für Desktop, Web und Terminal: Chat, Genehmigungen, Live-Ansichten des Browsers des Agenten, Projektdateien, Read aloud, Settings und Nutzung.',
+    description: 'Die AIDaemon-App für Desktop, Web, Terminal und Handy: Chat, Genehmigungen, Coding-Agenten, Live-Ansichten, ein Terminal pro Unterhaltung, Projektdateien, Settings und Nutzung.',
     content: () => `
 <h1>Die AIDaemon-App</h1>
-<p class="lead">Eine App für Desktop, Web und Terminal: chatte mit deinem Agenten, beantworte seine Genehmigungsanfragen, sieh ihm bei der Arbeit zu und ändere seine Einstellungen.</p>
+<p class="lead">Eine App für Desktop, Web, Terminal und dein Handy: chatte mit deinem Agenten, beantworte seine Genehmigungsanfragen, sieh ihm bei der Arbeit zu und ändere seine Einstellungen.</p>
 
 <h2>Öffnen</h2>
 <table class="config-table">
@@ -247,7 +261,8 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
 <tr><td>Desktop-Fenster</td><td>Öffne AIDaemon (macOS, Windows) oder führe <code>aidaemon-app</code> aus (Linux). Nach der Einrichtung funktioniert auch <code>aidaemon app</code>, in <code>~/.aidaemon</code> ausgeführt.</td></tr>
 <tr><td>Terminal</td><td><code>aidaemon-app --tui</code> oder <code>aidaemon tui</code>, in <code>~/.aidaemon</code> ausgeführt</td></tr>
 <tr><td>Browser auf diesem Rechner</td><td><code>aidaemon web</code> (in <code>~/.aidaemon</code> ausführen) öffnet den Web-Build und koppelt ihn (im Terminal bestätigen)</td></tr>
-<tr><td>Handy oder anderer Computer</td><td>Koppeln, dann die Adresse des Gateways öffnen. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</td></tr>
+<tr><td>Handy</td><td>Die Android-App (<code>aidaemon-android.apk</code> auf der Release-Seite) oder die Web-App im Browser jedes Handys. Koppel sie über die Desktop-App: Settings &rarr; Paired devices &rarr; <strong>Pair a phone</strong>. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</td></tr>
+<tr><td>Anderer Computer</td><td>Öffne in seinem Browser einen Kopplungslink von <code>aidaemon pair</code> oder <code>/pair_device</code>.</td></tr>
 </tbody>
 </table>
 <p>Die App spricht mit dem Daemon über das <a href="/app/gateway">Client Gateway</a>. Die Downloads und der Installer richten es für dich ein; bei ausgeschaltetem Gateway sagt dir die App, wie du es einschaltest.</p>
@@ -262,16 +277,25 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
   <li><strong>Archive</strong> &mdash; archiviere eine Unterhaltung oder hole sie über ihr Menü zurück. Archivierte findest du im Filter der Seitenleiste unter Archived, und die Suche durchsucht sie ebenfalls. Schreibst du in einem archivierten Chat, kommt er zurück.</li>
   <li><strong>Zum Aktualisieren ziehen</strong> &mdash; ziehe eine Liste über ihren oberen Rand hinaus nach unten, oder drücke auf dem Desktop Cmd/Strg+R. Kehrst du nach 30 Sekunden oder mehr zurück, holt die App von selbst auf.</li>
   <li><strong>Schritte überstehen eine Wiederverbindung</strong> &mdash; verbindest du dich während eines Durchgangs neu, siehst du, was jeder Schritt bekommen und zurückgegeben hat.</li>
+  <li><strong>Nachrichten, die du sendest, während Arbeit läuft</strong>, warten unter "Waiting to send", wo du sie bearbeiten oder entfernen kannst, oder drücke <strong>Send now</strong>, um eine davon beim nächsten Schritt an die laufende Arbeit zu übergeben.</li>
+  <li><strong>Modell und Aufwand pro Unterhaltung</strong> &mdash; wähle Auto oder ein Modell, das du festlegst, und Auto, Low, Medium oder High als Aufwand. Eine Coding-Unterhaltung kann statt auf ein Modell auf einen Coding-Agenten gesetzt werden.</li>
+</ul>
+
+<h2>Details einer Unterhaltung</h2>
+<p>Der Detailbereich einer Unterhaltung hat die Tabs <strong>Changes</strong>, <strong>Files</strong>, <strong>Agents</strong>, <strong>Steps</strong>, <strong>Terminal</strong> und <strong>Browser</strong>.</p>
+<ul>
+  <li><strong>Terminal</strong> &mdash; die eigene Shell der Unterhaltung auf dem Computer des Daemons, gestartet im Ordner ihres Projekts mit einer sauberen Umgebung und am Laufen gehalten, mit End und Restart. Der Agent kann sie lesen (<code>shared_terminal</code>) und eine Zeile nur dann hineintippen, wenn du genau diesen Text erlaubst. Nur ein Gerät, das jede Genehmigung beantworten darf, kann eine öffnen; <code>[shells]</code> schaltet sie ab.</li>
+  <li><strong>Browser</strong> &mdash; der Live-Browser des Agenten, im Bereich angedockt (siehe unten).</li>
 </ul>
 
 <h2>Tastatur</h2>
-<p>Die App ist auf die Tastatur ausgelegt: <kbd>Esc</kbd> stoppt die Arbeit der Sitzung, <kbd>y</kbd>/<kbd>s</kbd>/<kbd>a</kbd>/<kbd>n</kbd> beantworten eine Genehmigungskarte, sobald sie lange genug zum Lesen auf dem Bildschirm war, und eine Palette (<kbd>Ctrl/Cmd+K</kbd>) enthält Sitzungen und Befehle. Die Statuszeile sagt immer, ob der Daemon verbunden ist, sich neu verbindet, nicht läuft oder das Gerät abgemeldet hat.</p>
+<p>Die App ist auf die Tastatur ausgelegt: <kbd>Esc</kbd> stoppt die Arbeit der Sitzung, <kbd>y</kbd>/<kbd>s</kbd>/<kbd>a</kbd>/<kbd>n</kbd> beantworten eine Genehmigungskarte, sobald sie eine Sekunde lang auf dem Bildschirm war, und eine Palette (<kbd>Ctrl/Cmd+K</kbd>) enthält Sitzungen und Befehle. Die Statuszeile sagt immer, ob der Daemon verbunden ist, sich neu verbindet, nicht läuft oder das Gerät abgemeldet hat.</p>
 
 <h2>Genehmigungen</h2>
-<p>Jede Genehmigungskarte aus jedem Chat kann in der App beantwortet werden; die erste Antwort gilt, und die Karte im Chat nennt dann, wer geantwortet hat. Die erste Karte auf jedem Gerät erklärt, wonach der Agent fragt und was jede Antwort bewirkt.</p>
+<p>Jede Genehmigungskarte aus jedem Chat kann in der App beantwortet werden; die erste Antwort gilt, und die Karte im Chat nennt dann, wer geantwortet hat. Die erste Karte auf jedem Gerät erklärt, wonach der Agent fragt und was jede Antwort bewirkt. Allow-Schaltflächen werden eine Sekunde nach dem Erscheinen einer Karte scharf geschaltet, und erneut, wann immer sich eine Karte unter den Mauszeiger schiebt, sodass ein Klick, der woanders hin zielte, sie nicht genehmigen kann.</p>
 
 <h2>Live-Ansichten: zuschauen und übernehmen</h2>
-<p>Der Kopf einer Unterhaltung öffnet eine Live-Ansicht des Browsers des Agenten: sieh ihm bei der Arbeit zu, übernimm die Kontrolle und gib sie zurück. Auf dem Handy funktioniert sie wie ein Browser (tippen zum Klicken, ziehen zum Scrollen, zoomen mit zwei Fingern, tippen mit der Handytastatur); mit Maus und Tastatur funktioniert sie wie ein Remote-Desktop-Fenster. Braucht der Agent dich (eine Anmeldung, ein Captcha), übergibt er dir den Tab mit einer Übernahmekarte in jedem Channel (Open the live view, Done, Not now). Die Anmeldung tippst du selbst ein; der Agent sieht sie nie.</p>
+<p>Der Browser-Tab der Unterhaltung zeigt eine Live-Ansicht des Browsers des Agenten: sieh ihm bei der Arbeit zu, übernimm die Kontrolle und gib sie zurück. Auf dem Handy funktioniert sie wie ein Browser (tippen zum Klicken, ziehen zum Scrollen, zoomen mit zwei Fingern, tippen mit der Handytastatur); mit Maus und Tastatur funktioniert sie wie ein Remote-Desktop-Fenster. Braucht der Agent dich (eine Anmeldung, ein Captcha), übergibt er dir den Tab mit einer Übernahmekarte in jedem Channel (Open the live view, Done, Not now). Die Anmeldung tippst du selbst ein; der Agent sieht sie nie.</p>
 <p>Mit <code>[surfaces] desktop = true</code> (standardmäßig aus, macOS mit Computer Use) können die Bildschirme dieses Computers auf dieselbe Weise beobachtet und gesteuert werden, und <code>aidaemon share-screen</code> koppelt einmalig einen anderen Computer und gibt seinen Hauptbildschirm frei. Siehe <a href="/configuration">Konfiguration &rarr; [surfaces]</a>.</p>
 
 <h2>Projekte und Dateien</h2>
@@ -279,11 +303,17 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
 <p>Eine Unterhaltung in einem Projekt hält, was sie lernt, in den eigenen Notizen dieses Projekts unter <code>~/.aidaemon/projects/&lt;project-id&gt;/memory/</code> fest, getrennt von deinem persönlichen Speicher. Sie bekommt außerdem die eigenen Skills des Repositorys (<code>.agents/skills</code>, <code>.claude/skills</code>) und kann die MCP-Server starten, die seine <code>.mcp.json</code> deklariert, jeden erst, nachdem du seinen genauen Befehl genehmigt hast. Deine eigene <code>~/.aidaemon/AGENTS.md</code> wird als breiteste Anweisungsdatei jedes Projekts geladen.</p>
 
 <h2>Coding-Agenten</h2>
-<p>Jeder Coding-Agent läuft in einem Berechtigungsmodus, den du pro Agent in Settings wählst, und Settings zeigt, ob jeder gerade arbeiten kann. Siehe <a href="/tools/cli-agents">CLI-Agent-Delegierung</a>.</p>
+<p>Die Läufe der Coding-Agenten erscheinen über dem Eingabefeld und im Verlauf unter der Antwort, die sie gestartet hat: was jeder gerade tut, die verstrichene Zeit und Stop, solange er läuft, danach wie er endete und welche Dateien er geändert hat. Läufe, die eine einzige Anfrage gestartet hat, erscheinen als eine Arbeit ("2 agents working together &middot; 1 done") mit Stop all. Die Ansicht jedes Laufs fasst erledigte Arbeit in einer Zeile zusammen ("Changed 3 files &middot; read 6 files &middot; ran 2 commands"), und jede geänderte Datei öffnet ihren Diff.</p>
+<p>Der Tab <strong>Agents</strong> listet die Agent-Sitzungen der Unterhaltung unter dem Namen, den du ihnen gibst. Jede ist ein Teilnehmer mit eigenem Thread: Ein fertiger Agent nimmt eine Folgeanfrage in seiner eigenen Sitzung an, und das Eingabefeld kann einen direkt ansprechen, sogar mit einer Notiz, während er noch arbeitet. Ein Agent, dessen Tarif keine Nutzung mehr übrig hat, zeigt "out of usage until &hellip;" und dann <strong>Continue</strong>, sobald er zurückgesetzt ist. Die Unterhaltungsliste nennt den Coding-Agenten, auf den eine Unterhaltung gesetzt ist.</p>
+<p>Jeder Agent läuft innerhalb der Berechtigungsstufe, die du in Settings wählst. Siehe <a href="/tools/cli-agents">CLI-Agent-Delegierung</a>.</p>
 
 <h2>Settings</h2>
-<p>Die Seite Settings (Desktop, Web und Terminal) zeigt jede Einstellung, die <code>config.toml</code> enthält oder dokumentiert, nach Tabelle sortiert, mit ihrem Wert oder Standard, ob eine Änderung vorher nachfragt und ob sie bei einem Neuladen oder einem Neustart wirksam wird. Bearbeite Einstellungen direkt, speichere Secrets im Schlüsselbund, wechsle Anbieter und füge Failovers hinzu, verwalte MCP-Server und Bots und lade neu oder starte neu. Sicherheitsrelevante Änderungen (Secrets, <code>base_url</code>, erlaubte Benutzer, das Gateway, MCP- und CLI-Agent-Befehle) warten wie jede Karte auf deine Genehmigung.</p>
+<p>Settings, Automations, Memory und System teilen sich eine Navigationsleiste; auf dem Handy ist Settings das Zahnrad im Kopf der Seitenleiste. Die Seite Settings (Desktop, Web und Terminal) zeigt jede Einstellung, die <code>config.toml</code> enthält oder dokumentiert, nach Tabelle sortiert, mit ihrem Wert oder Standard, ob eine Änderung vorher nachfragt und ob sie bei einem Neuladen oder einem Neustart wirksam wird. Bearbeite Einstellungen direkt, speichere Secrets im Schlüsselbund, wechsle Anbieter und füge Failovers hinzu, verwalte MCP-Server und Bots und lade neu oder starte neu. Sicherheitsrelevante Änderungen (Secrets, <code>base_url</code>, erlaubte Benutzer, das Gateway, MCP- und CLI-Agent-Befehle) warten wie jede Karte auf deine Genehmigung.</p>
 <p>Settings zeigt außerdem, <strong>was jedes Konto verbraucht hat und was noch übrig ist</strong>: die 5-Stunden- und Wochenlimits eines ChatGPT-Tarifs und das Guthaben eines OpenRouter-Schlüssels, jeweils mit Anzeige und Zeitpunkt des Zurücksetzens.</p>
+<p><strong>AIDaemon permissions</strong> legt seine eine Berechtigungsstufe fest: Read only, Standard oder Full access (<code>[authority] owner_default</code>; <code>/trustall</code> schaltet Full access ein und aus). Sie ist das Höchste, was AIDaemon, seine Sub-Agenten und jeder Coding-Agent tun dürfen. Sie aus einer App oder einem Chat anzuheben, braucht eine Genehmigung von einem gekoppelten Gerät; sie zu senken, gilt sofort.</p>
+
+<h2>Seite System</h2>
+<p>Die Seite System listet die Versionen des Daemons und dieser App, das Modell und seine Fallbacks, wie die App den Daemon erreicht (dieser Computer, Peer-to-Peer direkt oder über ein Relay, oder ein Tunnel), den Token-Verbrauch, Hintergrundjobs, Health-Checks, Chat-Bots, gekoppelte Geräte und jeden Node mit seiner Art, seiner Firmware und ob er online ist.</p>
 
 <h2>Automatisierungen</h2>
 <p>Zeitpläne dürfen eine IANA-Zeitzone nennen ("jeden Werktag um 8 Uhr Europe/Madrid") und folgen deren Sommerzeit. Automatisierungskarten zeigen die Zone des Zeitplans und die Läufe in deiner Zeit; ein Lauf, der verpasst wurde, während der Daemon aus war, wird als Missed aufgeführt. Siehe <a href="/scheduler">Geplante Aufgaben</a>.</p>
@@ -293,10 +323,10 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
     slug: '/app/gateway',
     section: 'App',
     title: 'Client Gateway & Kopplung',
-    description: 'Das Client Gateway bedient die AIDaemon-App und gekoppelte Geräte: Konfigurationsschlüssel, Befehle, Kopplung, Tunnel und das Client-Protokoll.',
+    description: 'Das Client Gateway bedient die AIDaemon-App und gekoppelte Geräte: ein Handy koppeln, Fernzugriff über iroh ohne Tunnel, Konfigurationsschlüssel, Befehle und das Client-Protokoll.',
     content: () => `
 <h1>Client Gateway &amp; Kopplung</h1>
-<p class="lead">Das Client Gateway stellt das AIDaemon Client Protocol für deine eigenen Apps und gekoppelte Geräte bereit. Es lauscht nur auf Loopback; andere Geräte erreichen es über einen Tunnel.</p>
+<p class="lead">Das Client Gateway stellt das AIDaemon Client Protocol für deine eigenen Apps und gekoppelte Geräte bereit. Es lauscht nur auf Loopback; Handys und andere Computer erreichen es über eine Ende-zu-Ende-verschlüsselte Peer-to-Peer-Verbindung, ohne Tunnel, offenen Port oder Konto.</p>
 
 <h2>Einschalten</h2>
 <p>Die Downloads für macOS und Windows und die Ersteinrichtung schalten es für dich ein. Von Hand:</p>
@@ -319,27 +349,45 @@ ${configTable([
   ['app_dir', 'string', 'null', 'Verzeichnis des Web-Builds der App, bereitgestellt unter <code>/client/v1/next/</code>. Der Installer legt ihn in <code>~/.aidaemon/app-web</code> ab. Leer: dieser installierte Build wird bereitgestellt, wenn vorhanden.'],
 ])}
 
+<h3>[client_gateway.remote]</h3>
+${configTable([
+  ['enabled', 'bool', 'true', 'Fernzugriff über iroh, eingeschaltet, sobald das Gateway es ist'],
+  ['relays', 'array', '[]', 'URLs deiner eigenen <code>iroh-relay</code>-Server. Leer: das Relay des Projekts, <code>relay.aidaemon.ai</code>, und seine Adresssuche'],
+  ['web_app', 'string', '"https://app.aidaemon.ai"', 'Wo sich ein Handy ohne App über einen QR-Code koppelt: die Web-App des Projekts oder deine eigene Kopie des Web-Builds; <code>""</code> für Links, die nur die App öffnen'],
+])}
+
 <h2>Endpunkte</h2>
 <ul>
   <li><code>/client/v1/ws</code> &mdash; WebSocket</li>
   <li><code>POST /client/v1/commands</code> und Long-Poll <code>GET /client/v1/events</code></li>
   <li><code>/client/v1/next/</code> &mdash; die Web-App (<code>/client/v1/app</code> leitet dorthin weiter)</li>
 </ul>
-<p>Das aktuelle Client-Protokoll ist <strong>1.39</strong>. Clients setzen ohne Verluste oder Duplikate ab ihrem letzten Ereignis fort.</p>
+<p>Das aktuelle Client-Protokoll ist <strong>1.58</strong>. Clients setzen ohne Verluste oder Duplikate ab ihrem letzten Ereignis fort. Die Challenge-Anmeldung nennt den Daemon, für den sie gedacht ist (1.51), daher brauchen Apps älter als 0.23.0 ein Update, bevor sie sich von einem anderen Gerät per Challenge anmelden.</p>
 
 <h2>Das lokale Token</h2>
 <p>Apps auf derselben Maschine melden sich mit dem lokalen Token an, das unter <code>~/.aidaemon/client-token</code> gespeichert ist (nur für den Owner lesbar) und beim ersten Gebrauch erzeugt wird. <code>aidaemon client-token</code> erzeugt ein neues und speichert es dort (das alte Token funktioniert sofort nicht mehr); mit <code>--print</code> gibst du es für Skripte aus. Führe <code>aidaemon client-token</code>, <code>aidaemon pair</code> und <code>aidaemon web</code> in <code>~/.aidaemon</code> aus, dem Ordner des Daemons.</p>
 
 <h2>Handys und Browser koppeln</h2>
+<p>Am schnellsten geht es so: Öffne in der Desktop-App <strong>Settings &rarr; Paired devices &rarr; Pair a phone</strong>. Dort siehst du einen QR-Code für die Kamera des Handys, eine Schaltfläche <strong>Send to my phone</strong> (das Teilen-Menü des Systems) und <strong>Copy link</strong>; das Handy genehmigst du direkt dort. Oder:</p>
 <ol>
-  <li>Sende <code>/pair_device</code> in einem Chat oder führe <code>aidaemon pair</code> in einem Terminal aus <code>~/.aidaemon</code> aus (es zeigt einen QR-Code). Das erzeugt einen Einmalcode, der zehn Minuten gültig ist.</li>
-  <li>Öffne den Link auf dem Gerät. Es löst den Code mit seinem eigenen Schlüssel ein.</li>
-  <li>Bestätige in diesem Chat oder Terminal.</li>
+  <li>Sende <code>/pair_device</code> in einem Chat oder führe <code>aidaemon pair</code> in einem Terminal aus (es zeigt einen QR-Code). Das erzeugt einen Einmalcode, der zehn Minuten gültig ist.</li>
+  <li>Öffne den Link auf dem Gerät und tippe auf <strong>Open AIDaemon</strong>. Der Link öffnet die eigene Kopplungsseite deines Daemons (<code>/client/v1/pair</code>), die die Kopplung an die App (oder ihre Store-Seite) übergibt oder stattdessen diesen Browser koppelt. Die Kopplungsdaten stehen hinter dem <code>#</code>, den Browser nie an einen Server senden. Den Link in die App einzufügen, funktioniert auch.</li>
+  <li>Bestätige in diesem Chat oder Terminal. Kopplungslinks fragen immer nach deiner Bestätigung und nennen den Daemon.</li>
 </ol>
-<p>Jedes gekoppelte Gerät erhält kurzlebige Tokens mit seinen Scopes (observe, chat, approve und control für Live-Ansichten). <code>/devices</code> listet Geräte auf, und <code>/revoke_device &lt;id&gt;</code> beendet sofort die Tokens und offenen Verbindungen eines Geräts.</p>
+<p>Ein Handy ohne App öffnet die Web-App unter <code>https://app.aidaemon.ai</code> (oder deiner <code>web_app</code>), bereits gekoppelt, und erreicht deinen Daemon über seinen Schlüssel durch das Relay. Das Handy bewahrt seinen Schlüssel im iOS-Schlüsselbund oder im privaten App-Speicher von Android auf. Eine App, die der Daemon abgelehnt hat oder die ihn zwei Minuten lang nicht erreicht hat, bietet <strong>Pair again</strong> an.</p>
+<p>Jedes gekoppelte Gerät erhält kurzlebige Tokens mit seinen Scopes (observe, chat, approve und control für Live-Ansichten). <code>/devices</code> listet Geräte auf, und <code>/revoke_device &lt;id&gt;</code> beendet sofort die Tokens, offenen Verbindungen und Dateilinks eines Geräts. Ein gekoppeltes Gerät kann selbst keine Geräte koppeln oder entkoppeln.</p>
 
-<h2>Von anderen Geräten erreichen</h2>
-<p>Das Gateway lauscht nur auf Loopback. Lass den Daemon den Tunnel selbst betreiben:</p>
+<h2>Fernzugriff über iroh</h2>
+<p>Der Fernzugriff ist eingeschaltet, sobald das Client Gateway es ist. Der Daemon hat einen eigenen Schlüssel (<code>~/.aidaemon/remote-key</code>), und Kopplungslinks und QR-Codes tragen seine Adresse. Die App verbindet sich direkt mit deinem Computer, wenn das Netzwerk es erlaubt, und sonst über ein Relay: standardmäßig das <code>relay.aidaemon.ai</code> des Projekts oder deine eigenen <code>iroh-relay</code>-Server in <code>relays</code>. Der Verkehr ist Ende-zu-Ende-verschlüsselt, sodass ein Relay die Adresse deines Computers sieht, aber nie, was er sagt.</p>
+<ul>
+  <li>Über diesen Weg darf ein Gerät nur koppeln und sich anmelden, bis es eine Sitzung hat, eine Sitzung funktioniert nur von dem Gerät aus, das sich für sie angemeldet hat, und das lokale Token des Owners wird abgelehnt.</li>
+  <li>Bilder und Dateien, Live-Ansichten, Unterhaltungsterminals und <code>aidaemon share-screen</code> funktionieren ebenfalls darüber, über eine lokale Brücke in der App.</li>
+  <li>Auf dem Relay des Projekts veröffentlicht der Daemon unter <code>dns.aidaemon.ai</code>, auf welchem Relay er ist (nur die Relay-URL, signiert mit seinem Schlüssel, nie eine IP-Adresse), sodass eine App, deren gespeichertes Relay veraltet ist, ihn trotzdem findet. Selbst gehostete Relays nutzen keines von beidem.</li>
+  <li><code>[client_gateway.remote] enabled = false</code> schaltet ihn ab. Die Relay- und Lookup-Server des Projekts sind wie in <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a> eingerichtet.</li>
+</ul>
+
+<h2>Tunnel (optional)</h2>
+<p>Du brauchst keinen Tunnel, um AIDaemon zu erreichen. Nutze einen nur, wenn du das Gateway unter einer eigenen Adresse haben möchtest. Lass den Daemon den Tunnel selbst betreiben:</p>
 ${codeBlock(`[exposure.client_gateway]
 adapter = "tailscale"        # private to your tailnet; mode = "funnel" makes it public`, 'toml', 'config.toml')}
 <p>Adapter: <code>tailscale</code> (<code>serve</code> oder <code>funnel</code>), <code>cloudflare</code> (<code>named</code> oder <code>quick</code> für eine Wegwerfadresse), <code>manual</code> (die <code>url</code> eines Reverse-Proxys, den du betreibst) und <code>command</code>. <code>cloudflared</code> oder <code>tailscale</code> muss im <code>PATH</code> liegen oder mit <code>binary = "..."</code> benannt sein. Änderungen gelten nach einem Neustart; <code>/exposure</code> zeigt den Zustand jedes Tunnels. Ein SSH-Tunnel zu Port 8788 funktioniert ebenfalls.</p>
@@ -384,7 +432,7 @@ ${callout('warn', 'Hinweis zur Fast-Stufe', 'Setze <code>provider.models.fast</c
 <h2>[telegram]</h2>
 ${configTable([
   ['bot_token', 'string', '—', 'Telegram-Bot-Token von @BotFather (erforderlich)'],
-  ['allowed_user_ids', 'array', '[]', 'Numerische Telegram-Benutzer-IDs, die chatten dürfen. Leer: Wer dem Bot als Erstes direkt schreibt, wird sein Owner, und sonst darf niemand.'],
+  ['allowed_user_ids', 'array', '[]', 'Numerische Telegram-Benutzer-IDs, die chatten dürfen. Leer: Der Bot hat noch keinen Owner und antwortet nur auf eine Direktnachricht mit seinem einmaligen Claim-Code (<code>/claim XXXX-XXXX-XXXX</code>); wer ihn sendet, wird sein Owner, und sonst darf niemand.'],
 ])}
 
 <h2>[slack]</h2>
@@ -393,7 +441,7 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Den Slack-Channel aktivieren'],
   ['app_token', 'string', '—', 'Slack App-Level Token für Socket Mode (<code>xapp-...</code>)'],
   ['bot_token', 'string', '—', 'Slack Bot Token für die Web API (<code>xoxb-...</code>)'],
-  ['allowed_user_ids', 'array', '[]', 'Slack-Benutzer-IDs, die interagieren dürfen. Leer: Wer dem Bot als Erstes direkt schreibt, wird sein Owner, und sonst darf niemand.'],
+  ['allowed_user_ids', 'array', '[]', 'Slack-Benutzer-IDs, die interagieren dürfen. Leer: Der Bot hat noch keinen Owner und antwortet nur auf eine Direktnachricht mit seinem einmaligen Claim-Code (<code>/claim XXXX-XXXX-XXXX</code>); wer ihn sendet, wird sein Owner, und sonst darf niemand.'],
   ['use_threads', 'bool', 'true', 'Standardmäßig in Threads antworten'],
 ])}
 
@@ -401,7 +449,7 @@ ${configTable([
 <p>Erfordert das Feature-Flag <code>discord</code> beim Kompilieren. Die vollständige Einrichtungsanleitung findest du unter <a href="/discord">Discord</a>.</p>
 ${configTable([
   ['bot_token', 'string', '&mdash;', 'Discord-Bot-Token aus dem Developer Portal'],
-  ['allowed_user_ids', 'array', '[]', 'Discord-Benutzer-IDs, die interagieren dürfen. Leer: Wer dem Bot als Erstes direkt schreibt, wird sein Owner, und sonst darf niemand.'],
+  ['allowed_user_ids', 'array', '[]', 'Discord-Benutzer-IDs, die interagieren dürfen. Leer: Der Bot hat noch keinen Owner und antwortet nur auf eine Direktnachricht mit seinem einmaligen Claim-Code (<code>/claim XXXX-XXXX-XXXX</code>); wer ihn sendet, wird sein Owner, und sonst darf niemand.'],
   ['guild_id', 'integer', 'null', 'Optionale Guild-/Server-ID, um den Bot auf einen einzelnen Server zu beschränken'],
 ])}
 
@@ -442,8 +490,8 @@ ${configTable([
 ${configTable([
   ['allowed_prefixes', 'array', '(see below)', 'Befehlspräfixe, die ohne Bestätigung des Benutzers automatisch genehmigt werden'],
   ['initial_timeout_secs', 'integer', '30', 'Timeout in Sekunden für die erste Befehlsausführung'],
-  ['max_output_chars', 'integer', '4000', 'Befehlsausgabe über dieser Länge abschneiden'],
-  ['permission_mode', 'string', '"default"', 'Risiko-Berechtigungsmodus: <code>default</code>, <code>cautious</code> oder <code>yolo</code>. Siehe <a href="/tools/command-risk">Befehlsrisiko</a>.'],
+  ['max_output_chars', 'integer', '16000', 'Ausgabe, die inline behalten wird; eine längere Ausgabe wird vollständig im Spill-Ordner der Sitzung gespeichert, und der Schnitt behält Anfang und Ende und nennt diese Datei'],
+  ['permission_mode', 'string', '"default"', 'Wie lange Genehmigungen gelten: <code>default</code> oder <code>cautious</code>. Siehe <a href="/tools/command-risk">Befehlsrisiko</a>. Ein älteres <code>yolo</code> wird beim Start zu <code>[authority] owner_default = "full_access"</code>.'],
   ['confinement', 'string', '"host"', '<code>host</code> führt Befehle als du aus; <code>sandbox</code> führt jeden in der Sandbox des Betriebssystems aus (seatbelt unter macOS, bubblewrap oder die Codex-Sandbox unter Linux) mit aufgabenbezogenem Datei- und Netzwerkzugriff'],
 ])}
 
@@ -452,6 +500,19 @@ ${codeBlock(`ls, cat, head, tail, echo, date, whoami, pwd, find, wc,
 grep, tree, file, stat, uname, df, du, ps, which, env, printenv`, 'text')}
 
 ${callout('warn', 'Shell-Operatoren', 'Ein verketteter Befehl (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) läuft nur dann ohne Nachfrage, wenn jeder Teil mit einem Programm aus <code>allowed_prefixes</code> beginnt. Befehle mit <code>$()</code> oder Backticks, Umleitungen in Dateien oder über ein anderes Programm gestartete Programme fragen immer nach.')}
+
+<h2>[authority]</h2>
+<p>Die eine Berechtigungsstufe von AIDaemon (Settings: AIDaemon permissions). Sie ist das Höchste, was AIDaemon, seine Sub-Agenten und jeder Coding-Agent tun dürfen.</p>
+${configTable([
+  ['owner_default', 'string', '"full"', '<code>read_only</code> (nur Tools, die lesen), <code>full</code> (Standard: jedes Tool, riskante Terminalbefehle werden vorher erfragt) oder <code>full_access</code> (jeder Terminalbefehl läuft ohne Nachfrage; <code>/trustall</code> schaltet ihn um). Sie aus einer App oder einem Chat anzuheben, braucht eine Genehmigung von einem gekoppelten Gerät; sie zu senken, gilt sofort.'],
+])}
+
+<h2>[shells]</h2>
+<p>Ein Terminal pro Unterhaltung in der App (der Tab Terminal im Detailbereich), das du und der Agent gemeinsam nutzt.</p>
+${configTable([
+  ['enabled', 'bool', 'true', 'Unterhaltungsterminals anbieten'],
+  ['max_shells', 'integer', '16', 'Gleichzeitig laufende Shells, über alle Unterhaltungen hinweg'],
+])}
 
 <h2>[daemon]</h2>
 ${configTable([
@@ -511,8 +572,9 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Das Client Gateway bereitstellen'],
   ['bind', 'string', '"127.0.0.1"', 'Nur Loopback'],
   ['port', 'integer', '8788', 'Lauschport'],
-  ['public_url', 'string', 'null', 'Adresse des HTTPS-Tunnels für Kopplungslinks'],
+  ['public_url', 'string', 'null', 'Adresse des HTTPS-Tunnels für Kopplungslinks (optional; Fernzugriff über iroh braucht keine)'],
 ])}
+<p><code>[client_gateway.remote]</code> (<code>enabled</code>, <code>relays</code>, <code>web_app</code>) steuert den Fernzugriff über iroh; siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</p>
 
 <h2>[surfaces]</h2>
 <p>Live-Ansichten: den Browser des Agenten von einer gekoppelten App aus beobachten und übernehmen.</p>
@@ -533,7 +595,13 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Das Tool zur CLI-Agent-Delegierung aktivieren'],
   ['timeout_secs', 'integer', '600', 'Nach dieser Zeit läuft ein CLI-Agent im Hintergrund weiter, und sein Ergebnis wird zugestellt, wenn er fertig ist'],
   ['max_output_chars', 'integer', '16000', 'Globale maximale Ausgabelänge von CLI-Agenten'],
+  ['max_concurrent', 'integer', '6', 'Gleichzeitig laufende Coding-Agenten über alle Unterhaltungen hinweg; spätere Starts warten in der Warteschlange und starten von selbst'],
+  ['background_timeout_secs', 'integer', '0', 'Optionale Gesamtzeitgrenze für einen Hintergrundlauf (pausiert, solange auf eine Genehmigung gewartet wird). <code>0</code>: keine'],
+  ['idle_timeout_secs', 'integer', '600', 'Ein Hintergrundlauf, der so lange still ist, wird als hängend gestoppt (pausiert, solange auf eine Genehmigung gewartet wird)'],
 ])}
+
+<h2>[cli_agents.permissions]</h2>
+<p>Wie viel jeder Coding-Agent von sich aus tun darf, nach Name, nie mehr, als <code>[authority] owner_default</code> erlaubt: <code>same</code> (wie AIDaemon), <code>checked</code>, <code>every_command</code> oder <code>full_access</code>. Ein nicht aufgeführter Agent läuft geprüft, wenn das möglich ist. Settings: Coding agent permissions.</p>
 
 <h2>[cli_agents.tools.&lt;name&gt;]</h2>
 ${configTable([
@@ -591,7 +659,7 @@ ${configTable([
 <p>Native macOS-Apps bedienen (mit <code>--features computer_use-macos</code> bauen). Standardmäßig <code>enabled = false</code>.</p>
 
 <h2>[exposure.client_gateway]</h2>
-<p>Ein Tunnel, den der Daemon betreibt, damit andere Geräte die App erreichen können. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</p>
+<p>Ein optionaler Tunnel, den der Daemon betreibt, damit das Gateway eine eigene Adresse hat; Handys erreichen es auch ohne. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</p>
 
 <h2>Secrets-Verwaltung</h2>
 <p>Sensible Konfigurationswerte unterstützen neben Klartext zwei Auflösungsmethoden sowie einen optionalen reinen Env-Speichermodus:</p>
@@ -958,7 +1026,7 @@ ${codeBlock(`[telegram]
 bot_token = "keychain"   # or the token itself, or "\${TELEGRAM_BOT_TOKEN}"
 allowed_user_ids = [123456789]`, 'toml', 'config.toml')}
 
-${callout('warn', 'Zugriffskontrolle', 'Ist <code>allowed_user_ids</code> leer, wird die <strong>erste Person, die dem Bot privat schreibt</strong>, sein Owner, und diese ID wird in config.toml gespeichert. Gruppennachrichten werden abgelehnt, bis ein Owner existiert. Setze <code>allowed_user_ids</code>, bevor du den Namen des Bots weitergibst.')}
+${callout('warn', 'Zugriffskontrolle', 'Ist <code>allowed_user_ids</code> leer, antwortet der Bot nur auf eine Direktnachricht mit seinem einmaligen <strong>Claim-Code</strong> (<code>/claim XXXX-XXXX-XXXX</code>). Der Code wird dort angezeigt, wo der Bot verbunden wurde: in der Antwort auf <code>/connect</code>, auf dem Einrichtungsbildschirm oder im Daemon-Log bei einem Bot aus config.toml. Wer ihn sendet, wird der Owner, und diese ID wird in config.toml gespeichert. Gruppennachrichten werden abgelehnt, bis ein Owner existiert.')}
 
 <h2>Owner und Gäste</h2>
 <p>Owner werden pro Plattform unter <code>[users] owner_ids</code> aufgeführt. Sind keine gesetzt, ist jeder erlaubte Benutzer ein Owner. Nur Owner können Genehmigungen beantworten und Befehle ausführen, die etwas ändern; andere erlaubte Benutzer sind Gäste.</p>
@@ -1159,7 +1227,11 @@ ${callout('info', 'Ablauf', 'Eine unbeantwortete Karte läuft nach 5 Minuten ab,
   <li>Befehle, die Fähigkeiten über die Aufgabe hinaus verlangen</li>
   <li>Befehle, die geschützte Zugangsdaten-Pfade berühren, auch wenn sie zuvor erlaubt waren</li>
   <li>Neue Befehle, die im Hintergrund weiterlaufen würden (detached)</li>
+  <li>Schreibvorgänge, die Persistenz einpflanzen würden: Shell-Startdateien, LaunchAgents, systemd-Units, cron, Git-Hooks, <code>~/.aidaemon/AGENTS.md</code></li>
+  <li>Änderungen an Konfiguration, OAuth, HTTP-Authentifizierung, Skills, MCP-Servern, Coding-Agenten oder an den Anweisungen, dem Arbeitsbereich oder dem Zeitplan einer Automatisierung</li>
+  <li>Nachdem der Agent Text gelesen hat, den jemand anderes geschrieben hat (eine Webseite, eine E-Mail, die Anweisungen eines Projekts von außerhalb deiner vertrauenswürdigen Ordner), wird jede nach außen gerichtete Aktion, die er dann versucht, nur an dem gemessen, worum <em>du</em> gebeten hast</li>
 </ul>
+<p>Eine Erlaubnis &bdquo;für die Sitzung&ldquo; deckt nur ihren eigenen Chat und den Unterbefehl dieses Programms ab, nie einen Aufruf, der über seine Flags mehr ausführt (<code>git -c</code>, <code>curl -d @file</code>, das <code>-c</code> eines Interpreters). In einem Gruppenchat bürgen nur die eigenen Nachrichten des Anfragenden für eine Adresse, an die der Agent sendet.</p>
 
 ${callout('warn', 'Verkettete Befehle', 'Ein verketteter Befehl (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) gilt nur dann als erlaubt, wenn das Programm jedes Teils auf deiner dauerhaften Erlaubnisliste steht. Eine Erlaubnis, die du für eine Sitzung gegeben hast, schaltet nie eine Kette frei. Befehlssubstitution (<code>$()</code>, Backticks) wird nie von einer Erlaubnis abgedeckt.')}
 
@@ -1224,7 +1296,7 @@ ${configTable([
   ['enabled', 'bool', 'false', 'Für ältere Konfigurationen beibehalten; der Bot startet, sobald beide Tokens gesetzt sind.'],
   ['app_token', 'string', '&mdash;', 'App-Level Token für Socket Mode (<code>xapp-...</code>). Unterstützt <code>"keychain"</code> und <code>$&#123;ENV&#125;</code>.'],
   ['bot_token', 'string', '&mdash;', 'Bot User OAuth Token (<code>xoxb-...</code>). Unterstützt <code>"keychain"</code> und <code>$&#123;ENV&#125;</code>.'],
-  ['allowed_user_ids', 'array', '[]', 'Slack-Benutzer-IDs, die den Bot nutzen dürfen. Ist die Liste leer und sind keine Owner gesetzt, übernimmt ihn die erste Person, die ihm eine DM schreibt.'],
+  ['allowed_user_ids', 'array', '[]', 'Slack-Benutzer-IDs, die den Bot nutzen dürfen. Ist die Liste leer und sind keine Owner gesetzt, wird der Bot über eine DM mit seinem einmaligen Claim-Code übernommen.'],
   ['use_threads', 'bool', 'true', 'Standardmäßig in Threads antworten. Jeder Thread bekommt seinen eigenen Sitzungskontext.'],
 ])}
 
@@ -1256,7 +1328,7 @@ ${configTable([
 <p>Mit aktiviertem <code>use_threads</code> beantwortet der Bot eine Nachricht auf oberster Ebene eines Channels in einem neuen Thread, sodass diese Unterhaltung ihre eigene Sitzung bekommt. Sitzungs-IDs tragen den Namen des Bots als Präfix, sodass mehrere Bots nie eine Sitzung teilen.</p>
 <p>Jede Sitzung führt ihren eigenen Gesprächsverlauf, Arbeitsspeicher und Faktenkontext.</p>
 
-${callout('warn', 'Zugriffskontrolle', 'Sind sowohl <code>allowed_user_ids</code> als auch die Slack-Owner-Liste leer, wird die erste Person, die dem Bot eine DM schreibt, sein Owner und in der Konfiguration gespeichert. Personen, die nicht auf der Liste stehen und den Bot per @ erwähnen, erhalten eine eingeschränkte öffentliche Rolle, die keine Befehle ausführen kann. Setze <code>allowed_user_ids</code> im Produktivbetrieb.')}
+${callout('warn', 'Zugriffskontrolle', 'Sind sowohl <code>allowed_user_ids</code> als auch die Slack-Owner-Liste leer, antwortet der Bot nur auf eine DM mit seinem einmaligen Claim-Code (<code>/claim XXXX-XXXX-XXXX</code>, angezeigt auf dem Einrichtungsbildschirm oder im Daemon-Log); wer ihn sendet, wird sein Owner und in der Konfiguration gespeichert. Personen, die nicht auf der Liste stehen und den Bot per @ erwähnen, erhalten eine eingeschränkte öffentliche Rolle, die keine Befehle ausführen kann. Setze <code>allowed_user_ids</code> im Produktivbetrieb.')}
 `
   },
   {
@@ -1398,7 +1470,11 @@ ${callout('info', 'Ablauf', 'Eine unbeantwortete Karte läuft nach 5 Minuten ab,
   <li>Befehle, die Fähigkeiten über die Aufgabe hinaus verlangen</li>
   <li>Befehle, die geschützte Zugangsdaten-Pfade berühren, auch wenn sie zuvor erlaubt waren</li>
   <li>Neue Befehle, die im Hintergrund weiterlaufen würden (detached)</li>
+  <li>Schreibvorgänge, die Persistenz einpflanzen würden: Shell-Startdateien, LaunchAgents, systemd-Units, cron, Git-Hooks, <code>~/.aidaemon/AGENTS.md</code></li>
+  <li>Änderungen an Konfiguration, OAuth, HTTP-Authentifizierung, Skills, MCP-Servern, Coding-Agenten oder an den Anweisungen, dem Arbeitsbereich oder dem Zeitplan einer Automatisierung</li>
+  <li>Nachdem der Agent Text gelesen hat, den jemand anderes geschrieben hat (eine Webseite, eine E-Mail, die Anweisungen eines Projekts von außerhalb deiner vertrauenswürdigen Ordner), wird jede nach außen gerichtete Aktion, die er dann versucht, nur an dem gemessen, worum <em>du</em> gebeten hast</li>
 </ul>
+<p>Eine Erlaubnis &bdquo;für die Sitzung&ldquo; deckt nur ihren eigenen Chat und den Unterbefehl dieses Programms ab, nie einen Aufruf, der über seine Flags mehr ausführt (<code>git -c</code>, <code>curl -d @file</code>, das <code>-c</code> eines Interpreters). In einem Gruppenchat bürgen nur die eigenen Nachrichten des Anfragenden für eine Adresse, an die der Agent sendet.</p>
 
 ${callout('warn', 'Verkettete Befehle', 'Ein verketteter Befehl (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) gilt nur dann als erlaubt, wenn das Programm jedes Teils auf deiner dauerhaften Erlaubnisliste steht. Eine Erlaubnis, die du für eine Sitzung gegeben hast, schaltet nie eine Kette frei. Befehlssubstitution (<code>$()</code>, Backticks) wird nie von einer Erlaubnis abgedeckt.')}
 
@@ -1438,7 +1514,7 @@ owner_ids = { discord = ["123456789012345678"] }`, 'toml', 'config.toml')}
 
 ${configTable([
   ['bot_token', 'string', '&mdash;', 'Discord-Bot-Token aus dem Developer Portal. Unterstützt <code>"keychain"</code>.'],
-  ['allowed_user_ids', 'array', '[]', 'Discord-Benutzer-IDs (Ganzzahlen), die dem Bot eine DM schreiben dürfen. Ist die Liste leer und sind keine Owner gesetzt, übernimmt ihn die erste Person, die ihm eine DM schreibt.'],
+  ['allowed_user_ids', 'array', '[]', 'Discord-Benutzer-IDs (Ganzzahlen), die dem Bot eine DM schreiben dürfen. Ist die Liste leer und sind keine Owner gesetzt, wird der Bot über eine DM mit seinem einmaligen Claim-Code übernommen.'],
   ['guild_id', 'integer', 'null', 'Optionale Server-ID. Slash-Befehle werden auf diesem Server registriert, wo sie sofort erscheinen, statt global, was bis zu einer Stunde dauern kann. Sie begrenzt nicht, wo der Bot antwortet.'],
 ])}
 
@@ -1611,7 +1687,11 @@ ${callout('info', 'Ablauf', 'Eine unbeantwortete Karte läuft nach 5 Minuten ab,
   <li>Befehle, die Fähigkeiten über die Aufgabe hinaus verlangen</li>
   <li>Befehle, die geschützte Zugangsdaten-Pfade berühren, auch wenn sie zuvor erlaubt waren</li>
   <li>Neue Befehle, die im Hintergrund weiterlaufen würden (detached)</li>
+  <li>Schreibvorgänge, die Persistenz einpflanzen würden: Shell-Startdateien, LaunchAgents, systemd-Units, cron, Git-Hooks, <code>~/.aidaemon/AGENTS.md</code></li>
+  <li>Änderungen an Konfiguration, OAuth, HTTP-Authentifizierung, Skills, MCP-Servern, Coding-Agenten oder an den Anweisungen, dem Arbeitsbereich oder dem Zeitplan einer Automatisierung</li>
+  <li>Nachdem der Agent Text gelesen hat, den jemand anderes geschrieben hat (eine Webseite, eine E-Mail, die Anweisungen eines Projekts von außerhalb deiner vertrauenswürdigen Ordner), wird jede nach außen gerichtete Aktion, die er dann versucht, nur an dem gemessen, worum <em>du</em> gebeten hast</li>
 </ul>
+<p>Eine Erlaubnis &bdquo;für die Sitzung&ldquo; deckt nur ihren eigenen Chat und den Unterbefehl dieses Programms ab, nie einen Aufruf, der über seine Flags mehr ausführt (<code>git -c</code>, <code>curl -d @file</code>, das <code>-c</code> eines Interpreters). In einem Gruppenchat bürgen nur die eigenen Nachrichten des Anfragenden für eine Adresse, an die der Agent sendet.</p>
 
 ${callout('warn', 'Verkettete Befehle', 'Ein verketteter Befehl (<code>;</code> <code>|</code> <code>&amp;&amp;</code> <code>||</code>) gilt nur dann als erlaubt, wenn das Programm jedes Teils auf deiner dauerhaften Erlaubnisliste steht. Eine Erlaubnis, die du für eine Sitzung gegeben hast, schaltet nie eine Kette frei. Befehlssubstitution (<code>$()</code>, Backticks) wird nie von einer Erlaubnis abgedeckt.')}
 
@@ -1709,7 +1789,7 @@ ${configTable([
   ['description', 'string', '—', 'Ein paar Worte, die dir angezeigt werden, während er läuft'],
   ['pid', 'integer', '—', 'Prozess-ID, erforderlich für check/kill'],
 ])}
-<p>Der Trust-All-Modus ist der Befehl <code>/trustall</code> des Owners, nie eine Tool-Aktion.</p>
+<p>Full access (jeder Befehl ohne Nachfrage) ist die Berechtigungsstufe von AIDaemon, gesetzt in Settings oder mit dem Befehl <code>/trustall</code> des Owners, nie durch eine Tool-Aktion. Siehe <a href="/configuration">Konfiguration &rarr; [authority]</a>.</p>
 
 <h2>Genehmigungslogik</h2>
 <p>Ein Befehl läuft ohne Nachfrage, wenn eine dieser Bedingungen zutrifft:</p>
@@ -1725,7 +1805,7 @@ ${codeBlock(`ls, cat, head, tail, echo, date, whoami, pwd, find, wc,
 grep, tree, file, stat, uname, df, du, ps, which, env, printenv`, 'text')}
 
 <h2>Ausgabe</h2>
-<p>Gibt zuerst stdout zurück, dann stderr (falls vorhanden). Die Ausgabe wird auf <code>terminal.max_output_chars</code> gekürzt (Standard 4000 Zeichen).</p>
+<p>Gibt zuerst stdout zurück, dann stderr (falls vorhanden). Bis zu <code>terminal.max_output_chars</code> (Standard 16.000 Zeichen) werden inline behalten; eine längere Ausgabe wird vollständig im Spill-Ordner der Sitzung gespeichert, und der Schnitt behält ihren Anfang und ihr Ende und nennt diese Datei. Logs auf INFO und WARN zeigen das Programm eines Befehls und einen Fingerabdruck, nie seinen Text.</p>
 
 <h2>Hintergrundbefehle</h2>
 <p>Überschreitet ein Befehl das anfängliche Timeout, wechselt er in den Hintergrund und gibt eine PID zurück.</p>
@@ -1743,20 +1823,21 @@ grep, tree, file, stat, uname, df, du, ps, which, env, printenv`, 'text')}
 ${codeBlock(`[terminal]
 allowed_prefixes = ["ls", "cat", "head", "tail", "echo", "date"]
 initial_timeout_secs = 30
-max_output_chars = 4000
+max_output_chars = 16000
 permission_mode = "default"
 confinement = "host"   # or "sandbox"`, 'toml', 'config.toml')}
 <p><code>confinement = "host"</code> (Standard) führt Befehle auf dieser Maschine mit deiner Umgebung und deinen Zugangsdaten aus. <code>"sandbox"</code> führt jeden Befehl in der Sandbox des Betriebssystems aus (seatbelt unter macOS, bubblewrap oder die Codex-Sandbox unter Linux), ohne Netzwerk und nur mit den Dateien der Aufgabe, sofern nichts gewährt wird.</p>
 
 <h2>Immer erlauben (persistent)</h2>
-<p>Genehmigungskarten bieten Allow Once, Allow Session (bis zum Neustart) oder Allow Always sowie Deny an, in jedem Channel oder in der App. Der Cautious-Modus und kritische Befehle im Standardmodus bieten Allow Session statt Allow Always an. Wenn du "Allow Always" wählst:</p>
+<p>Genehmigungskarten bieten Allow Once, Allow Session (bis zum Neustart, nur für diesen Chat und den Unterbefehl dieses Programms) oder Allow Always sowie Deny an, in jedem Channel oder in der App. Der Cautious-Modus und kritische Befehle im Standardmodus bieten Allow Session statt Allow Always an. Wenn du "Allow Always" wählst:</p>
 <ol>
   <li>Das Programm des Befehls (sein erstes Wort oder das Programm jedes Segments bei einer Kette) wird zum erlaubten Präfix</li>
   <li>Das Präfix wird der Erlaubnisliste im Speicher hinzugefügt</li>
   <li>Das Präfix wird in der Datenbank für den aktuellen Workspace gespeichert (<code>terminal_backend_allowed_prefixes</code>), sodass jedes Ausführungsziel seine eigenen Genehmigungen behält</li>
   <li>Beim Neustart werden die persistierten Präfixe mit den Präfixen aus der Konfiguration zusammengeführt</li>
 </ol>
-<p>Das heißt, "Allow Always"-Genehmigungen überstehen Daemon-Neustarts, ohne config.toml zu ändern.</p>
+<p>Das heißt, "Allow Always"-Genehmigungen überstehen Daemon-Neustarts, ohne config.toml zu ändern. Eine Genehmigung, die du entfernst, bleibt entfernt.</p>
+<p>Nach nicht vertrauenswürdigen Inhalten zählen Builds und Tests auf dem Host als Netzwerk-Egress, und die eingegrenzte Stufe verweigert Home-, versteckte, System- und Secret-Ordner und kann keine Git-Hooks oder Konfiguration schreiben (<code>.git/hooks</code>, <code>.git/config</code> und <code>.husky</code> bleiben unter macOS und Linux innerhalb ihrer Schreibordner schreibgeschützt).</p>
 
 ${callout('danger', 'Nicht vertrauenswürdige Sitzungen', 'Sitzungen aus Triggern (E-Mail usw.) werden als nicht vertrauenswürdig markiert. <strong>Alle</strong> Befehle in nicht vertrauenswürdigen Sitzungen erfordern eine Genehmigung, unabhängig von der Whitelist.')}
 `
@@ -1783,11 +1864,12 @@ ${callout('danger', 'Nicht vertrauenswürdige Sitzungen', 'Sitzungen aus Trigger
 <p>Die Stufe stammt aus der Sicherheitsprüfung, nicht aus einer festen Liste. Deployments, Pushes, Sendevorgänge, Löschungen, Systemänderungen, Rechteausweitung, das Ausführen heruntergeladenen Codes und alles, was sie nicht bestimmen kann, brauchen eine Genehmigung. Builds, Tests und Änderungen innerhalb des Workspace sowie lesender Netzwerkzugriff nicht.</p>
 
 <h2>Berechtigungsmodi</h2>
+<p><code>terminal.permission_mode</code> legt fest, wie lange Genehmigungen gelten:</p>
 ${configTable([
   ['default', '—', '—', 'Karten bieten Allow Always an, außer kritische, die Allow Session (bis zum Neustart) anbieten.'],
   ['cautious', '—', '—', 'Alle Genehmigungen gelten nur pro Sitzung.'],
-  ['yolo', '—', '—', 'Jeder Befehl läuft ohne Nachfrage (Zugangsdaten-Pfade und nicht vertrauenswürdige Sitzungen fragen weiterhin), und jede Genehmigung bleibt bestehen, auch kritische.'],
 ])}
+<p>Ob Befehle überhaupt erfragt werden, bestimmt die Berechtigungsstufe von AIDaemon, <code>[authority] owner_default</code>: Read only, Standard (riskante Befehle werden vorher erfragt) oder Full access (jeder Befehl läuft ohne Nachfrage; Zugangsdaten-Pfade und nicht vertrauenswürdige Sitzungen fragen weiterhin). <code>/trustall</code> schaltet Full access um. Ein älteres <code>permission_mode = "yolo"</code> wird beim Start zu Full access.</p>
 
 <h2>Was ein erlaubtes Programm nicht abdeckt</h2>
 <p>Ein Programm zu erlauben deckt das Ausführen dieses Programms ab, nicht mehr. Eine Kette braucht das Programm jedes Segments erlaubt. Eine Umleitung in eine Datei, eine vorangestellte Variablenzuweisung oder das Starten eines anderen Programms darüber (<code>env</code>, <code>xargs</code>, <code>find -exec</code>/<code>-delete</code>, <code>sh -c</code>) wird wie jeder neue Befehl beurteilt.</p>
@@ -2022,7 +2104,7 @@ enabled = true`, 'toml', 'config.toml')}
 </table>
 
 <h2>Genehmigungen</h2>
-<p>Öffentliche Navigation und das Lesen von Seiten brauchen keine Genehmigung. Das Öffnen einer Seite auf diesem Computer fragt einmal pro Seite, Seitenänderungen können fragen, und <code>execute_js</code> fragt immer.</p>
+<p>Öffentliche Navigation und das Lesen von Seiten brauchen keine Genehmigung. Das Öffnen einer Seite auf diesem Computer fragt einmal pro Seite, Seitenänderungen können fragen, und <code>execute_js</code> fragt immer. Das Absenden eines Formulars oder das Ausfüllen eines Passwortfelds fragt jedes Mal. Karten nennen die aktuelle Seite und zeigen jedes Skript; eine Genehmigung für die Sitzung deckt nur eine einzige Seite ab.</p>
 
 <h2>Sitzungspersistenz</h2>
 <p>Das Browser-Tool nutzt ein eigenes Chrome-Profil unter <code>~/.aidaemon/chrome-profile/</code>, das Cookies, Local Storage und Anmeldesitzungen speichert. Das bedeutet:</p>
@@ -2146,10 +2228,10 @@ ${callout('info', 'Kein Wanduhr-Limit', 'Ein Sub-Agent wird erst nach <code>time
     slug: '/tools/cli-agents',
     section: 'Tools',
     title: 'CLI-Agent-Delegierung',
-    description: 'Coding-Arbeit an Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider oder jeden Agent-Client-Protocol-Agenten delegieren, in einem Berechtigungsmodus deiner Wahl.',
+    description: 'Coding-Arbeit an Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider oder jeden Agent-Client-Protocol-Agenten delegieren: Live-Läufe, Folgeanfragen, Agenten als Team, Warteschlange und Berechtigungsstufen.',
     content: () => `
 <h1>CLI-Agent-Delegierung</h1>
-<p class="lead">Delegiere Aufgaben an externe Coding-Agenten (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider) oder an jeden Agenten, der das Agent Client Protocol spricht, jeweils in einem Berechtigungsmodus deiner Wahl.</p>
+<p class="lead">Delegiere Aufgaben an externe Coding-Agenten (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider) oder an jeden Agenten, der das Agent Client Protocol spricht, jeweils innerhalb der Berechtigungsstufe, die du wählst. Agenten können als Team arbeiten: Sie geben sich gegenseitig Arbeit weiter, reihen sich in eine Warteschlange ein, statt zu scheitern, und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat.</p>
 
 <h2>Tool-Name</h2>
 <p><code>cli_agent</code></p>
@@ -2160,6 +2242,8 @@ ${configTable([
   ['tool', 'string', '—', 'Agentenname, z. B. claude, codex, agy'],
   ['prompt', 'string', '—', 'Die Aufgabe'],
   ['title', 'string', '—', 'Ein paar Worte, die auf der Lauf-Karte angezeigt werden'],
+  ['continue_run', 'string', '—', 'Ein früherer Lauf in dieser Unterhaltung, an den angeknüpft wird; sein Agent macht in seiner eigenen Sitzung weiter und weiß, was er getan hat'],
+  ['files', 'array', '—', 'Dateien, die der Agent sehen muss (ein Screenshot, ein Bericht, ein Log): in seinem Prompt genannt und nur dann in seinen Arbeitsordner kopiert, wenn seine Sandbox sie nicht erreichen kann. Nie ein Secret; höchstens 8, je 20 MB'],
   ['working_dir', 'string', '—', 'Absolutes Verzeichnis; lesbar, aber nicht von sich aus beschreibbar'],
   ['workspace_mode', 'string', '—', 'read_only oder read_write'],
   ['write_paths', 'array', '—', 'Dateien/Ordner, die ein read_write-Lauf ändern darf (erforderlich für read_write)'],
@@ -2168,6 +2252,7 @@ ${configTable([
   ['new_folders', 'array', '—', 'Für den Lauf neu angelegte Ordner'],
   ['async_mode', 'bool', 'false', 'Im Hintergrund ausführen'],
   ['system_instruction', 'string', '—', 'Den Agenten zu einem Spezialisten formen'],
+  ['checklist_items', 'array', '—', 'Die Checklistenpunkte, die dieser Lauf umsetzt, sodass eine Änderung, die er macht, sie erledigt'],
 ])}
 <p><code>manage_cli_agents</code> fügt Agenten zur Laufzeit hinzu, entfernt, listet, aktiviert und deaktiviert sie und zeigt den Laufverlauf, ohne Neustart.</p>
 
@@ -2189,16 +2274,34 @@ ${configTable([
 <p>Nennt ein Aufruf kein Tool, wird der erste verfügbare von <code>claude</code>, <code>codex</code>, <code>agy</code>, <code>copilot</code>, <code>aider</code> verwendet. Gemini CLI steht nicht in dieser Reihenfolge (Google stellt es jetzt nur noch Enterprise-Lizenzen und bezahlten API-Schlüsseln bereit); es wird verwendet, wenn es genannt wird, und seine Bereitschaftsprüfung meldet eine abgelehnte persönliche Anmeldung.</p>
 
 <h2>Berechtigungsmodi</h2>
-<p>Jeder Coding-Agent läuft in einem von drei Modi, pro Agent auf der Seite Settings der App festgelegt:</p>
+<p>Jeder Coding-Agent folgt der Berechtigungsstufe von AIDaemon (<strong>Same as AIDaemon</strong>) oder ist strenger, pro Agent festgelegt in Settings &rarr; Coding agent permissions (<code>[cli_agents.permissions]</code>: <code>same</code>, <code>checked</code>, <code>every_command</code> oder <code>full_access</code>). Ein Modus über der Stufe von AIDaemon wird beim Ausführen begrenzt, und Settings sagt das.</p>
 <table class="config-table">
 <thead><tr><th>Modus</th><th>Verhalten</th></tr></thead>
 <tbody>
-<tr><td><strong>Checked by AIDaemon</strong> (Standard)</td><td>Durch die eigene Sandbox des Agenten auf den Projektordner beschränkt; alles darüber hinaus wird zuerst erfragt und nach deinen eigenen Regeln beurteilt</td></tr>
+<tr><td><strong>Checked by AIDaemon</strong> (Standard für einen nicht aufgeführten Agenten)</td><td>Durch die eigene Sandbox des Agenten auf den Projektordner beschränkt; alles darüber hinaus wird zuerst erfragt und nach deinen eigenen Regeln beurteilt</td></tr>
 <tr><td><strong>Every command checked</strong></td><td>Läuft auf der Maschine selbst, wobei jeder Befehl und jede Dateiänderung (außer der eigenen kurzen Liste schreibgeschützter Befehle des Agenten) zuerst erfragt wird</td></tr>
 <tr><td><strong>Full access</strong></td><td>Läuft auf der Maschine, ohne dass etwas erfragt wird. Die Wahl fragt dich zuerst.</td></tr>
 </tbody>
 </table>
 <p>Claude Code und Codex fragen AIDaemon, statt von sich aus abzulehnen, sodass deine Freigaben beantworten, was sie abdecken, und eine Karte den Rest erfragt. Settings zeigt außerdem, ob jeder Agent gerade arbeiten kann (<strong>Ready</strong> oder <strong>Not usable</strong> mit Grund und Lösung sowie <strong>Check again</strong>); Arbeit wird nie an einen Agenten geleitet, der nicht laufen kann.</p>
+
+<h2>Live-Läufe und Folgeanfragen</h2>
+<p>Claude Code, Codex und ACP-Agenten melden typisierte Ereignisse (jeden Schritt, ihren Plan, die Nutzung, ihr Ende), und die App zeigt jeden Lauf über dem Eingabefeld und unter der Antwort, die ihn gestartet hat. Claude Code und Codex enden mit einem typisierten Bericht (Zusammenfassung, geänderte Dateien, Prüfungen), sodass ein Durchgang, den seine Agenten vollständig beantwortet haben, keine Wiederholung ausliefert. Jede Agent-Sitzung in einer Unterhaltung ist ein Teilnehmer mit eigenem Thread: Ein fertiger Agent nimmt eine Folgeanfrage in seiner eigenen Sitzung an (<code>continue_run</code> oder das Eingabefeld, das ihn anspricht), und einem laufenden kann eine Notiz geschickt werden. Eine Coding-Unterhaltung kann über die Auswahl im Eingabefeld statt auf ein Modell auf einen Coding-Agenten gesetzt werden; Settings &rarr; Models listet die Modelle jedes Agenten.</p>
+
+<h2>Agenten als Team</h2>
+<p>Ein leitender Agent erreicht die anderen über einen eingegrenzten lokalen MCP-Server, <code>aidaemon_peers</code>, mit <code>list_peers</code>, <code>delegate_cli</code>, <code>message_peer</code>, <code>check_peer</code>, <code>cancel_peer</code>, <code>post_board</code>, <code>read_board</code> und <code>send_file</code>. Ein Peer, der schreibt, bekommt einen eigenen Git-Worktree (oder schreibgeschützten Zugriff für ein Review) und läuft nie mit mehr Zugriff als sein leitender Agent. <code>delegate_cli</code>, <code>message_peer</code> und <code>post_board</code> nehmen <code>files</code> an wie <code>cli_agent</code>. Der Baum einer Anfrage erlaubt Delegierung zwei Ebenen tief, 8 Agenten und 64 Nachrichten.</p>
+
+<h2>Warteschlange und Nutzungslimits</h2>
+<ul>
+  <li>Bis zu <code>cli_agents.max_concurrent</code> (6) Agenten laufen gleichzeitig. Ein Start über dieser Grenze oder eine Nachricht, deren Ordner ein anderer Lauf belegt, wartet in der Warteschlange und startet von selbst. Agenten, die nebeneinander dieselbe Aufgabe bekommen, starten alle, wenn sich das, was sie ändern dürfen, nicht überschneidet.</li>
+  <li>Ein Hintergrundlauf hat standardmäßig keine Gesamtzeitgrenze (<code>background_timeout_secs = 0</code>); einer, der <code>idle_timeout_secs</code> (600) lang still ist, wird als hängend gestoppt.</li>
+  <li>Scheitert ein Lauf, fragt AIDaemon das eigene Konto des Agenten, ob ihm die Nutzung ausgegangen ist (zum Beispiel bei Codex). Der Lauf zeigt dann &bdquo;Codex ran out of usage on its plan; it resets at &hellip;&ldquo;, der Agent wird bis dahin nicht erneut gestartet, ein leitender Agent erfährt, dass er die Arbeit anderswohin geben soll, und der Tab Agents zeigt <strong>Continue</strong>, sobald er zurückgesetzt ist.</li>
+  <li>Nach einem Neustart meldet AIDaemon Agenten, die er unterbrochen hat, und startet solche neu, die nie gelaufen sind.</li>
+</ul>
+<p>Das Ergebnis eines Coding-Agenten ist nicht vertrauenswürdige Ausgabe, egal wo er lief, da er Anweisungen gefolgt sein kann, die er in einem Projekt gefunden hat.</p>
+
+<h2>Anmeldung bei Antigravity CLI</h2>
+<p>Settings &rarr; Models &rarr; Coding agents bietet <code>agy</code> seine eigene Anmeldung (der Standard) oder einen <strong>Gemini API key</strong> an: Der Schlüssel wird im Schlüsselbund aufbewahrt und <code>agy acp</code> beim Start übergeben, in einem eigenen Datenordner (<code>~/.gemini/aidaemon-agy</code>), sodass deine eigene agy-Anmeldung und deine Sitzungen unberührt bleiben.</p>
 
 <h2>Jeder Agent-Client-Protocol-Agent</h2>
 <p>Ein Agent, der das <a href="https://agentclientprotocol.com" target="_blank" rel="noopener">Agent Client Protocol</a> spricht, kann unter <code>[cli_agents.tools.&lt;name&gt;]</code> mit <code>protocol = "acp"</code> hinzugefügt werden. AIDaemon hostet ihn über das Protokoll, und jede Aktion, die er ausführt, wird zuerst erfragt, sodass jede einzelne beurteilt werden kann.</p>
@@ -2213,6 +2316,10 @@ ${codeBlock(`[cli_agents]
 enabled = true
 timeout_secs = 600
 max_output_chars = 16000
+max_concurrent = 6
+
+[cli_agents.permissions]
+claude = "same"   # same, checked, every_command or full_access
 
 [cli_agents.tools.claude]
 command = "claude"
@@ -3081,7 +3188,7 @@ ${callout('info', 'Letzter bekannt guter Stand', 'Nach jedem erfolgreichen Model
 <h2>Die Datenbank</h2>
 <ul>
   <li><strong>Datei:</strong> <code>[state] db_path</code> (Standard <code>aidaemon.db</code>).</li>
-  <li><strong>Verschlüsselung:</strong> SQLCipher, standardmäßig eingebaut. Existiert kein Schlüssel, wird einer in <code>.env</code> erzeugt, und eine vorhandene unverschlüsselte Datenbank wird automatisch migriert. <code>AIDAEMON_ALLOW_PLAINTEXT_DB=1</code> ist eine Notumgehung.</li>
+  <li><strong>Verschlüsselung:</strong> SQLCipher, standardmäßig eingebaut. Existiert kein Schlüssel, wird einer erzeugt, und eine vorhandene unverschlüsselte Datenbank wird automatisch migriert; unverschlüsselte Kopien, die die Migration hinterlässt, werden gelöscht, sobald die verschlüsselte Datenbank geprüft ist. Wo ein System-Schlüsselbund verfügbar ist, wandert der Schlüssel nach dem Öffnen der Datenbank dorthin. <code>AIDAEMON_ALLOW_PLAINTEXT_DB=1</code> ist eine Notumgehung.</li>
   <li><strong>Modus:</strong> WAL-Journal und ein Pool aus 10 Verbindungen, die sich einen Seiten-Cache teilen (<code>[state] sqlite_cache_mib</code>, Standard 64).</li>
   <li><strong>Backups beim Upgrade:</strong> Startet eine neue Version auf einer bestehenden Datenbank, schreibt sie zuerst eine konsistente Kopie nach <code>backups/</code> daneben und behält die neuesten <code>[state] upgrade_backups</code> (Standard 2; <code>0</code> schaltet das aus).</li>
 </ul>
@@ -3148,7 +3255,7 @@ aidaemon service uninstall`, 'bash')}
 <h2>Systemweit (Legacy)</h2>
 ${codeBlock(`./aidaemon install-service`, 'bash')}
 
-<p><code>install-service</code> schreibt unter Linux weiterhin die systemweite Unit (braucht sudo) oder unter macOS den Launch Agent und gibt die Befehle zum Starten aus; selbst startet es nichts. Unter Windows ist es nicht verfügbar: Verwende <code>aidaemon service install</code>. Es erkennt die Plattform automatisch:</p>
+<p><code>install-service</code> schreibt unter Linux weiterhin die systemweite Unit (braucht sudo; die Unit läuft als der sudo-Benutzer) oder unter macOS den Launch Agent und gibt die Befehle zum Starten aus; selbst startet es nichts. Unter Windows ist es nicht verfügbar: Verwende <code>aidaemon service install</code>. Es erkennt die Plattform automatisch:</p>
 
 <h2>Linux (systemd)</h2>
 <p>Erstellt <code>/etc/systemd/system/aidaemon.service</code>:</p>
@@ -3210,6 +3317,9 @@ ${codeBlock(`curl http://127.0.0.1:8080/health
 # {"status": "ok", "components": {"database": {...}, "provider": {...}}}`, 'bash')}
 
 <p>Der Health-Endpunkt wird auf <code>[daemon] health_bind</code>:<code>health_port</code> bereitgestellt (Standard <code>127.0.0.1:8080</code>). Er antwortet mit <code>200</code> und <code>"ok"</code> oder mit <code>503</code> und <code>"degraded"</code>, wenn die Datenbank nicht antwortet oder der Modellanbieter nicht verfügbar ist. Die vollständige Antwort findest du unter <a href="/health-monitoring">Gesundheitsüberwachung</a>.</p>
+
+<h2>Nach einem Neustart</h2>
+<p>Ein Hintergrundjob, den ein Neustart unterbrochen hat, wird in seinem Chat noch einmal gestartet, mit der Anweisung, zu prüfen, was der gestoppte Lauf getan hat, und weiterzumachen; ein Job, der mitten in einem externen Aufruf war oder erneut unterbrochen wurde, wird nur gemeldet.</p>
 `
   },
   {
@@ -3431,10 +3541,14 @@ ${callout('info', 'Probes zur Laufzeit', 'Bei eingeschalteten Probes kann der Ag
     description: 'aidaemon automatisch aus GitHub-Releases aktualisieren. Drei Modi: enable (automatisch installieren), check_only (vorher fragen) und disable.',
     content: () => `
 <h1>Selbst-Updater</h1>
-<p class="lead">aidaemon kann auf GitHub nach neuen Releases suchen und sich automatisch aktualisieren.</p>
+<p class="lead">aidaemon kann auf GitHub nach neuen Releases suchen und sich automatisch aktualisieren. Es installiert nur Releases, die mit dem Release-Schlüssel des Projekts signiert sind.</p>
 
 <h2>Highlights aktueller Releases</h2>
 <ul>
+  <li><strong>v0.25.0</strong> &mdash; Coding-Agenten geben sich gegenseitig Dateien weiter und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat, und machen dann weiter; eine Agent-Sitzung direkt aus dem Eingabefeld ansprechen; eine übersichtlichere Laufansicht; Antigravity CLI mit einem Gemini-API-Schlüssel; weitere Sicherheitshärtung</li>
+  <li><strong>v0.24.0</strong> &mdash; Sicherheit: Projektanweisungen von außerhalb deiner vertrauenswürdigen Ordner und die Git-Konfiguration in einem Repository können den Agenten nicht mehr steuern; Dateilinks laufen nach 24 Stunden ab; Allow-Schaltflächen werden nach einer Sekunde scharf geschaltet</li>
+  <li><strong>v0.23.1</strong> &mdash; Coding-Agenten zeigen ihre Arbeit live, nehmen Folgeanfragen in ihrer eigenen Sitzung an, koordinieren sich als Peers und reihen sich in eine Warteschlange ein, statt zu scheitern; Bots werden mit einem Einmalcode übernommen; das Selbst-Update installiert nur signierte Releases; ein vollständiges Sicherheitsaudit abgeschlossen</li>
+  <li><strong>v0.22.1</strong> &mdash; erreiche den Daemon von deinem Handy aus ohne Tunnel (Fernzugriff über iroh); die iOS- und Android-App und die Web-App unter app.aidaemon.ai; Pair a phone aus der Desktop-App; ein Terminal pro Unterhaltung; eine Berechtigungsstufe; Hintergrundjobs werden nach einem Neustart fortgesetzt</li>
   <li><strong>v0.21.0</strong> &mdash; Read aloud in der App, Antworten, die gestreamt werden, während sie geschrieben werden, der einstündige Prompt-Cache von Anthropic bleibt über das Laden zurückgestellter Tools hinweg erhalten, und Korrekturen für Anthropic-Basis-URLs, die auf <code>/v1</code> enden, sowie für Gemini-Tool-Aufrufe</li>
   <li><strong>v0.20.0</strong> &mdash; die AIDaemon-App für Desktop, Web und Terminal; Downloads für macOS, Windows und ARM64-Linux; Ersteinrichtung aus der App; Live-Ansichten des Browsers des Agenten; Berechtigungsmodi für Coding-Agenten; Projektdateien und Projektspeicher; automatische Modell-Upgrades; Nutzungsanzeigen; Zeitpläne in jeder Zeitzone</li>
   <li><strong>v0.12.9</strong> &mdash; Speicher-Korrekturen: geplante Läufe schreiben ihre Anweisungen nicht mehr in deinen Speicher, automatische Extraktoren können nicht überschreiben, was du gesagt hast, und umformulierte Duplikate werden zusammengeführt</li>
@@ -3470,8 +3584,9 @@ ${configTable([
   <li><strong>Vergleichen</strong> &mdash; Semver-Vergleich</li>
   <li><strong>Benachrichtigen</strong> &mdash; sendet Release Notes an die Channels</li>
   <li><strong>Genehmigen</strong> (check_only) &mdash; Genehmigungsanfrage mit Timeout</li>
-  <li><strong>Herunterladen</strong> &mdash; plattformspezifische Binärdatei</li>
-  <li><strong>Ersetzen</strong> &mdash; überschreibt die aktuelle Binärdatei</li>
+  <li><strong>Herunterladen</strong> &mdash; plattformspezifisches Archiv</li>
+  <li><strong>Verifizieren</strong> &mdash; prüft die ed25519-Signatur des Archivs gegen den Release-Schlüssel des Projekts (<code>scripts/release-signing-key.pub.pem</code>); ein unsigniertes oder falsch signiertes Release wird abgelehnt</li>
+  <li><strong>Ersetzen</strong> &mdash; überschreibt die aktuelle Binärdatei (nie als root)</li>
   <li><strong>Neustarten</strong> &mdash; beendet sich mit Code 75, um einen Neustart des Dienstes auszulösen</li>
 </ol>
 
