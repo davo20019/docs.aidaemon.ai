@@ -11,6 +11,44 @@ import frPages from './pages/fr.js';
 const allPages = { en: enPages, es: esPages, de: dePages, pt: ptPages, fr: frPages };
 const BASE_URL = 'https://docs.aidaemon.ai';
 
+// Pages write __AIDAEMON_VERSION__ where they name the current release; it is
+// filled from where GitHub's /releases/latest redirects (no API rate limit),
+// kept ten minutes in this isolate and in the edge cache.
+const VERSION_TOKEN = /__AIDAEMON_VERSION__/g;
+const FALLBACK_VERSION = '0.25.0';
+const RELEASE_CACHE_KEY = 'https://docs.aidaemon.ai/__latest-release';
+const RELEASE_TTL_SECS = 600;
+let versionMemo = null;
+
+async function latestVersion(ctx) {
+  if (versionMemo && Date.now() - versionMemo.at < RELEASE_TTL_SECS * 1000) {
+    return versionMemo.version;
+  }
+  const remember = version => {
+    versionMemo = { version, at: Date.now() };
+    return version;
+  };
+  try {
+    const cache = caches.default;
+    const hit = await cache.match(RELEASE_CACHE_KEY);
+    if (hit) return remember(await hit.text());
+    const res = await fetch('https://github.com/davo20019/aidaemon/releases/latest', {
+      redirect: 'manual',
+      headers: { 'user-agent': 'docs.aidaemon.ai' },
+    });
+    // Machine format: GitHub answers with a redirect to /releases/tag/<tag>.
+    const tag = (res.headers.get('location') || '').match(/\/releases\/tag\/v?([^/?#]+)$/);
+    if (!tag) return remember(FALLBACK_VERSION);
+    const version = decodeURIComponent(tag[1]);
+    ctx.waitUntil(cache.put(RELEASE_CACHE_KEY, new Response(version, {
+      headers: { 'cache-control': `public, max-age=${RELEASE_TTL_SECS}` },
+    })));
+    return remember(version);
+  } catch {
+    return remember(FALLBACK_VERSION);
+  }
+}
+
 function langPrefix(lang) {
   return lang === 'en' ? '' : `/${lang}`;
 }
@@ -49,7 +87,7 @@ ${urls}
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     let path = url.pathname.replace(/\/+$/, '') || '/';
 
@@ -120,7 +158,8 @@ export default {
     }
 
     const isFallback = lang !== 'en' && !localePages.includes(page);
-    return new Response(layout(page, pages, lang, ui), {
+    const version = await latestVersion(ctx);
+    return new Response(layout(page, pages, lang, ui).replace(VERSION_TOKEN, version), {
       headers: {
         'content-type': 'text/html;charset=UTF-8',
         'content-language': isFallback ? 'en' : lang,

@@ -74,22 +74,19 @@ ${codeBlock(`cargo run -p aidaemon-sdk --example quickstart --features testing`,
     description: 'Add the aidaemon SDK to a Rust project: a git dependency for now, crates.io after the 0.1.0 release, and the feature flags for each module.',
     content: () => `
 <h1>Install</h1>
-<p class="lead">Requires Rust 1.88 or newer (edition 2021).</p>
+<p class="lead">Requires Rust 1.94 or newer (edition 2024).</p>
 
-${callout('warn', 'Not on crates.io yet', 'Version 0.1.0 is pending. Use the git dependency below for now.')}
-
-<h2>Now: a git dependency</h2>
+<h2>From crates.io</h2>
+<p>The <code>aidaemon-*</code> crates are published with each release (the current one is <strong>__AIDAEMON_VERSION__</strong>):</p>
 ${codeBlock(`[dependencies]
-aidaemon-sdk = { git = "https://github.com/davo20019/aidaemon" }
+aidaemon-sdk = "0.25"
 tokio = { version = "1", features = ["full"] }
 serde_json = "1"`, 'toml', 'Cargo.toml')}
 
-<h2>After release: crates.io</h2>
-<p>Once 0.1.0 is published, this is the line to use instead:</p>
+<h2>Following master</h2>
 ${codeBlock(`[dependencies]
-aidaemon-sdk = "0.1"
-tokio = { version = "1", features = ["full"] }
-serde_json = "1"`, 'toml', 'Cargo.toml (after release)')}
+aidaemon-sdk = { git = "https://github.com/davo20019/aidaemon" }`, 'toml', 'Cargo.toml')}
+${callout('warn', 'Breaking in 0.25', '0.25.0 drops public items nothing used: <code>plans::tracking</code>, <code>plans::detection</code>, the old skills prompt builders, and unused items in <code>aidaemon-channels</code> and <code>aidaemon-memory</code>.')}
 
 <h2>Features</h2>
 <p><code>aidaemon-sdk</code> re-exports the kernel (<code>aidaemon-core</code>) and adds modules behind features of the same name:</p>
