@@ -3579,6 +3579,7 @@ ${callout('info', 'Probes at runtime', 'With probes on, the agent can create, li
 
 <h2>Recent Release Highlights</h2>
 <ul>
+  <li><strong>v0.26.1</strong> &mdash; security: the e-ink bridge's rate limits cover whole IPv6 blocks, and a ChatGPT sign-in left open ends after 15 minutes</li>
   <li><strong>v0.26.0</strong> &mdash; use AIDaemon from a Kindle (e-ink access through an end-to-end encrypted bridge); edit, archive and restore memories; remove paired devices; OpenCode as a coding agent; committed work in Changes; SQLite security update and more hardening</li>
   <li><strong>v0.25.1</strong> &mdash; delete conversations; a sent message shows at once; full history paging; queued messages and agent teams survive a restart; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; coding agents hand each other files and pause when their plan runs out of usage, then continue; address one agent session from the composer; a clearer run view; Antigravity CLI with a Gemini API key; more security hardening</li>

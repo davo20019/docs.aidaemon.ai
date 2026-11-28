@@ -3578,6 +3578,7 @@ ${callout('info', 'Sondas em tempo de execução', 'Com as sondas ativadas, o ag
 
 <h2>Destaques das Versões Recentes</h2>
 <ul>
+  <li><strong>v0.26.1</strong> &mdash; segurança: os limites de taxa da ponte e-ink cobrem blocos IPv6 inteiros, e um login do ChatGPT deixado aberto termina após 15 minutos</li>
   <li><strong>v0.26.0</strong> &mdash; use o AIDaemon em um Kindle (acesso e-ink por uma bridge criptografada de ponta a ponta); edite, arquive e restaure memórias; remova dispositivos pareados; OpenCode como agente de código; trabalho commitado em Changes; atualização de segurança do SQLite e mais reforços</li>
   <li><strong>v0.25.1</strong> &mdash; apague conversas; uma mensagem enviada aparece de imediato; paginação do histórico completo; mensagens na fila e equipes de agentes sobrevivem a uma reinicialização; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; os agentes de código passam arquivos uns aos outros e pausam quando o plano deles fica sem uso, depois continuam; dirija-se a uma sessão de agente pelo compositor; uma visão de execução mais clara; Antigravity CLI com uma Gemini API key; mais reforços de segurança</li>

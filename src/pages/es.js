@@ -3578,6 +3578,7 @@ ${callout('info', 'Sondas en tiempo de ejecución', 'Con las sondas activadas, e
 
 <h2>Aspectos destacados de los últimos releases</h2>
 <ul>
+  <li><strong>v0.26.1</strong> &mdash; seguridad: los límites de frecuencia del puente e-ink cubren bloques IPv6 enteros, y un inicio de sesión de ChatGPT que queda abierto termina a los 15 minutos</li>
   <li><strong>v0.26.0</strong> &mdash; usa AIDaemon desde un Kindle (acceso e-ink mediante un puente cifrado de extremo a extremo); edita, archiva y restaura recuerdos; elimina dispositivos emparejados; OpenCode como agente de programación; el trabajo confirmado en Changes; actualización de seguridad de SQLite y más refuerzos</li>
   <li><strong>v0.25.1</strong> &mdash; borra conversaciones; un mensaje enviado se muestra al instante; paginación del historial completo; los mensajes en cola y los equipos de agentes sobreviven a un reinicio; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; los agentes de programación se pasan archivos entre sí y se pausan cuando su plan se queda sin consumo, y luego continúan; dirígete a una sesión de agente desde el compositor; una vista de ejecución más clara; Antigravity CLI con una Gemini API key; más refuerzos de seguridad</li>

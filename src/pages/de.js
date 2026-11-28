@@ -3578,6 +3578,7 @@ ${callout('info', 'Probes zur Laufzeit', 'Bei eingeschalteten Probes kann der Ag
 
 <h2>Highlights aktueller Releases</h2>
 <ul>
+  <li><strong>v0.26.1</strong> &mdash; Sicherheit: Die Ratenbegrenzung der E-Ink-Bridge erfasst ganze IPv6-Blöcke, und eine offen gelassene ChatGPT-Anmeldung endet nach 15 Minuten</li>
   <li><strong>v0.26.0</strong> &mdash; AIDaemon auf einem Kindle nutzen (E-Ink-Zugriff über eine Ende-zu-Ende-verschlüsselte Brücke); Erinnerungen bearbeiten, archivieren und wiederherstellen; gekoppelte Geräte entfernen; OpenCode als Coding-Agent; committete Arbeit in Changes; Sicherheitsupdate für SQLite und weitere Härtung</li>
   <li><strong>v0.25.1</strong> &mdash; Unterhaltungen löschen; eine gesendete Nachricht erscheint sofort; Paging durch den gesamten Verlauf; Nachrichten in der Warteschlange und Agent-Teams überstehen einen Neustart; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; Coding-Agenten geben sich gegenseitig Dateien weiter und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat, und machen dann weiter; eine Agent-Sitzung direkt aus dem Eingabefeld ansprechen; eine übersichtlichere Laufansicht; Antigravity CLI mit einem Gemini-API-Schlüssel; weitere Sicherheitshärtung</li>
