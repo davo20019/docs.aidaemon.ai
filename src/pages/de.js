@@ -19,7 +19,7 @@ ${callout('success', 'Neu hier?', 'Starte mit der <a href="/getting-started/buil
   <li><strong>Die AIDaemon-App</strong> — eine App für Desktop, Web, Terminal und Handy: gestreamte Antworten, Read aloud (Vorlesen), Genehmigungen, ein Terminal pro Unterhaltung, Settings (Einstellungen) und Nutzung. Siehe <a href="/app">Die AIDaemon-App</a></li>
   <li><strong>Von überall erreichbar</strong> — koppel ein Handy per QR-Code; es verbindet sich über eine Ende-zu-Ende-verschlüsselte Peer-to-Peer-Verbindung oder ein Relay, ohne Tunnel, offenen Port oder Konto. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a></li>
   <li><strong>Live-Ansichten</strong> — sieh dem Browser des Agenten bei der Arbeit zu und übernimm, wenn eine Anmeldung nötig ist</li>
-  <li><strong>Coding-Agenten als Team</strong> — Claude Code, Codex, Antigravity und jeder Agent Client Protocol Agent geben sich gegenseitig Arbeit weiter, reihen sich in eine Warteschlange ein, statt zu scheitern, und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat, jeder innerhalb der Berechtigungsstufe, die du wählst</li>
+  <li><strong>Coding-Agenten als Team</strong> — Claude Code, Codex, Antigravity, OpenCode und jeder Agent Client Protocol Agent geben sich gegenseitig Arbeit weiter, reihen sich in eine Warteschlange ein, statt zu scheitern, und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat, jeder innerhalb der Berechtigungsstufe, die du wählst</li>
   <li><strong>Daemon-Architektur</strong> — läuft als systemd-/launchd-Dienst, immer verfügbar</li>
   <li><strong>Multi-Channel</strong> — chatte über Telegram, Slack oder Discord, Zugriffskontrolle für mehrere Benutzer</li>
   <li><strong>Agentische Tool-Nutzung</strong> — autonomes mehrstufiges Reasoning mit Genehmigungen für Seiteneffekte</li>
@@ -33,7 +33,8 @@ ${callout('success', 'Neu hier?', 'Starte mit der <a href="/getting-started/buil
   <li><strong>Browser-Automatisierung</strong> — Chrome mit persistenten Anmeldesitzungen, Screenshots und Formularausfüllung</li>
   <li><strong>Webrecherche</strong> — eingebaute Websuche (DuckDuckGo, Brave oder dein eigenes SearxNG, parallel abgefragt) und URL-Abruf</li>
   <li><strong>Sub-Agent-Erzeugung</strong> — rekursive Agenten-Delegierung für komplexe Aufgaben</li>
-  <li><strong>CLI-Agent-Delegierung</strong> — delegiere an Claude Code, Codex, Antigravity, Gemini, Copilot, Aider oder jeden ACP-Agenten</li>
+  <li><strong>CLI-Agent-Delegierung</strong> — delegiere an Claude Code, Codex, Antigravity, Gemini, Copilot, OpenCode, Aider oder jeden ACP-Agenten</li>
+  <li><strong>E-Ink-Reader</strong> — nutze AIDaemon im Browser eines Kindle über eine Ende-zu-Ende-verschlüsselte Brücke, mit einer Stufe, die du pro Reader wählst</li>
   <li><strong>Geplante Aufgaben</strong> — cron-artige wiederkehrende Aufgaben mit Analyse natürlicher Sprache</li>
   <li><strong>Dateiübertragung</strong> — sende und empfange Dateien über Telegram mit Pfadsicherheit</li>
   <li><strong>Secrets-Verwaltung</strong> — Unterstützung für OS-Schlüsselbund und Umgebungsvariablen</li>
@@ -263,6 +264,7 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
 <tr><td>Browser auf diesem Rechner</td><td><code>aidaemon web</code> (in <code>~/.aidaemon</code> ausführen) öffnet den Web-Build und koppelt ihn (im Terminal bestätigen)</td></tr>
 <tr><td>Handy</td><td>Die Android-App (<code>aidaemon-android.apk</code> auf der Release-Seite) oder die Web-App im Browser jedes Handys. Koppel sie über die Desktop-App: Settings &rarr; Paired devices &rarr; <strong>Pair a phone</strong>. Siehe <a href="/app/gateway">Client Gateway &amp; Kopplung</a>.</td></tr>
 <tr><td>Anderer Computer</td><td>Öffne in seinem Browser einen Kopplungslink von <code>aidaemon pair</code> oder <code>/pair_device</code>.</td></tr>
+<tr><td>E-Ink-Reader (Kindle)</td><td>Öffne <code>eink.aidaemon.ai</code> in seinem Browser und koppel ihn in Settings. Siehe <a href="/app/gateway">Client Gateway &rarr; E-Ink-Reader</a>.</td></tr>
 </tbody>
 </table>
 <p>Die App spricht mit dem Daemon über das <a href="/app/gateway">Client Gateway</a>. Die Downloads und der Installer richten es für dich ein; bei ausgeschaltetem Gateway sagt dir die App, wie du es einschaltest.</p>
@@ -284,6 +286,7 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
 <h2>Details einer Unterhaltung</h2>
 <p>Der Detailbereich einer Unterhaltung hat die Tabs <strong>Changes</strong>, <strong>Files</strong>, <strong>Agents</strong>, <strong>Steps</strong>, <strong>Terminal</strong> und <strong>Browser</strong>.</p>
 <ul>
+  <li><strong>Changes</strong> &mdash; die nicht committeten Änderungen in jedem Repository, in dem die Unterhaltung gearbeitet hat, und die Commits, die dort seit ihrem Beginn entstanden sind, jede Datei öffnet ihren Diff.</li>
   <li><strong>Terminal</strong> &mdash; die eigene Shell der Unterhaltung auf dem Computer des Daemons, gestartet im Ordner ihres Projekts mit einer sauberen Umgebung und am Laufen gehalten, mit End und Restart. Der Agent kann sie lesen (<code>shared_terminal</code>) und eine Zeile nur dann hineintippen, wenn du genau diesen Text erlaubst. Nur ein Gerät, das jede Genehmigung beantworten darf, kann eine öffnen; <code>[shells]</code> schaltet sie ab.</li>
   <li><strong>Browser</strong> &mdash; der Live-Browser des Agenten, im Bereich angedockt (siehe unten).</li>
 </ul>
@@ -304,7 +307,7 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
 
 <h2>Coding-Agenten</h2>
 <p>Die Läufe der Coding-Agenten erscheinen über dem Eingabefeld und im Verlauf unter der Antwort, die sie gestartet hat: was jeder gerade tut, die verstrichene Zeit und Stop, solange er läuft, danach wie er endete und welche Dateien er geändert hat. Läufe, die eine einzige Anfrage gestartet hat, erscheinen als eine Arbeit ("2 agents working together &middot; 1 done") mit Stop all. Die Ansicht jedes Laufs fasst erledigte Arbeit in einer Zeile zusammen ("Changed 3 files &middot; read 6 files &middot; ran 2 commands"), und jede geänderte Datei öffnet ihren Diff.</p>
-<p>Der Tab <strong>Agents</strong> listet die Agent-Sitzungen der Unterhaltung unter dem Namen, den du ihnen gibst. Jede ist ein Teilnehmer mit eigenem Thread: Ein fertiger Agent nimmt eine Folgeanfrage in seiner eigenen Sitzung an, und das Eingabefeld kann einen direkt ansprechen, sogar mit einer Notiz, während er noch arbeitet. Ein Agent, dessen Tarif keine Nutzung mehr übrig hat, zeigt "out of usage until &hellip;" und dann <strong>Continue</strong>, sobald er zurückgesetzt ist. Die Unterhaltungsliste nennt den Coding-Agenten, auf den eine Unterhaltung gesetzt ist.</p>
+<p>Der Tab <strong>Agents</strong> listet die Agent-Sitzungen der Unterhaltung unter dem Namen, den du ihnen gibst. Jede ist ein Teilnehmer mit eigenem Thread: Ein fertiger Agent nimmt eine Folgeanfrage in seiner eigenen Sitzung an, und das Eingabefeld kann einen direkt ansprechen, sogar mit einer Notiz, während er noch arbeitet. Was ihm aufgetragen wurde, lässt sich kopieren oder in eine Folgeanfrage hinein bearbeiten, und ein fehlgeschlagener oder gestoppter Austausch bietet <strong>Try again</strong> an. Ein Agent, dessen Tarif keine Nutzung mehr übrig hat, zeigt "out of usage until &hellip;" und dann <strong>Continue</strong>, sobald er zurückgesetzt ist. Die Unterhaltungsliste nennt den Coding-Agenten, auf den eine Unterhaltung gesetzt ist.</p>
 <p>Jeder Agent läuft innerhalb der Berechtigungsstufe, die du in Settings wählst. Siehe <a href="/tools/cli-agents">CLI-Agent-Delegierung</a>.</p>
 
 <h2>Settings</h2>
@@ -313,7 +316,10 @@ ${callout('info', 'llama.cpp und Port 8080', '<code>llama-server</code> und der 
 <p><strong>AIDaemon permissions</strong> legt seine eine Berechtigungsstufe fest: Read only, Standard oder Full access (<code>[authority] owner_default</code>; <code>/trustall</code> schaltet Full access ein und aus). Sie ist das Höchste, was AIDaemon, seine Sub-Agenten und jeder Coding-Agent tun dürfen. Sie aus einer App oder einem Chat anzuheben, braucht eine Genehmigung von einem gekoppelten Gerät; sie zu senken, gilt sofort.</p>
 
 <h2>Seite System</h2>
-<p>Die Seite System listet die Versionen des Daemons und dieser App, das Modell und seine Fallbacks, wie die App den Daemon erreicht (dieser Computer, Peer-to-Peer direkt oder über ein Relay, oder ein Tunnel), den Token-Verbrauch, Hintergrundjobs, Health-Checks, Chat-Bots, gekoppelte Geräte und jeden Node mit seiner Art, seiner Firmware und ob er online ist.</p>
+<p>Die Seite System listet die Versionen des Daemons und dieser App, das Modell und seine Fallbacks, wie die App den Daemon erreicht (dieser Computer, Peer-to-Peer direkt oder über ein Relay, oder ein Tunnel), den Token-Verbrauch, Hintergrundjobs, Health-Checks, Chat-Bots, gekoppelte Geräte (jedes mit dem Zeitpunkt der Kopplung und der letzten Nutzung; entferne eines unter Settings &rarr; Paired devices) und jeden Node mit seiner Art, seiner Firmware und ob er online ist.</p>
+
+<h2>Seite Memory</h2>
+<p>Die Seite Memory listet, woran sich AIDaemon erinnert, nach Kategorie gruppiert, mit der tatsächlichen Gesamtzahl. Jede Erinnerung lässt sich direkt bearbeiten, archivieren (sie verlässt den Abruf und wartet unter <strong>Archived</strong>, wo sie wiederhergestellt werden kann) oder vergessen. <strong>Needs review</strong> zeigt wahrscheinliche Duplikate.</p>
 
 <h2>Automatisierungen</h2>
 <p>Zeitpläne dürfen eine IANA-Zeitzone nennen ("jeden Werktag um 8 Uhr Europe/Madrid") und folgen deren Sommerzeit. Automatisierungskarten zeigen die Zone des Zeitplans und die Läufe in deiner Zeit; ein Lauf, der verpasst wurde, während der Daemon aus war, wird als Missed aufgeführt. Siehe <a href="/scheduler">Geplante Aufgaben</a>.</p>
@@ -356,13 +362,18 @@ ${configTable([
   ['web_app', 'string', '"https://app.aidaemon.ai"', 'Wo sich ein Handy ohne App über einen QR-Code koppelt: die Web-App des Projekts oder deine eigene Kopie des Web-Builds; <code>""</code> für Links, die nur die App öffnen'],
 ])}
 
+<h3>[client_gateway.eink]</h3>
+${configTable([
+  ['bridge_url', 'string', 'null', 'Die Brücke, über die E-Ink-Reader diesen Daemon erreichen: <code>"wss://bridge.aidaemon.ai/v1/daemon"</code> oder dein eigenes <code>aidaemon-bridge</code> (<code>wss://</code>; <code>ws://</code> nur auf diesem Computer). Leer: E-Ink-Zugriff ist aus. Settings &rarr; Connections &rarr; E-ink access setzt sie ebenfalls.'],
+])}
+
 <h2>Endpunkte</h2>
 <ul>
   <li><code>/client/v1/ws</code> &mdash; WebSocket</li>
   <li><code>POST /client/v1/commands</code> und Long-Poll <code>GET /client/v1/events</code></li>
   <li><code>/client/v1/next/</code> &mdash; die Web-App (<code>/client/v1/app</code> leitet dorthin weiter)</li>
 </ul>
-<p>Das aktuelle Client-Protokoll ist <strong>1.58</strong>. Clients setzen ohne Verluste oder Duplikate ab ihrem letzten Ereignis fort. Die Challenge-Anmeldung nennt den Daemon, für den sie gedacht ist (1.51), daher brauchen Apps älter als 0.23.0 ein Update, bevor sie sich von einem anderen Gerät per Challenge anmelden.</p>
+<p>Das aktuelle Client-Protokoll ist <strong>1.63</strong>. Clients setzen ohne Verluste oder Duplikate ab ihrem letzten Ereignis fort. Die Challenge-Anmeldung nennt den Daemon, für den sie gedacht ist (1.51), daher brauchen Apps älter als 0.23.0 ein Update, bevor sie sich von einem anderen Gerät per Challenge anmelden.</p>
 
 <h2>Das lokale Token</h2>
 <p>Apps auf derselben Maschine melden sich mit dem lokalen Token an, das unter <code>~/.aidaemon/client-token</code> gespeichert ist (nur für den Owner lesbar) und beim ersten Gebrauch erzeugt wird. <code>aidaemon client-token</code> erzeugt ein neues und speichert es dort (das alte Token funktioniert sofort nicht mehr); mit <code>--print</code> gibst du es für Skripte aus. Führe <code>aidaemon client-token</code>, <code>aidaemon pair</code> und <code>aidaemon web</code> in <code>~/.aidaemon</code> aus, dem Ordner des Daemons.</p>
@@ -375,7 +386,25 @@ ${configTable([
   <li>Bestätige in diesem Chat oder Terminal. Kopplungslinks fragen immer nach deiner Bestätigung und nennen den Daemon.</li>
 </ol>
 <p>Ein Handy ohne App öffnet die Web-App unter <code>https://app.aidaemon.ai</code> (oder deiner <code>web_app</code>), bereits gekoppelt, und erreicht deinen Daemon über seinen Schlüssel durch das Relay. Das Handy bewahrt seinen Schlüssel im iOS-Schlüsselbund oder im privaten App-Speicher von Android auf. Eine App, die der Daemon abgelehnt hat oder die ihn zwei Minuten lang nicht erreicht hat, bietet <strong>Pair again</strong> an.</p>
-<p>Jedes gekoppelte Gerät erhält kurzlebige Tokens mit seinen Scopes (observe, chat, approve und control für Live-Ansichten). <code>/devices</code> listet Geräte auf, und <code>/revoke_device &lt;id&gt;</code> beendet sofort die Tokens, offenen Verbindungen und Dateilinks eines Geräts. Ein gekoppeltes Gerät kann selbst keine Geräte koppeln oder entkoppeln.</p>
+<p>Jedes gekoppelte Gerät erhält kurzlebige Tokens mit seinen Scopes (observe, chat, approve und control für Live-Ansichten). <code>/devices</code> listet Geräte auf, und <code>/revoke_device &lt;id&gt;</code> beendet sofort die Tokens, offenen Verbindungen und Dateilinks eines Geräts; Settings &rarr; Paired devices hat ebenfalls <strong>Remove</strong>. Nur der Computer selbst oder ein Gerät, das jede Genehmigung beantworten darf, kann Geräte koppeln oder entfernen, und kein Gerät entfernt sich selbst.</p>
+
+<h2>E-Ink-Reader</h2>
+<p>Ein Kindle oder ein anderer E-Ink-Reader, dessen Browser die App nicht ausführen kann, erreicht deinen Daemon über eine Brücke. Der Daemon wählt sich nach außen zur Brücke ein, sodass auf deinem Computer nichts zum Internet hin geöffnet wird, und die Brücke leitet nur Frames weiter, die zwischen dem Browser des Readers und dem Daemon Ende-zu-Ende-verschlüsselt sind.</p>
+<ol>
+  <li>Schalte <strong>Settings &rarr; Connections &rarr; E-ink access</strong> ein (die Brücke von AIDaemon oder deine eigene). Das Einschalten wird auf einem anderen Gerät erfragt.</li>
+  <li>Öffne auf dem Reader <code>https://eink.aidaemon.ai</code> und drücke <strong>Pair</strong>. Er zeigt einen Code, einen QR-Code und einen Prüfcode aus 4 Zeichen.</li>
+  <li>Öffne in der App <strong>Settings &rarr; Paired devices &rarr; Pair an e-ink device</strong> und tippe den Code ein; oder scanne den QR-Code mit deinem Handy und tippe den Prüfcode ein, den der Reader zeigt (niemals einen aus einer Nachricht).</li>
+</ol>
+<p>Der Reader kann chatten, Coding-Sitzungen ansehen und steuern (getippt oder handschriftlich auf seinem Bildschirm) und Agent-Genehmigungen einmalig beantworten. Seine Stufe legst du unter Paired devices fest:</p>
+<table class="config-table">
+<thead><tr><th>Stufe</th><th>Was er darf</th></tr></thead>
+<tbody>
+<tr><td><strong>View only</strong></td><td>Unterhaltungen, Läufe, Änderungen und Projekte lesen</td></tr>
+<tr><td><strong>Limited</strong></td><td>Chatten und steuern, wobei seine Läufe auf Medium begrenzt sind: Ein Aufruf, der Daten nach außen sendet, löscht, Konfiguration oder Zugangsdaten ändert oder als High eingestuft ist, wartet auf eine Karte auf deinem Handy oder Computer, auch in seiner Hintergrundarbeit und nach einem Neustart</td></tr>
+<tr><td><strong>Full</strong></td><td>Läufe folgen deinen Einstellungen wie bei jeder App-Nachricht, und er darf Agent-Anfragen bis High einmalig genehmigen</td></tr>
+</tbody>
+</table>
+<p>Auf jeder Stufe behält ein Reader eine feste Liste von Befehlen und erreicht nie eine Shell, Settings, Kopplung, dauerhafte Freigaben oder die Einrichtung; Critical-Karten warten immer auf ein vertrauenswürdiges Gerät. Sein Browser wird nicht mehr aktualisiert, sodass eine schädliche Seite, die darin geöffnet wird, mit seinem Zugriff handeln könnte: Bevorzuge Limited, es sei denn, der Reader wird für nichts anderes genutzt. Entferne ihn unter Paired devices, und er verliert den Zugriff sofort. Um die Brücke und die Seite selbst zu hosten, siehe <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a>.</p>
 
 <h2>Fernzugriff über iroh</h2>
 <p>Der Fernzugriff ist eingeschaltet, sobald das Client Gateway es ist. Der Daemon hat einen eigenen Schlüssel (<code>~/.aidaemon/remote-key</code>), und Kopplungslinks und QR-Codes tragen seine Adresse. Die App verbindet sich direkt mit deinem Computer, wenn das Netzwerk es erlaubt, und sonst über ein Relay: standardmäßig das <code>relay.aidaemon.ai</code> des Projekts oder deine eigenen <code>iroh-relay</code>-Server in <code>relays</code>. Der Verkehr ist Ende-zu-Ende-verschlüsselt, sodass ein Relay die Adresse deines Computers sieht, aber nie, was er sagt.</p>
@@ -2228,10 +2257,10 @@ ${callout('info', 'Kein Wanduhr-Limit', 'Ein Sub-Agent wird erst nach <code>time
     slug: '/tools/cli-agents',
     section: 'Tools',
     title: 'CLI-Agent-Delegierung',
-    description: 'Coding-Arbeit an Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider oder jeden Agent-Client-Protocol-Agenten delegieren: Live-Läufe, Folgeanfragen, Agenten als Team, Warteschlange und Berechtigungsstufen.',
+    description: 'Coding-Arbeit an Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, OpenCode, Aider oder jeden Agent-Client-Protocol-Agenten delegieren: Live-Läufe, Folgeanfragen, Agenten als Team, Warteschlange und Berechtigungsstufen.',
     content: () => `
 <h1>CLI-Agent-Delegierung</h1>
-<p class="lead">Delegiere Aufgaben an externe Coding-Agenten (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider) oder an jeden Agenten, der das Agent Client Protocol spricht, jeweils innerhalb der Berechtigungsstufe, die du wählst. Agenten können als Team arbeiten: Sie geben sich gegenseitig Arbeit weiter, reihen sich in eine Warteschlange ein, statt zu scheitern, und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat.</p>
+<p class="lead">Delegiere Aufgaben an externe Coding-Agenten (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, OpenCode, Aider) oder an jeden Agenten, der das Agent Client Protocol spricht, jeweils innerhalb der Berechtigungsstufe, die du wählst. Agenten können als Team arbeiten: Sie geben sich gegenseitig Arbeit weiter, reihen sich in eine Warteschlange ein, statt zu scheitern, und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat.</p>
 
 <h2>Tool-Name</h2>
 <p><code>cli_agent</code></p>
@@ -2267,6 +2296,7 @@ ${configTable([
 <tr><td>agy</td><td>Antigravity CLI (Agent Client Protocol)</td><td><code>agy acp</code></td></tr>
 <tr><td>gemini</td><td>Gemini CLI (Agent Client Protocol)</td><td><code>gemini --acp</code></td></tr>
 <tr><td>copilot</td><td>Copilot CLI</td><td><code>copilot -p</code></td></tr>
+<tr><td>opencode</td><td>OpenCode (Agent Client Protocol)</td><td><code>opencode acp</code></td></tr>
 <tr><td>aider</td><td>Aider</td><td><code>aider --message</code></td></tr>
 </tbody>
 </table>
@@ -2299,6 +2329,9 @@ ${configTable([
   <li>Nach einem Neustart meldet AIDaemon Agenten, die er unterbrochen hat, und startet solche neu, die nie gelaufen sind.</li>
 </ul>
 <p>Das Ergebnis eines Coding-Agenten ist nicht vertrauenswürdige Ausgabe, egal wo er lief, da er Anweisungen gefolgt sein kann, die er in einem Projekt gefunden hat.</p>
+
+<h2>Arbeit an einen Agenten auf seiner eigenen Anmeldung übergeben</h2>
+<p>Jeder Coding-Agent gibt gemäß den Bedingungen seines Herstellers an, ob ein anderer Agent (oder AIDaemon selbst) ihm Arbeit auf seiner eigenen Anmeldung übergeben darf, und das wird bei jedem übergebenen Start geprüft. Antigravity CLI auf seiner eigenen Google-Anmeldung nimmt übergebene Arbeit nur in einer Code-Sitzung an, die du selbst steuerst und beobachtest, wobei jedes Mal der Hinweis von Google angezeigt wird. OpenCode meldet sich einmal pro Modellanbieter an: Ihm übergebene Arbeit läuft nur auf seinen API-Key-Anbietern, nie auf der Anmeldung eines Tarifs. OpenCode fragt außerdem vor jeder Bearbeitung, jedem Befehl und jedem Web-Abruf nach, daher prüft <strong>Every command checked</strong> sie alle.</p>
 
 <h2>Anmeldung bei Antigravity CLI</h2>
 <p>Settings &rarr; Models &rarr; Coding agents bietet <code>agy</code> seine eigene Anmeldung (der Standard) oder einen <strong>Gemini API key</strong> an: Der Schlüssel wird im Schlüsselbund aufbewahrt und <code>agy acp</code> beim Start übergeben, in einem eigenen Datenordner (<code>~/.gemini/aidaemon-agy</code>), sodass deine eigene agy-Anmeldung und deine Sitzungen unberührt bleiben.</p>
@@ -3545,6 +3578,8 @@ ${callout('info', 'Probes zur Laufzeit', 'Bei eingeschalteten Probes kann der Ag
 
 <h2>Highlights aktueller Releases</h2>
 <ul>
+  <li><strong>v0.25.2</strong> &mdash; AIDaemon auf einem Kindle nutzen (E-Ink-Zugriff über eine Ende-zu-Ende-verschlüsselte Brücke); Erinnerungen bearbeiten, archivieren und wiederherstellen; gekoppelte Geräte entfernen; OpenCode als Coding-Agent; committete Arbeit in Changes; Sicherheitsupdate für SQLite und weitere Härtung</li>
+  <li><strong>v0.25.1</strong> &mdash; Unterhaltungen löschen; eine gesendete Nachricht erscheint sofort; Paging durch den gesamten Verlauf; Nachrichten in der Warteschlange und Agent-Teams überstehen einen Neustart; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; Coding-Agenten geben sich gegenseitig Dateien weiter und pausieren, wenn ihr Tarif keine Nutzung mehr übrig hat, und machen dann weiter; eine Agent-Sitzung direkt aus dem Eingabefeld ansprechen; eine übersichtlichere Laufansicht; Antigravity CLI mit einem Gemini-API-Schlüssel; weitere Sicherheitshärtung</li>
   <li><strong>v0.24.0</strong> &mdash; Sicherheit: Projektanweisungen von außerhalb deiner vertrauenswürdigen Ordner und die Git-Konfiguration in einem Repository können den Agenten nicht mehr steuern; Dateilinks laufen nach 24 Stunden ab; Allow-Schaltflächen werden nach einer Sekunde scharf geschaltet</li>
   <li><strong>v0.23.1</strong> &mdash; Coding-Agenten zeigen ihre Arbeit live, nehmen Folgeanfragen in ihrer eigenen Sitzung an, koordinieren sich als Peers und reihen sich in eine Warteschlange ein, statt zu scheitern; Bots werden mit einem Einmalcode übernommen; das Selbst-Update installiert nur signierte Releases; ein vollständiges Sicherheitsaudit abgeschlossen</li>
