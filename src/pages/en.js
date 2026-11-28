@@ -20,7 +20,7 @@ ${callout('success', 'New here?', 'Start with <a href="/getting-started/build">I
   <li><strong>The AIDaemon app</strong> — one app for desktop, web, terminal and phone: streaming replies, Read aloud, approvals, a terminal per conversation, settings and usage. See <a href="/app">The AIDaemon App</a></li>
   <li><strong>Reach it from anywhere</strong> — pair a phone with a QR code; it connects over an end-to-end encrypted peer-to-peer link or relay, with no tunnel, open port or account. See <a href="/app/gateway">Client Gateway &amp; Pairing</a></li>
   <li><strong>Live views</strong> — watch the agent's browser and take over when it needs a sign-in</li>
-  <li><strong>Coding agents as a team</strong> — Claude Code, Codex, Antigravity and any Agent Client Protocol agent hand work to each other, queue instead of failing, and pause when their plan runs out of usage, each within the permission level you choose</li>
+  <li><strong>Coding agents as a team</strong> — Claude Code, Codex, Antigravity, OpenCode and any Agent Client Protocol agent hand work to each other, queue instead of failing, and pause when their plan runs out of usage, each within the permission level you choose</li>
   <li><strong>Daemon architecture</strong> — runs as systemd/launchd service, always available</li>
   <li><strong>Multi-channel</strong> — chat via Telegram, Slack, or Discord, multi-user access control</li>
   <li><strong>Agentic tool use</strong> — autonomous multi-step reasoning with approvals for side effects</li>
@@ -34,7 +34,8 @@ ${callout('success', 'New here?', 'Start with <a href="/getting-started/build">I
   <li><strong>Browser automation</strong> — Chrome with persistent login sessions, screenshots, and form filling</li>
   <li><strong>Web research</strong> — built-in web search (DuckDuckGo, Brave or your own SearxNG, queried in parallel) and URL fetching</li>
   <li><strong>Sub-agent spawning</strong> — recursive agent delegation for complex tasks</li>
-  <li><strong>CLI agent delegation</strong> — delegate to Claude Code, Codex, Antigravity, Gemini, Copilot, Aider, or any ACP agent</li>
+  <li><strong>CLI agent delegation</strong> — delegate to Claude Code, Codex, Antigravity, Gemini, Copilot, OpenCode, Aider, or any ACP agent</li>
+  <li><strong>E-ink readers</strong> — use AIDaemon from a Kindle's browser through an end-to-end encrypted bridge, with a level you choose per reader</li>
   <li><strong>Scheduled tasks</strong> — cron-style recurring tasks with natural language parsing</li>
   <li><strong>File transfer</strong> — send and receive files via Telegram with path security</li>
   <li><strong>Secrets management</strong> — OS keychain and environment variable support</li>
@@ -264,6 +265,7 @@ ${callout('info', 'llama.cpp and port 8080', '<code>llama-server</code> and the 
 <tr><td>Browser on this machine</td><td><code>aidaemon web</code> (run from <code>~/.aidaemon</code>) opens the web build and pairs it (confirm in the terminal)</td></tr>
 <tr><td>Phone</td><td>The Android app (<code>aidaemon-android.apk</code> on the release page), or the web app in any phone's browser. Pair it from the desktop app: Settings &rarr; Paired devices &rarr; <strong>Pair a phone</strong>. See <a href="/app/gateway">Client Gateway &amp; pairing</a>.</td></tr>
 <tr><td>Another computer</td><td>Open a pairing link from <code>aidaemon pair</code> or <code>/pair_device</code> in its browser.</td></tr>
+<tr><td>E-ink reader (Kindle)</td><td>Open <code>eink.aidaemon.ai</code> in its browser and pair it from Settings. See <a href="/app/gateway">Client Gateway &rarr; E-ink readers</a>.</td></tr>
 </tbody>
 </table>
 <p>The app talks to the daemon through the <a href="/app/gateway">Client Gateway</a>. Downloads and the installer set it up for you; with the gateway off, the app says how to turn it on.</p>
@@ -285,6 +287,7 @@ ${callout('info', 'llama.cpp and port 8080', '<code>llama-server</code> and the 
 <h2>Conversation details</h2>
 <p>A conversation's details pane has its <strong>Changes</strong>, <strong>Files</strong>, <strong>Agents</strong>, <strong>Steps</strong>, <strong>Terminal</strong> and <strong>Browser</strong> tabs.</p>
 <ul>
+  <li><strong>Changes</strong> &mdash; the uncommitted edits in each repository the conversation worked in, and the commits made there since it began, each file opening its diff.</li>
   <li><strong>Terminal</strong> &mdash; the conversation's own shell on the daemon's computer, started in its project's folder with a clean environment and kept running, with End and Restart. The agent can read it (<code>shared_terminal</code>) and type a line into it only once you allow that exact text. Only a device that may answer every approval can open one; <code>[shells]</code> turns them off.</li>
   <li><strong>Browser</strong> &mdash; the agent's live browser, docked in the pane (see below).</li>
 </ul>
@@ -305,7 +308,7 @@ ${callout('info', 'llama.cpp and port 8080', '<code>llama-server</code> and the 
 
 <h2>Coding agents</h2>
 <p>Coding agents' runs show over the composer and in the transcript under the reply that started them: what each is doing, elapsed time and Stop while it runs, then how it ended and which files it changed. Runs that one request started read as one piece of work ("2 agents working together &middot; 1 done") with Stop all. Each run's view folds finished work into one line ("Changed 3 files &middot; read 6 files &middot; ran 2 commands"), each changed file opening its diff.</p>
-<p>The <strong>Agents</strong> tab lists the conversation's agent sessions by the name you give them. Each is a participant with its own thread: a finished agent takes a follow-up in its own session, and the composer can address one, even with a note while it is still working. An agent whose plan ran out of usage shows "out of usage until &hellip;", then <strong>Continue</strong> once it resets. The conversation list names the coding agent a conversation is set to.</p>
+<p>The <strong>Agents</strong> tab lists the conversation's agent sessions by the name you give them. Each is a participant with its own thread: a finished agent takes a follow-up in its own session, and the composer can address one, even with a note while it is still working. What it was asked can be copied or edited into a follow-up, and a failed or stopped exchange offers <strong>Try again</strong>. An agent whose plan ran out of usage shows "out of usage until &hellip;", then <strong>Continue</strong> once it resets. The conversation list names the coding agent a conversation is set to.</p>
 <p>Each agent runs within the permission level you pick in Settings. See <a href="/tools/cli-agents">CLI Agent Delegation</a>.</p>
 
 <h2>Settings</h2>
@@ -314,7 +317,10 @@ ${callout('info', 'llama.cpp and port 8080', '<code>llama-server</code> and the 
 <p><strong>AIDaemon permissions</strong> sets its one permission level: Read only, Standard or Full access (<code>[authority] owner_default</code>; <code>/trustall</code> switches Full access on and off). It is the most AIDaemon, its sub-agents and every coding agent may do. Raising it from an app or a chat takes one approval from a paired device; lowering it is immediate.</p>
 
 <h2>System page</h2>
-<p>The System page lists the daemon's and this app's versions, the model and its fallbacks, how the app reaches the daemon (this computer, peer to peer direct or via relay, or a tunnel), token use, background jobs, health checks, chat bots, paired devices, and each Node with its kind, firmware and whether it is online.</p>
+<p>The System page lists the daemon's and this app's versions, the model and its fallbacks, how the app reaches the daemon (this computer, peer to peer direct or via relay, or a tunnel), token use, background jobs, health checks, chat bots, paired devices (each with when it was paired and last used; remove one from Settings &rarr; Paired devices), and each Node with its kind, firmware and whether it is online.</p>
+
+<h2>Memory page</h2>
+<p>The Memory page lists what AIDaemon remembers, grouped by category, with the true total. Each memory can be edited in place, archived (it leaves recall and waits under <strong>Archived</strong>, where it can be restored) or forgotten. <strong>Needs review</strong> shows likely duplicates.</p>
 
 <h2>Automations</h2>
 <p>Schedules may name an IANA time zone ("every weekday at 8am Europe/Madrid") and follow its daylight saving. Automation cards show the schedule's zone and the runs in your time; a run missed while the daemon was off is listed as Missed. See <a href="/scheduler">Scheduled Tasks</a>.</p>
@@ -357,13 +363,18 @@ ${configTable([
   ['web_app', 'string', '"https://app.aidaemon.ai"', 'Where a phone with no app pairs from a QR code: the project\'s web app or your own copy of the web build; <code>""</code> for links that open the app only'],
 ])}
 
+<h3>[client_gateway.eink]</h3>
+${configTable([
+  ['bridge_url', 'string', 'null', 'The bridge e-ink readers reach this daemon through: <code>"wss://bridge.aidaemon.ai/v1/daemon"</code> or your own <code>aidaemon-bridge</code> (<code>wss://</code>; <code>ws://</code> only on this computer). Empty: e-ink access is off. Settings &rarr; Connections &rarr; E-ink access sets it too.'],
+])}
+
 <h2>Endpoints</h2>
 <ul>
   <li><code>/client/v1/ws</code> &mdash; WebSocket</li>
   <li><code>POST /client/v1/commands</code> and long-poll <code>GET /client/v1/events</code></li>
   <li><code>/client/v1/next/</code> &mdash; the web app (<code>/client/v1/app</code> redirects there)</li>
 </ul>
-<p>The current client protocol is <strong>1.58</strong>. Clients resume from their last event without loss or duplicates. Challenge sign-in names the daemon it is meant for (1.51), so apps older than 0.23.0 need an update before signing in from another device by challenge.</p>
+<p>The current client protocol is <strong>1.63</strong>. Clients resume from their last event without loss or duplicates. Challenge sign-in names the daemon it is meant for (1.51), so apps older than 0.23.0 need an update before signing in from another device by challenge.</p>
 
 <h2>The local token</h2>
 <p>Apps on the same machine sign in with the local token saved at <code>~/.aidaemon/client-token</code> (owner-only), minted on first use. <code>aidaemon client-token</code> mints a new one and saves it there (the old token stops working at once); add <code>--print</code> to print it for scripts. Run <code>aidaemon client-token</code>, <code>aidaemon pair</code> and <code>aidaemon web</code> from <code>~/.aidaemon</code>, the daemon's folder.</p>
@@ -376,7 +387,25 @@ ${configTable([
   <li>Confirm in that chat or terminal. Pairing links always ask you to confirm and name the daemon.</li>
 </ol>
 <p>A phone with no app opens the web app at <code>https://app.aidaemon.ai</code> (or your <code>web_app</code>), already paired, and reaches your daemon by its key through the relay. The phone keeps its key in the iOS keychain or Android's private app storage. An app the daemon refused, or that has not reached it for two minutes, offers <strong>Pair again</strong>.</p>
-<p>Each paired device gets short-lived tokens carrying its scopes (observe, chat, approve, and control for live views). <code>/devices</code> lists devices and <code>/revoke_device &lt;id&gt;</code> ends a device's tokens, open connections and file links at once. A paired device cannot pair or unpair devices itself.</p>
+<p>Each paired device gets short-lived tokens carrying its scopes (observe, chat, approve, and control for live views). <code>/devices</code> lists devices and <code>/revoke_device &lt;id&gt;</code> ends a device's tokens, open connections and file links at once; Settings &rarr; Paired devices has <strong>Remove</strong> too. Only the computer itself, or a device that may answer every approval, can pair or remove devices, and no device removes itself.</p>
+
+<h2>E-ink readers</h2>
+<p>A Kindle, or another e-ink reader whose browser cannot run the app, reaches your daemon through a bridge. The daemon dials out to the bridge, so nothing on your computer is opened to the internet, and the bridge only relays frames encrypted end to end between the reader's browser and the daemon.</p>
+<ol>
+  <li>Turn on <strong>Settings &rarr; Connections &rarr; E-ink access</strong> (AIDaemon's bridge, or your own). Turning it on is asked on another device.</li>
+  <li>On the reader, open <code>https://eink.aidaemon.ai</code> and press <strong>Pair</strong>. It shows a code, a QR code and a 4-character check code.</li>
+  <li>In the app, <strong>Settings &rarr; Paired devices &rarr; Pair an e-ink device</strong> and type the code; or scan the QR code with your phone and type the check code shown on the reader (never one from a message).</li>
+</ol>
+<p>The reader can chat, see and steer coding sessions (typed, or handwritten on its screen), and answer agent approvals once. Set its level under Paired devices:</p>
+<table class="config-table">
+<thead><tr><th>Level</th><th>What it may do</th></tr></thead>
+<tbody>
+<tr><td><strong>View only</strong></td><td>Read conversations, runs, changes and projects</td></tr>
+<tr><td><strong>Limited</strong></td><td>Chat and steer, with its runs held to Medium: a call that sends data out, deletes, changes configuration or credentials, or is rated High waits for a card on your phone or computer, in its background work and after a restart too</td></tr>
+<tr><td><strong>Full</strong></td><td>Runs follow your settings like any app message, and it may approve agent requests up to High once</td></tr>
+</tbody>
+</table>
+<p>At every level a reader keeps a fixed list of commands and never reaches a shell, settings, pairing, lasting grants or setup; Critical cards always wait for a trusted device. Its browser is no longer updated, so a harmful site opened in it could act with its access: prefer Limited unless the reader is used for nothing else. Remove it under Paired devices and it loses access at once. To host the bridge and the page yourself, see <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a>.</p>
 
 <h2>Remote access over iroh</h2>
 <p>Remote access is on whenever the Client Gateway is. The daemon keeps a key of its own (<code>~/.aidaemon/remote-key</code>), and pairing links and QR codes carry its address. The app connects straight to your computer when the network allows, and through a relay otherwise: the project's <code>relay.aidaemon.ai</code> by default, or your own <code>iroh-relay</code> servers in <code>relays</code>. Traffic is end-to-end encrypted, so a relay sees your computer's address but never what it says.</p>
@@ -2229,10 +2258,10 @@ ${callout('info', 'No wall-clock limit', 'A sub-agent is stopped only after <cod
     slug: '/tools/cli-agents',
     section: 'Tools',
     title: 'CLI Agent Delegation',
-    description: 'Delegate coding work to Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider or any Agent Client Protocol agent: live runs, follow-ups, agents working as a team, queueing and permission levels.',
+    description: 'Delegate coding work to Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, OpenCode, Aider or any Agent Client Protocol agent: live runs, follow-ups, agents working as a team, queueing and permission levels.',
     content: () => `
 <h1>CLI Agent Delegation</h1>
-<p class="lead">Delegate tasks to external coding agents (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, Aider) or to any agent that speaks the Agent Client Protocol, each within the permission level you choose. Agents can work as a team: they hand work to each other, queue instead of failing, and pause when their plan runs out of usage.</p>
+<p class="lead">Delegate tasks to external coding agents (Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot, OpenCode, Aider) or to any agent that speaks the Agent Client Protocol, each within the permission level you choose. Agents can work as a team: they hand work to each other, queue instead of failing, and pause when their plan runs out of usage.</p>
 
 <h2>Tool Name</h2>
 <p><code>cli_agent</code></p>
@@ -2268,6 +2297,7 @@ ${configTable([
 <tr><td>agy</td><td>Antigravity CLI (Agent Client Protocol)</td><td><code>agy acp</code></td></tr>
 <tr><td>gemini</td><td>Gemini CLI (Agent Client Protocol)</td><td><code>gemini --acp</code></td></tr>
 <tr><td>copilot</td><td>Copilot CLI</td><td><code>copilot -p</code></td></tr>
+<tr><td>opencode</td><td>OpenCode (Agent Client Protocol)</td><td><code>opencode acp</code></td></tr>
 <tr><td>aider</td><td>Aider</td><td><code>aider --message</code></td></tr>
 </tbody>
 </table>
@@ -2300,6 +2330,9 @@ ${configTable([
   <li>After a restart, AIDaemon reports agents it cut off and restarts ones that never ran.</li>
 </ul>
 <p>A coding agent&rsquo;s result is untrusted output wherever it ran, since it may follow instructions it found in a project.</p>
+
+<h2>Handing work to an agent on its own sign-in</h2>
+<p>Each coding agent says whether another agent (or AIDaemon itself) may hand it work on its own sign-in, following its maker's terms, and that is checked at every handed-off launch. Antigravity CLI on its own Google sign-in takes handed work only in a Code session you drive and watch, with Google's note shown each time. OpenCode signs in once per model provider: work handed to it runs only on its API-key providers, never a plan's sign-in. OpenCode also asks before each edit, command and web fetch, so <strong>Every command checked</strong> checks them all.</p>
 
 <h2>Antigravity CLI sign-in</h2>
 <p>Settings &rarr; Models &rarr; Coding agents offers <code>agy</code> its own sign-in (the default) or a <strong>Gemini API key</strong>: the key is kept in the keychain and handed to <code>agy acp</code> at launch, in its own data folder (<code>~/.gemini/aidaemon-agy</code>), so your own agy sign-in and sessions are untouched.</p>
@@ -3546,6 +3579,8 @@ ${callout('info', 'Probes at runtime', 'With probes on, the agent can create, li
 
 <h2>Recent Release Highlights</h2>
 <ul>
+  <li><strong>v0.25.2</strong> &mdash; use AIDaemon from a Kindle (e-ink access through an end-to-end encrypted bridge); edit, archive and restore memories; remove paired devices; OpenCode as a coding agent; committed work in Changes; SQLite security update and more hardening</li>
+  <li><strong>v0.25.1</strong> &mdash; delete conversations; a sent message shows at once; full history paging; queued messages and agent teams survive a restart; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; coding agents hand each other files and pause when their plan runs out of usage, then continue; address one agent session from the composer; a clearer run view; Antigravity CLI with a Gemini API key; more security hardening</li>
   <li><strong>v0.24.0</strong> &mdash; security: project instructions from outside your trusted folders, and git config in a repository, can no longer steer the agent; file links expire after 24 hours; Allow buttons arm after a second</li>
   <li><strong>v0.23.1</strong> &mdash; coding agents show their work live, take follow-ups in their own session, coordinate as peers and queue instead of failing; bots are claimed with a one-time code; self-update installs only signed releases; a full security audit closed</li>
