@@ -3578,7 +3578,7 @@ ${callout('info', 'Sondes à l’exécution', 'Avec les sondes activées, l’ag
 
 <h2>Points marquants des dernières versions</h2>
 <ul>
-  <li><strong>v0.25.2</strong> &mdash; utilisez AIDaemon depuis une Kindle (accès e-ink par un pont chiffré de bout en bout) ; modifiez, archivez et restaurez des souvenirs ; supprimez des appareils appairés ; OpenCode comme agent de code ; le travail validé dans Changes ; mise à jour de sécurité de SQLite et d’autres renforcements</li>
+  <li><strong>v0.26.0</strong> &mdash; utilisez AIDaemon depuis une Kindle (accès e-ink par un pont chiffré de bout en bout) ; modifiez, archivez et restaurez des souvenirs ; supprimez des appareils appairés ; OpenCode comme agent de code ; le travail validé dans Changes ; mise à jour de sécurité de SQLite et d’autres renforcements</li>
   <li><strong>v0.25.1</strong> &mdash; suppression de conversations ; un message envoyé s’affiche aussitôt ; pagination de tout l’historique ; les messages en file d’attente et les équipes d’agents survivent à un redémarrage ; Sign in with ChatGPT</li>
   <li><strong>v0.25.0</strong> &mdash; les agents de code se passent des fichiers et font une pause quand leur forfait arrive au bout de son utilisation, puis reprennent ; s’adresser à une session d’agent depuis la zone de saisie ; une vue des exécutions plus claire ; Antigravity CLI avec une clé d’API Gemini ; davantage de renforcement de la sécurité</li>
   <li><strong>v0.24.0</strong> &mdash; sécurité : les instructions de projet venant d’un dossier hors de vos dossiers de confiance, et la configuration git d’un dépôt, ne peuvent plus orienter l’agent ; les liens de fichiers expirent après 24 heures ; les boutons Allow s’activent après une seconde</li>
