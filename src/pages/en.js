@@ -93,10 +93,10 @@ Health: GET /health`, 'text', 'architecture')}
     slug: '/getting-started',
     section: 'Getting Started',
     title: 'Overview',
-    description: 'Get AIDaemon running on your computer: download the app, open it, connect a model, and start chatting.',
+    description: 'Get AIDaemon running on your computer: download the app, open it, and start with a terminal, a coding agent or a chat. A model is optional.',
     content: () => `
 <h1>Getting Started</h1>
-<p class="lead">Download the AIDaemon app, open it, connect a model, and start chatting. No terminal needed on macOS or Windows.</p>
+<p class="lead">Download the AIDaemon app and open it. No terminal needed on macOS or Windows. A model is optional: terminals and coding agents work right away, and you can connect a model when you want AIDaemon's own.</p>
 
 <p>The current version is <strong>__AIDAEMON_VERSION__</strong>.</p>
 
@@ -111,7 +111,7 @@ Health: GET /health`, 'text', 'architecture')}
 <h2>Steps</h2>
 <ol>
   <li><a href="/getting-started/build">Install</a> &mdash; download and open the app for your computer</li>
-  <li><a href="/getting-started/wizard">First run</a> &mdash; the app starts the assistant and connects a model</li>
+  <li><a href="/getting-started/wizard">First run</a> &mdash; the app starts the assistant; a model is optional</li>
   <li><a href="/app">Use the app</a> &mdash; chat, approvals, live views, settings</li>
   <li><a href="/configuration">Configure</a> &mdash; every setting is also in <code>config.toml</code> and on the app's Settings page</li>
 </ol>
@@ -174,7 +174,7 @@ ${codeBlock(`brew install davo20019/tap/aidaemon`, 'bash')}
 <p>Then, in the desktop app, open <strong>Settings &rarr; Paired devices &rarr; Pair a phone</strong> and scan the QR code with the phone's camera. See <a href="/app/gateway">Client Gateway &amp; Pairing</a>.</p>
 
 <h2>What happens next</h2>
-<p>The first time the app opens, it starts the assistant on this computer (now and at every login, no administrator password needed) and helps you connect a model. See <a href="/getting-started/wizard">First run</a>.</p>
+<p>The first time the app opens, it starts the assistant on this computer (now and at every login, no administrator password needed). A model is optional: with none, terminals and coding-agent conversations work right away; Telegram, Slack and Discord bots, automations and memory learning wait until you connect one. See <a href="/getting-started/wizard">First run</a>.</p>
 
 <h2>Advanced</h2>
 
@@ -190,8 +190,8 @@ cargo build --release`, 'bash')}
 <p>The binary is at <code>./target/release/aidaemon</code>. The default features are <code>discord</code>, <code>slack</code>, <code>encryption</code>, <code>browser</code>, <code>terminal-bridge</code>, <code>otel</code> and <code>execution-docker</code>. Optional features include <code>computer_use</code> and <code>computer_use-macos</code> (operate native macOS apps) and <code>sdk-memory</code>. The app itself lives in <code>clients/app</code> and is built separately.</p>
 
 <h3>Running on a server</h3>
-<p>Over SSH, run <code>aidaemon setup</code> to connect a model, then <code>aidaemon service install</code> to keep it running, and <code>aidaemon pair</code> for a QR code: your phone and laptop then connect through the encrypted relay, with no tunnel or open port.</p>
-<p>To set it up from a browser instead, run <code>aidaemon</code> with no config, from the folder that will hold its config: <code>~/.aidaemon</code>, the folder <code>aidaemon service install</code> uses. It prints a link and a one-time code. Reach the machine's port <code>8788</code> through an SSH tunnel or your own HTTPS tunnel, open the link on your laptop or phone, and finish setup there (the code pairs the first device only):</p>
+<p>Over SSH, run <code>aidaemon setup</code> to connect a model (now or later; a model is optional), then <code>aidaemon service install</code> to keep it running, and <code>aidaemon pair</code> for a QR code: your phone and laptop then connect through the encrypted relay, with no tunnel or open port.</p>
+<p>To set it up from a browser instead, run <code>aidaemon</code> with no config, from the folder that will hold its config: <code>~/.aidaemon</code>, the folder <code>aidaemon service install</code> uses. It prints a link and a one-time code. Reach the machine's port <code>8788</code> through an SSH tunnel or your own HTTPS tunnel, open the link on your laptop or phone, and pair it there (the code pairs the first device only; connect a model from the app when you want one):</p>
 ${codeBlock(`# on the server
 mkdir -p ~/.aidaemon && cd ~/.aidaemon && aidaemon
 
@@ -208,15 +208,16 @@ ssh -L 8788:127.0.0.1:8788 you@your-server
     slug: '/getting-started/wizard',
     section: 'Getting Started',
     title: 'First Run',
-    description: 'What happens the first time you open AIDaemon: the assistant starts on your computer, finds or connects a model, and opens your first conversation.',
+    description: 'What happens the first time you open AIDaemon: the assistant starts on your computer, terminals and coding agents work with no model, and you connect one when you want it.',
     content: () => `
 <h1>First Run</h1>
-<p class="lead">The first time you open the AIDaemon app, it starts the assistant on your computer and helps you connect a model. Nothing is saved until a test call to the model answers.</p>
+<p class="lead">The first time you open the AIDaemon app, it starts the assistant on your computer. A model is optional: with none, terminals and coding-agent conversations (Claude Code, Codex and the like installed there) work right away. Until you connect one, Telegram, Slack and Discord bots, automations and memory learning wait. A new install turns coding agents on; in an older <code>config.toml</code>, add <code>[cli_agents] enabled = true</code> to use them.</p>
 
 <h2>1. Where the assistant runs</h2>
 <p>The desktop app starts the assistant (the daemon) on this computer right away, now and at every login, with no administrator password. This is <strong>Run it here</strong>, the same as <code>aidaemon service install</code>. To run it on a server instead, choose <strong>Run it on another machine instead</strong> and paste the link that server printed (see <a href="/getting-started/build">Install &rarr; Running on a server</a>).</p>
 
-<h2>2. Connect a model</h2>
+<h2>2. Connect a model (optional)</h2>
+<p>Do this when you want AIDaemon's own model. A conversation that needs one says so above its composer with <strong>Connect a model</strong>; you can also connect one from <strong>Settings &rarr; Models</strong>. It applies at once, with no restart.</p>
 <p>The app looks for a model already on your computer &mdash; a ChatGPT sign-in, a provider key in the environment (such as <code>OPENAI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code>), or Ollama or llama.cpp running locally &mdash; and offers it in one click. Or pick a provider yourself:</p>
 <ul>
   <li><strong>ChatGPT subscription</strong> &mdash; sign in from the app. On another device, paste the address the browser ends on.</li>
@@ -249,10 +250,10 @@ ${callout('info', 'llama.cpp and port 8080', '<code>llama-server</code> and the 
 <p>Next, <strong>Use AIDaemon from your phone?</strong> shows a QR code: scan it with the phone's camera to open the app (or the web app) on the phone, already paired, or press <strong>Skip for now</strong>. You can pair later from Settings &rarr; Paired devices &rarr; Pair a phone.</p>
 
 <h2>4. Your first conversation</h2>
-<p>Next comes an optional step, <strong>Reach it from your phone</strong>: connect a Telegram, Slack or Discord bot by its token, then send the bot the claim code the screen shows (<code>/claim XXXX-XXXX-XXXX</code>) so it knows you are its owner (the step is done once your first message there has been answered), or press <strong>Not now</strong>. Then your first conversation opens. Its greeting says what the agent does on its own, what it asks you about first, and offers prompts to press. To talk to your agent from Telegram, Slack or Discord later, use <strong>Settings &rarr; Reach it from your phone</strong>: connect a bot by its token, and that step is done once your first message there has been answered.</p>
+<p>Next comes an optional step, <strong>Reach it from your phone</strong>: connect a Telegram, Slack or Discord bot by its token, then send the bot the claim code the screen shows (<code>/claim XXXX-XXXX-XXXX</code>) so it knows you are its owner (the step is done once your first message there has been answered), or press <strong>Not now</strong>. Then your first conversation opens. Once a model is connected, its greeting says what the agent does on its own, what it asks you about first, and offers prompts to press. To talk to your agent from Telegram, Slack or Discord later, use <strong>Settings &rarr; Reach it from your phone</strong>: connect a bot by its token, and that step is done once your first message there has been answered.</p>
 
 <h2>Setup from a terminal</h2>
-<p>The daemon reads its config from <code>$AIDAEMON_HOME</code> when set, then <code>~/.aidaemon</code> when it holds a <code>config.toml</code>, then the folder it is started from. With no <code>config.toml</code> there, <code>aidaemon</code> runs <em>setup mode</em>: the Client Gateway on its usual loopback address (port 8788) with no agent behind it, plus a one-time link and code for a device elsewhere. The first device to redeem it becomes the owner device. <code>aidaemon setup</code> takes the model step in the terminal instead. The old interactive setup wizard is gone; <code>aidaemon setup low-latency</code> is unchanged. A second daemon on the same machine can take another setup port with <code>AIDAEMON_GATEWAY_PORT</code>.</p>
+<p>The daemon reads its config from <code>$AIDAEMON_HOME</code> when set, then <code>~/.aidaemon</code> when it holds a <code>config.toml</code>, then the folder it is started from. With no <code>config.toml</code> there, <code>aidaemon</code> starts with no model: the Client Gateway on its usual loopback address (port 8788), plus a one-time link and code for a device elsewhere, printed every few minutes for up to an hour or until a device is paired. The first device to redeem it becomes the owner device. Connect a model from the app; a config without a <code>[provider]</code> also starts with no model. <code>aidaemon setup</code> takes the model step in the terminal instead, and works with an existing config. The old interactive setup wizard is gone; <code>aidaemon setup low-latency</code> is unchanged. A second daemon on the same machine can take another gateway port with <code>AIDAEMON_GATEWAY_PORT</code>.</p>
 `
   },
   {
@@ -3633,7 +3634,7 @@ ${callout('info', 'Probes at runtime', 'With probes on, the agent can create, li
 
 <h2>Recent Release Highlights</h2>
 <ul>
-  <li><strong>v0.26.2</strong> &mdash; terminals from any device that survive a daemon restart on macOS and Linux; terminals on e-ink readers and pen mark up on an agent's answer; security: a pairing code shown on your own screen now asks you to confirm the device, a DNS-rebinding guard on the local listener, and limits on an e-ink reader's terminals</li>
+  <li><strong>v0.27.0</strong> &mdash; a model is optional (terminals and coding agents work with none); terminals from any device that survive a daemon restart on macOS and Linux; terminals on e-ink readers and pen mark up on an agent's answer; security: a pairing code shown on your own screen now asks you to confirm the device, a DNS-rebinding guard on the local listener, and limits on an e-ink reader's terminals</li>
   <li><strong>v0.26.1</strong> &mdash; security: the e-ink bridge's rate limits cover whole IPv6 blocks, and a ChatGPT sign-in left open ends after 15 minutes</li>
   <li><strong>v0.26.0</strong> &mdash; use AIDaemon from a Kindle (e-ink access through an end-to-end encrypted bridge); edit, archive and restore memories; remove paired devices; OpenCode as a coding agent; committed work in Changes; SQLite security update and more hardening</li>
   <li><strong>v0.25.1</strong> &mdash; delete conversations; a sent message shows at once; full history paging; queued messages and agent teams survive a restart; Sign in with ChatGPT</li>

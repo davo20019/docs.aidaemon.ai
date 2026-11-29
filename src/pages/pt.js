@@ -92,10 +92,10 @@ Health: GET /health`, 'text', 'architecture')}
     slug: '/getting-started',
     section: 'Getting Started',
     title: 'Visão Geral',
-    description: 'Coloque o AIDaemon para rodar no seu computador: baixe o app, abra, conecte um modelo e comece a conversar.',
+    description: 'Coloque o AIDaemon para rodar no seu computador: baixe o app, abra e comece com um terminal, um agente de código ou uma conversa. O modelo é opcional.',
     content: () => `
 <h1>Primeiros Passos</h1>
-<p class="lead">Baixe o app do AIDaemon, abra, conecte um modelo e comece a conversar. Não é preciso terminal no macOS nem no Windows.</p>
+<p class="lead">Baixe o app do AIDaemon e abra. Não é preciso terminal no macOS nem no Windows. O modelo é opcional: terminais e agentes de código funcionam na hora, e você pode conectar um modelo quando quiser o modelo próprio do AIDaemon.</p>
 
 <p>A versão atual é <strong>__AIDAEMON_VERSION__</strong>.</p>
 
@@ -110,7 +110,7 @@ Health: GET /health`, 'text', 'architecture')}
 <h2>Passos</h2>
 <ol>
   <li><a href="/getting-started/build">Instalar</a> &mdash; baixe e abra o app para o seu computador</li>
-  <li><a href="/getting-started/wizard">Primeira execução</a> &mdash; o app inicia o assistente e conecta um modelo</li>
+  <li><a href="/getting-started/wizard">Primeira execução</a> &mdash; o app inicia o assistente; o modelo é opcional</li>
   <li><a href="/app">Usar o app</a> &mdash; chat, aprovações, visualizações ao vivo, configurações</li>
   <li><a href="/configuration">Configurar</a> &mdash; toda configuração também está no <code>config.toml</code> e na página Settings do app</li>
 </ol>
@@ -173,7 +173,7 @@ ${codeBlock(`brew install davo20019/tap/aidaemon`, 'bash')}
 <p>Depois, no app desktop, abra <strong>Settings &rarr; Paired devices &rarr; Pair a phone</strong> e escaneie o QR code com a câmera do celular. Veja <a href="/app/gateway">Client Gateway &amp; Pareamento</a>.</p>
 
 <h2>O que acontece em seguida</h2>
-<p>Na primeira vez que o app abre, ele inicia o assistente neste computador (agora e a cada login, sem precisar de senha de administrador) e ajuda você a conectar um modelo. Veja <a href="/getting-started/wizard">Primeira execução</a>.</p>
+<p>Na primeira vez que o app abre, ele inicia o assistente neste computador (agora e a cada login, sem precisar de senha de administrador). O modelo é opcional: sem ele, terminais e conversas com agentes de código funcionam na hora; bots do Telegram, Slack e Discord, automações e o aprendizado da memória esperam até você conectar um. Veja <a href="/getting-started/wizard">Primeira execução</a>.</p>
 
 <h2>Avançado</h2>
 
@@ -189,8 +189,8 @@ cargo build --release`, 'bash')}
 <p>O binário fica em <code>./target/release/aidaemon</code>. Os recursos padrão são <code>discord</code>, <code>slack</code>, <code>encryption</code>, <code>browser</code>, <code>terminal-bridge</code>, <code>otel</code> e <code>execution-docker</code>. Os recursos opcionais incluem <code>computer_use</code> e <code>computer_use-macos</code> (operam apps nativos do macOS) e <code>sdk-memory</code>. O próprio app fica em <code>clients/app</code> e é compilado separadamente.</p>
 
 <h3>Rodando em um servidor</h3>
-<p>Por SSH, execute <code>aidaemon setup</code> para conectar um modelo, depois <code>aidaemon service install</code> para mantê-lo rodando e <code>aidaemon pair</code> para um QR code: seu celular e seu notebook passam a se conectar pelo relay criptografado, sem túnel nem porta aberta.</p>
-<p>Para configurá-lo por um navegador, execute <code>aidaemon</code> sem configuração, na pasta que guardará a configuração: <code>~/.aidaemon</code>, a pasta que o <code>aidaemon service install</code> usa. Ele imprime um link e um código de uso único. Acesse a porta <code>8788</code> da máquina por um túnel SSH ou pelo seu próprio túnel HTTPS, abra o link no seu notebook ou celular e conclua a configuração por lá (o código pareia somente o primeiro dispositivo):</p>
+<p>Por SSH, execute <code>aidaemon setup</code> para conectar um modelo (agora ou depois; o modelo é opcional), depois <code>aidaemon service install</code> para mantê-lo rodando e <code>aidaemon pair</code> para um QR code: seu celular e seu notebook passam a se conectar pelo relay criptografado, sem túnel nem porta aberta.</p>
+<p>Para configurá-lo por um navegador, execute <code>aidaemon</code> sem configuração, na pasta que guardará a configuração: <code>~/.aidaemon</code>, a pasta que o <code>aidaemon service install</code> usa. Ele imprime um link e um código de uso único. Acesse a porta <code>8788</code> da máquina por um túnel SSH ou pelo seu próprio túnel HTTPS, abra o link no seu notebook ou celular e pareie o dispositivo por lá (o código pareia somente o primeiro dispositivo; conecte um modelo pelo app quando quiser um):</p>
 ${codeBlock(`# on the server
 mkdir -p ~/.aidaemon && cd ~/.aidaemon && aidaemon
 
@@ -207,15 +207,16 @@ ssh -L 8788:127.0.0.1:8788 you@your-server
     slug: '/getting-started/wizard',
     section: 'Getting Started',
     title: 'Primeira Execução',
-    description: 'O que acontece na primeira vez que você abre o AIDaemon: o assistente inicia no seu computador, encontra ou conecta um modelo e abre sua primeira conversa.',
+    description: 'O que acontece na primeira vez que você abre o AIDaemon: o assistente inicia no seu computador, terminais e agentes de código funcionam sem modelo, e você conecta um quando quiser.',
     content: () => `
 <h1>Primeira Execução</h1>
-<p class="lead">Na primeira vez que você abre o app do AIDaemon, ele inicia o assistente no seu computador e ajuda você a conectar um modelo. Nada é salvo até que uma chamada de teste ao modelo seja respondida.</p>
+<p class="lead">Na primeira vez que você abre o app do AIDaemon, ele inicia o assistente no seu computador. O modelo é opcional: sem ele, terminais e conversas com agentes de código (Claude Code, Codex e similares instalados ali) funcionam na hora. Até você conectar um, bots do Telegram, Slack e Discord, automações e o aprendizado da memória esperam. Uma instalação nova liga os agentes de código; num <code>config.toml</code> mais antigo, adicione <code>[cli_agents] enabled = true</code> para usá-los.</p>
 
 <h2>1. Onde o assistente roda</h2>
 <p>O app desktop inicia o assistente (o daemon) neste computador imediatamente, agora e a cada login, sem senha de administrador. Isso é <strong>Run it here</strong>, o mesmo que <code>aidaemon service install</code>. Para rodá-lo em um servidor, escolha <strong>Run it on another machine instead</strong> e cole o link que esse servidor imprimiu (veja <a href="/getting-started/build">Instalação &rarr; Rodando em um servidor</a>).</p>
 
-<h2>2. Conecte um modelo</h2>
+<h2>2. Conecte um modelo (opcional)</h2>
+<p>Faça isso quando quiser o modelo próprio do AIDaemon. Uma conversa que precisa de um avisa acima da caixa de mensagem com <strong>Connect a model</strong>; você também pode conectar um em <strong>Settings &rarr; Models</strong>. Ele vale na hora, sem reiniciar.</p>
 <p>O app procura um modelo que já esteja no seu computador &mdash; um login do ChatGPT, uma chave de provedor no ambiente (como <code>OPENAI_API_KEY</code> ou <code>ANTHROPIC_API_KEY</code>) ou Ollama ou llama.cpp rodando localmente &mdash; e o oferece com um clique. Ou escolha você mesmo um provedor:</p>
 <ul>
   <li><strong>Assinatura do ChatGPT</strong> &mdash; faça login pelo app. Em outro dispositivo, cole o endereço em que o navegador termina.</li>
@@ -248,10 +249,10 @@ ${callout('info', 'llama.cpp e a porta 8080', 'O <code>llama-server</code> e a v
 <p>Em seguida, <strong>Use AIDaemon from your phone?</strong> mostra um QR code: escaneie-o com a câmera do celular para abrir o app (ou o app web) no celular, já pareado, ou toque em <strong>Skip for now</strong>. Você pode parear depois em Settings &rarr; Paired devices &rarr; Pair a phone.</p>
 
 <h2>4. Sua primeira conversa</h2>
-<p>Em seguida vem uma etapa opcional, <strong>Reach it from your phone</strong>: conecte um bot do Telegram, Slack ou Discord pelo token dele e depois envie ao bot o código de reivindicação que a tela mostra (<code>/claim XXXX-XXXX-XXXX</code>), para que ele saiba que você é o proprietário (a etapa termina quando sua primeira mensagem ali for respondida), ou toque em <strong>Not now</strong>. Então sua primeira conversa se abre. A saudação diz o que o agente faz por conta própria, sobre o que ele pergunta primeiro e oferece prompts para tocar. Para falar com seu agente pelo Telegram, Slack ou Discord mais tarde, use <strong>Settings &rarr; Reach it from your phone</strong>: conecte um bot pelo token dele, e essa etapa termina quando sua primeira mensagem ali for respondida.</p>
+<p>Em seguida vem uma etapa opcional, <strong>Reach it from your phone</strong>: conecte um bot do Telegram, Slack ou Discord pelo token dele e depois envie ao bot o código de reivindicação que a tela mostra (<code>/claim XXXX-XXXX-XXXX</code>), para que ele saiba que você é o proprietário (a etapa termina quando sua primeira mensagem ali for respondida), ou toque em <strong>Not now</strong>. Então sua primeira conversa se abre. Com um modelo conectado, a saudação diz o que o agente faz por conta própria, sobre o que ele pergunta primeiro e oferece prompts para tocar. Para falar com seu agente pelo Telegram, Slack ou Discord mais tarde, use <strong>Settings &rarr; Reach it from your phone</strong>: conecte um bot pelo token dele, e essa etapa termina quando sua primeira mensagem ali for respondida.</p>
 
 <h2>Configuração pelo terminal</h2>
-<p>O daemon lê a configuração de <code>$AIDAEMON_HOME</code> quando definido, depois de <code>~/.aidaemon</code> quando ela contém um <code>config.toml</code> e, por fim, da pasta de onde é iniciado. Sem um <code>config.toml</code> ali, o <code>aidaemon</code> roda em <em>modo de configuração</em>: o Client Gateway no endereço loopback de sempre (porta 8788), sem nenhum agente por trás, além de um link e um código de uso único para um dispositivo em outro lugar. O primeiro dispositivo a resgatá-lo se torna o dispositivo proprietário. O <code>aidaemon setup</code> faz a etapa do modelo no terminal. O antigo assistente de configuração interativo não existe mais; o <code>aidaemon setup low-latency</code> continua igual. Um segundo daemon na mesma máquina pode usar outra porta de configuração com <code>AIDAEMON_GATEWAY_PORT</code>.</p>
+<p>O daemon lê a configuração de <code>$AIDAEMON_HOME</code> quando definido, depois de <code>~/.aidaemon</code> quando ela contém um <code>config.toml</code> e, por fim, da pasta de onde é iniciado. Sem um <code>config.toml</code> ali, o <code>aidaemon</code> inicia sem modelo: o Client Gateway no endereço loopback de sempre (porta 8788), além de um link e um código de uso único para um dispositivo em outro lugar, impressos a cada poucos minutos por até uma hora ou até um dispositivo ser pareado. O primeiro dispositivo a resgatá-lo se torna o dispositivo proprietário. Conecte um modelo pelo app; uma configuração sem <code>[provider]</code> também inicia sem modelo. O <code>aidaemon setup</code> faz a etapa do modelo no terminal e funciona com uma configuração existente. O antigo assistente de configuração interativo não existe mais; o <code>aidaemon setup low-latency</code> continua igual. Um segundo daemon na mesma máquina pode usar outra porta do gateway com <code>AIDAEMON_GATEWAY_PORT</code>.</p>
 `
   },
   {
@@ -3632,7 +3633,7 @@ ${callout('info', 'Sondas em tempo de execução', 'Com as sondas ativadas, o ag
 
 <h2>Destaques das Versões Recentes</h2>
 <ul>
-  <li><strong>v0.26.2</strong> &mdash; terminais de qualquer dispositivo que sobrevivem a um reinício do daemon no macOS e no Linux; terminais em leitores e-ink e marcações com a caneta na resposta de um agente; segurança: um código de pareamento mostrado na sua própria tela agora pede que você confirme o dispositivo, uma proteção contra DNS rebinding no listener local e limites aos terminais de um leitor e-ink</li>
+  <li><strong>v0.27.0</strong> &mdash; o modelo é opcional (terminais e agentes de código funcionam sem ele); terminais de qualquer dispositivo que sobrevivem a um reinício do daemon no macOS e no Linux; terminais em leitores e-ink e marcações com a caneta na resposta de um agente; segurança: um código de pareamento mostrado na sua própria tela agora pede que você confirme o dispositivo, uma proteção contra DNS rebinding no listener local e limites aos terminais de um leitor e-ink</li>
   <li><strong>v0.26.1</strong> &mdash; segurança: os limites de taxa da ponte e-ink cobrem blocos IPv6 inteiros, e um login do ChatGPT deixado aberto termina após 15 minutos</li>
   <li><strong>v0.26.0</strong> &mdash; use o AIDaemon em um Kindle (acesso e-ink por uma bridge criptografada de ponta a ponta); edite, arquive e restaure memórias; remova dispositivos pareados; OpenCode como agente de código; trabalho commitado em Changes; atualização de segurança do SQLite e mais reforços</li>
   <li><strong>v0.25.1</strong> &mdash; apague conversas; uma mensagem enviada aparece de imediato; paginação do histórico completo; mensagens na fila e equipes de agentes sobrevivem a uma reinicialização; Sign in with ChatGPT</li>
