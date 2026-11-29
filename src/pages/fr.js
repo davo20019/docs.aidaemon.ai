@@ -5,21 +5,29 @@ const pages = [
     slug: '/',
     section: null,
     title: 'Documentation AIDaemon — Agent IA personnel en daemon',
-    description: 'Documentation d’aidaemon, un daemon d’agent IA personnel open source. Discutez via Telegram, Slack ou Discord. Extensible avec MCP, compatible avec n’importe quel LLM.',
+    description: 'Documentation d’AIDaemon : votre ordinateur, de partout. Un agent IA, une équipe d’agents de code et vos terminaux, sur votre téléphone, votre navigateur ou votre Kindle.',
     content: () => `
 <h1><span class="ai">AID</span>aemon</h1>
-<p class="lead">Un agent IA personnel qui fonctionne en daemon sur votre propre ordinateur. Toujours actif, toujours en apprentissage. Discutez depuis l’application AIDaemon sur le bureau, le web, le terminal ou le téléphone, ou depuis Telegram, Slack et Discord ; étendez-le avec MCP ; propulsez-le avec n’importe quel LLM.</p>
+<p class="lead">Votre ordinateur, de partout : un agent IA, une équipe d’agents de code et vos terminaux, sur votre téléphone, votre navigateur ou votre Kindle.</p>
 
 ${callout('success', 'Nouveau ici ?', 'Commencez par <a href="/getting-started/build">Installation</a> : téléchargez l’application pour macOS, Windows ou Linux et ouvrez-la. Version actuelle : <strong>__AIDAEMON_VERSION__</strong>.')}
+
+<p>AIDaemon fonctionne sur votre ordinateur. Appairez votre téléphone en scannant un QR code : ni tunnel, ni redirection de port, ni VPN, ni compte. Ensuite, utilisez-le de trois façons :</p>
+<ul>
+  <li><strong>Demandez-lui.</strong> Un agent IA avec vos comptes. Il cherche des informations, lance des programmes, utilise un vrai navigateur, retient ce qui compte pour vous et demande avant d’envoyer, de publier, de supprimer ou de dépenser quoi que ce soit.</li>
+  <li><strong>Faites travailler vos agents de code.</strong> Claude Code, Codex, Gemini CLI et les autres travaillent en équipe : ils se passent le travail dans des git worktrees séparés, se relisent entre eux et font une pause quand un forfait arrive au bout de son utilisation. Dirigez une conversation directement vers un agent et vos messages lui arrivent sans aucun appel au modèle d’AIDaemon entre les deux. Voir <a href="/tools/cli-agents">Délégation à des agents CLI</a>.</li>
+  <li><strong>Ouvrez un terminal.</strong> Lancez un shell ou un agent de code dans un dossier de votre ordinateur depuis votre téléphone, reprenez-le sur votre portable, jetez-y un œil depuis une Kindle. C’est la même session sur chaque écran. Voir <a href="/app/terminals">Terminaux</a>.</li>
+</ul>
+<p>Utilisez-le dans l’application AIDaemon sur votre ordinateur Mac, Windows ou Linux, votre téléphone ou votre navigateur, dans Telegram, Slack et Discord, ou sur une liseuse e-ink.</p>
 
 <p>aidaemon est un agent IA auto-hébergé, écrit en Rust, qui fonctionne comme un service en arrière-plan sur votre machine. Il se connecte à ChatGPT, Anthropic, Gemini, xAI ou à tout fournisseur de LLM compatible OpenAI, communique via sa propre application (bureau, web, terminal, iOS et Android) ainsi que via Telegram, Slack ou Discord, et peut exécuter des outils, gérer sa propre configuration, mémoriser des faits, naviguer sur le web et lancer des sous-agents — le tout de façon autonome.</p>
 
 <h2>Fonctionnalités clés</h2>
 <ul>
-  <li><strong>L’application AIDaemon</strong> — une seule application pour le bureau, le web, le terminal et le téléphone : réponses en continu, Read aloud (lecture à voix haute), approbations, un terminal par conversation, réglages et utilisation. Voir <a href="/app">L’application AIDaemon</a></li>
+  <li><strong>L’application AIDaemon</strong> — une seule application pour le bureau, le web, le terminal et le téléphone : réponses en continu, Read aloud (lecture à voix haute), approbations, vos terminaux et un par conversation, réglages et utilisation. Voir <a href="/app">L’application AIDaemon</a></li>
   <li><strong>Joignable de partout</strong> — appairez un téléphone avec un QR code ; il se connecte par un lien pair à pair chiffré de bout en bout ou par un relais, sans tunnel, port ouvert ni compte. Voir <a href="/app/gateway">Client Gateway et appairage</a></li>
   <li><strong>Vues en direct</strong> — regardez le navigateur de l’agent et prenez la main quand il a besoin d’une connexion</li>
-  <li><strong>Agents de code en équipe</strong> — Claude Code, Codex, Antigravity, OpenCode et tout agent Agent Client Protocol se passent le travail, se mettent en file d’attente au lieu d’échouer et font une pause quand leur forfait arrive au bout de son utilisation, chacun dans le niveau de permission que vous choisissez</li>
+  <li><strong>Agents de code en équipe</strong> — Claude Code, Codex, Antigravity, OpenCode et tout agent Agent Client Protocol se passent le travail, se mettent en file d’attente au lieu d’échouer et font une pause quand leur forfait arrive au bout de son utilisation, chacun dans le niveau de permission que vous choisissez ; une conversation réglée sur un agent lui envoie vos messages directement, sans aucun appel au modèle d’AIDaemon</li>
   <li><strong>Architecture daemon</strong> — fonctionne comme un service systemd/launchd, toujours disponible</li>
   <li><strong>Multi-canal</strong> — discutez via Telegram, Slack ou Discord, avec contrôle d’accès multi-utilisateur</li>
   <li><strong>Utilisation agentique des outils</strong> — raisonnement autonome en plusieurs étapes, avec approbation des effets de bord</li>
@@ -34,7 +42,7 @@ ${callout('success', 'Nouveau ici ?', 'Commencez par <a href="/getting-started/b
   <li><strong>Recherche web</strong> — recherche web intégrée (DuckDuckGo, Brave ou votre propre SearxNG, interrogés en parallèle) et récupération d’URL</li>
   <li><strong>Lancement de sous-agents</strong> — délégation récursive à des agents pour les tâches complexes</li>
   <li><strong>Délégation à des agents CLI</strong> — déléguez à Claude Code, Codex, Antigravity, Gemini, Copilot, OpenCode, Aider ou n’importe quel agent ACP</li>
-  <li><strong>Liseuses e-ink</strong> — utilisez AIDaemon depuis le navigateur d’une Kindle, par un pont chiffré de bout en bout, avec un niveau choisi pour chaque liseuse</li>
+  <li><strong>Liseuses e-ink</strong> — utilisez AIDaemon depuis le navigateur d’une Kindle, par un pont chiffré de bout en bout, avec un niveau choisi pour chaque liseuse ; en Full, et une fois que vous l’autorisez, elle peut utiliser vos terminaux</li>
   <li><strong>Tâches planifiées</strong> — tâches récurrentes de type cron, avec analyse du langage naturel</li>
   <li><strong>Transfert de fichiers</strong> — envoi et réception de fichiers via Telegram, avec sécurité des chemins</li>
   <li><strong>Gestion des secrets</strong> — trousseau du système et variables d’environnement</li>
@@ -287,7 +295,7 @@ ${callout('info', 'llama.cpp et le port 8080', '<code>llama-server</code> et la 
 <p>Le volet de détails d’une conversation a ses onglets <strong>Changes</strong>, <strong>Files</strong>, <strong>Agents</strong>, <strong>Steps</strong>, <strong>Terminal</strong> et <strong>Browser</strong>.</p>
 <ul>
   <li><strong>Changes</strong> &mdash; les modifications non validées dans chaque dépôt où la conversation a travaillé, et les commits qui y ont été faits depuis son début, chaque fichier ouvrant son diff.</li>
-  <li><strong>Terminal</strong> &mdash; le shell propre à la conversation sur l’ordinateur du daemon, démarré dans le dossier de son projet avec un environnement propre et maintenu en marche, avec End et Restart. L’agent peut le lire (<code>shared_terminal</code>) et n’y taper une ligne qu’une fois que vous avez autorisé ce texte exact. Seul un appareil qui peut répondre à toutes les approbations peut en ouvrir un ; <code>[shells]</code> les désactive.</li>
+  <li><strong>Terminal</strong> &mdash; le shell propre à la conversation sur l’ordinateur du daemon, démarré dans le dossier de son projet avec un environnement propre et maintenu en marche, avec End et Restart. L’agent peut le lire (<code>shared_terminal</code>) et n’y taper une ligne qu’une fois que vous avez autorisé ce texte exact. Seul un appareil qui peut répondre à toutes les approbations peut en ouvrir un ; <code>[shells]</code> les désactive. Vos propres terminaux, liés à aucune conversation, sont décrits dans <a href="/app/terminals">Terminaux</a>.</li>
   <li><strong>Browser</strong> &mdash; le navigateur en direct de l’agent, ancré dans le volet (voir ci-dessous).</li>
 </ul>
 
@@ -373,7 +381,7 @@ ${configTable([
   <li><code>POST /client/v1/commands</code> et long-poll <code>GET /client/v1/events</code></li>
   <li><code>/client/v1/next/</code> &mdash; l’application web (<code>/client/v1/app</code> y redirige)</li>
 </ul>
-<p>Le protocole client actuel est la <strong>1.63</strong>. Les clients reprennent à leur dernier événement sans perte ni doublon. La connexion par challenge nomme le daemon auquel elle est destinée (1.51), donc les applications antérieures à 0.23.0 doivent être mises à jour avant de se connecter par challenge depuis un autre appareil.</p>
+<p>Le protocole client actuel est la <strong>1.64</strong>. Les clients reprennent à leur dernier événement sans perte ni doublon. La connexion par challenge nomme le daemon auquel elle est destinée (1.51), donc les applications antérieures à 0.23.0 doivent être mises à jour avant de se connecter par challenge depuis un autre appareil.</p>
 
 <h2>Le token local</h2>
 <p>Les applications sur la même machine se connectent avec le token local enregistré dans <code>~/.aidaemon/client-token</code> (réservé au propriétaire), créé à la première utilisation. <code>aidaemon client-token</code> en crée un nouveau et l’y enregistre (l’ancien token cesse aussitôt de fonctionner) ; ajoutez <code>--print</code> pour l’afficher pour des scripts. Lancez <code>aidaemon client-token</code>, <code>aidaemon pair</code> et <code>aidaemon web</code> depuis <code>~/.aidaemon</code>, le dossier du daemon.</p>
@@ -404,13 +412,13 @@ ${configTable([
 <tr><td><strong>Full</strong></td><td>Les exécutions suivent vos réglages comme n’importe quel message d’application, et elle peut approuver une fois les demandes des agents jusqu’à High</td></tr>
 </tbody>
 </table>
-<p>À chaque niveau, une liseuse garde une liste fixe de commandes et n’atteint jamais un shell, les réglages, l’appairage, les autorisations durables ni la configuration ; les cartes Critical attendent toujours un appareil de confiance. Son navigateur n’est plus mis à jour, donc un site malveillant qui s’y ouvre pourrait agir avec son accès : préférez Limited, sauf si la liseuse ne sert à rien d’autre. Supprimez-la sous Paired devices et elle perd aussitôt l’accès. Pour héberger vous-même le pont et la page, voir <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a>.</p>
+<p>À chaque niveau, une liseuse garde une liste fixe de commandes et n’atteint jamais le shell d’une conversation, les réglages, l’appairage, les autorisations durables ni la configuration, et les cartes Critical attendent toujours un appareil de confiance. En Full, et une fois que vous l’autorisez, elle peut utiliser vos terminaux dans les dossiers de projet, 4 des siens au plus : voir <a href="/app/terminals">Terminaux</a>. Son navigateur n’est plus mis à jour, donc un site malveillant qui s’y ouvre pourrait agir avec son accès : préférez Limited, sauf si la liseuse ne sert à rien d’autre. Supprimez-la sous Paired devices et elle perd aussitôt l’accès. Pour héberger vous-même le pont et la page, voir <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a>.</p>
 
 <h2>Accès à distance par iroh</h2>
 <p>L’accès à distance est actif dès que le Client Gateway l’est. Le daemon garde une clé qui lui est propre (<code>~/.aidaemon/remote-key</code>), et les liens d’appairage et les QR codes portent son adresse. L’application se connecte directement à votre ordinateur quand le réseau le permet, et par un relais sinon : <code>relay.aidaemon.ai</code>, celui du projet, par défaut, ou vos propres serveurs <code>iroh-relay</code> dans <code>relays</code>. Le trafic est chiffré de bout en bout, donc un relais voit l’adresse de votre ordinateur mais jamais ce qu’il dit.</p>
 <ul>
   <li>Par ce chemin, un appareil ne peut qu’appairer et se connecter tant qu’il n’a pas de session, une session ne fonctionne que depuis l’appareil qui s’est connecté pour elle, et le token local du propriétaire est refusé.</li>
-  <li>Les images et les fichiers, les vues en direct, les terminaux de conversation et <code>aidaemon share-screen</code> fonctionnent aussi par ce chemin, grâce à un pont local dans l’application.</li>
+  <li>Les images et les fichiers, les vues en direct, les terminaux et <code>aidaemon share-screen</code> fonctionnent aussi par ce chemin, grâce à un pont local dans l’application.</li>
   <li>Sur le relais du projet, le daemon publie sur <code>dns.aidaemon.ai</code> le relais sur lequel il se trouve (l’URL du relais seulement, signée avec sa clé, jamais une adresse IP), si bien qu’une application dont le relais enregistré est périmé le retrouve quand même. Les relais auto-hébergés n’utilisent ni l’un ni l’autre.</li>
   <li><code>[client_gateway.remote] enabled = false</code> le désactive. Le relais et les serveurs de recherche du projet sont configurés comme dans <a href="https://github.com/davo20019/aidaemon/tree/master/deploy" target="_blank" rel="noopener">deploy/</a>.</li>
 </ul>
@@ -420,6 +428,52 @@ ${configTable([
 ${codeBlock(`[exposure.client_gateway]
 adapter = "tailscale"        # private to your tailnet; mode = "funnel" makes it public`, 'toml', 'config.toml')}
 <p>Adaptateurs : <code>tailscale</code> (<code>serve</code> ou <code>funnel</code>), <code>cloudflare</code> (<code>named</code>, ou <code>quick</code> pour une adresse jetable), <code>manual</code> (l’<code>url</code> d’un reverse proxy que vous gérez) et <code>command</code>. <code>cloudflared</code> ou <code>tailscale</code> doit se trouver dans le <code>PATH</code>, ou être nommé avec <code>binary = "..."</code>. Les changements s’appliquent après un redémarrage ; <code>/exposure</code> montre l’état de chaque tunnel. Un tunnel SSH vers le port 8788 fonctionne aussi.</p>
+`
+  },
+  {
+    slug: '/app/terminals',
+    section: 'App',
+    title: 'Terminaux',
+    description: 'Vos propres terminaux sur l’ordinateur du daemon, depuis l’application sur un téléphone, un navigateur ou un ordinateur : un shell ou un agent de code dans le dossier de votre choix, partagé entre écrans et conservé quand le daemon redémarre.',
+    content: () => `
+<h1>Terminaux</h1>
+<p class="lead">Vos propres terminaux sur l’ordinateur du daemon, ouverts depuis l’application sur votre téléphone, votre navigateur ou votre ordinateur. Un terminal continue de tourner là-bas, et n’importe lequel de vos appareils peut le reprendre.</p>
+
+<h2>En ouvrir un</h2>
+<ol>
+  <li>Sur le nouvel écran de l’application, choisissez <strong>Terminal</strong> (Chat &middot; Code &middot; Terminal), ou appuyez sur <strong>New terminal</strong> dans le panneau latéral.</li>
+  <li>Choisissez un dossier : votre dossier personnel, l’un de vos projets ou n’importe quel chemin.</li>
+  <li>Choisissez quoi lancer : votre shell de connexion, ou un agent de code installé et connecté sur cet ordinateur (Claude Code, Codex, Gemini CLI et les autres), tapé dans le shell pour vous. L’agent se connecte comme dans votre propre terminal ; AIDaemon ne lui passe aucune clé.</li>
+</ol>
+<p>Les terminaux ne sont liés à aucune conversation, et plusieurs tournent en même temps. La liste <strong>Terminals</strong> du panneau latéral les affiche.</p>
+
+<h2>Sur chaque écran</h2>
+<ul>
+  <li>Ouvrez un terminal depuis un autre appareil et vous êtes dans la même session, avec son écran et son historique. Deux écrans peuvent en partager un ; l’écran sur lequel vous tapez fixe sa taille.</li>
+  <li>Sur un téléphone, le terminal reçoit directement la saisie, et une barre de touches au-dessus du clavier ajoute Esc, Tab, Shift+Tab, Ctrl, Ctrl+C, les flèches, Backspace et Enter.</li>
+  <li>Les terminaux ouverts depuis Telegram avec <code>/terminal</code> sont dans la même liste, donc ils apparaissent aussi dans l’application.</li>
+</ul>
+
+<h2>Combien de temps il tourne</h2>
+<p>Un terminal continue de tourner quand vous fermez l’application, jusqu’à ce qu’il se termine ou que vous le fermiez. Sous macOS et Linux, il survit aussi à un redémarrage du daemon (une mise à jour, un plantage) : un processus hôte de terminaux (<code>aidaemon term-host</code>) garde les shells, et le nouveau daemon reprend chacun avec ce qui y tourne. <code>AIDAEMON_SHELL_HOST=off</code> garde plutôt les shells dans le daemon, comme sous Windows.</p>
+
+<h2>Qui peut en utiliser un</h2>
+<ul>
+  <li><strong>Vos appareils :</strong> un appareil qui peut contrôler le daemon et répondre à toutes les approbations.</li>
+  <li><strong>Une liseuse e-ink :</strong> seulement en accès Full, et seulement une fois que vous l’autorisez dans Settings &rarr; Paired devices. Elle reçoit alors un onglet Terminal, dans les dossiers de projet seulement, où elle peut lister, ouvrir, lire et taper dans des terminaux. Elle fait tourner 4 terminaux à elle au plus, qui se ferment quand la liseuse est désappairée, que son niveau baisse, que ses autorisations changent ou que son autorisation de terminal est retirée. Vos propres terminaux restent. Seul un appareil qui peut lui-même utiliser un shell peut l’autoriser pour une liseuse.</li>
+</ul>
+
+<h2>Le terminal propre à une conversation</h2>
+<p>Chaque conversation a aussi son propre shell, l’onglet <strong>Terminal</strong> de ses détails, démarré dans son dossier. L’agent peut le lire, et n’y tape qu’une fois que vous l’autorisez. Voir <a href="/app">L’application AIDaemon</a>.</p>
+
+<h2>Configuration</h2>
+${codeBlock(`[shells]
+enabled = true
+max_shells = 16`, 'toml', 'config.toml')}
+${configTable([
+  ['enabled', 'bool', 'true', 'Propose les terminaux : les vôtres et ceux des conversations. <code>false</code> les désactive tous ; le pont de terminal de Telegram et du relais fonctionne toujours.'],
+  ['max_shells', 'integer', '16', 'Shells en marche en même temps, tous terminaux confondus'],
+])}
 `
   },
   {
@@ -537,10 +591,10 @@ ${configTable([
 ])}
 
 <h2>[shells]</h2>
-<p>Un terminal par conversation dans l’application (l’onglet Terminal du volet de détails), partagé par vous et l’agent.</p>
+<p>Vos propres <a href="/app/terminals">terminaux</a> et le terminal de chaque conversation dans l’application (l’onglet Terminal du volet de détails), partagé par vous et l’agent.</p>
 ${configTable([
-  ['enabled', 'bool', 'true', 'Propose les terminaux de conversation'],
-  ['max_shells', 'integer', '16', 'Shells en marche en même temps, toutes conversations confondues'],
+  ['enabled', 'bool', 'true', 'Propose les terminaux : les vôtres et ceux des conversations. <code>false</code> les désactive tous ; le pont de terminal de Telegram et du relais fonctionne toujours.'],
+  ['max_shells', 'integer', '16', 'Shells en marche en même temps, tous terminaux confondus'],
 ])}
 
 <h2>[daemon]</h2>
@@ -3578,6 +3632,7 @@ ${callout('info', 'Sondes à l’exécution', 'Avec les sondes activées, l’ag
 
 <h2>Points marquants des dernières versions</h2>
 <ul>
+  <li><strong>v0.26.2</strong> &mdash; des terminaux depuis n’importe quel appareil, qui survivent à un redémarrage du daemon sous macOS et Linux ; des terminaux sur les liseuses e-ink et l’annotation au stylet sur la réponse d’un agent ; sécurité : un code d’appairage affiché sur votre propre écran demande désormais de confirmer l’appareil, une protection contre le DNS rebinding sur l’écoute locale, et des limites aux terminaux d’une liseuse e-ink</li>
   <li><strong>v0.26.1</strong> &mdash; sécurité : les limites de débit du pont e-ink couvrent des blocs IPv6 entiers, et une connexion ChatGPT laissée ouverte se termine après 15 minutes</li>
   <li><strong>v0.26.0</strong> &mdash; utilisez AIDaemon depuis une Kindle (accès e-ink par un pont chiffré de bout en bout) ; modifiez, archivez et restaurez des souvenirs ; supprimez des appareils appairés ; OpenCode comme agent de code ; le travail validé dans Changes ; mise à jour de sécurité de SQLite et d’autres renforcements</li>
   <li><strong>v0.25.1</strong> &mdash; suppression de conversations ; un message envoyé s’affiche aussitôt ; pagination de tout l’historique ; les messages en file d’attente et les équipes d’agents survivent à un redémarrage ; Sign in with ChatGPT</li>
