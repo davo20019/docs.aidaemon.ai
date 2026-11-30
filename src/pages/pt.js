@@ -3633,6 +3633,7 @@ ${callout('info', 'Sondas em tempo de execução', 'Com as sondas ativadas, o ag
 
 <h2>Destaques das Versões Recentes</h2>
 <ul>
+  <li><strong>v0.27.1</strong> &mdash; SSH pelo acesso remoto: um <code>ssh</code> comum de um computador pareado chega ao computador do daemon, ou direto aos seus terminais, sem porta aberta; uma mensagem a um líder de agentes de código em execução chega a ele na hora; os relatórios entre agentes trazem todas as conclusões; uma execução retomada do Claude Code registra o próprio custo</li>
   <li><strong>v0.27.0</strong> &mdash; o modelo é opcional (terminais e agentes de código funcionam sem ele); terminais de qualquer dispositivo que sobrevivem a um reinício do daemon no macOS e no Linux; terminais em leitores e-ink e marcações com a caneta na resposta de um agente; segurança: um código de pareamento mostrado na sua própria tela agora pede que você confirme o dispositivo, uma proteção contra DNS rebinding no listener local e limites aos terminais de um leitor e-ink</li>
   <li><strong>v0.26.1</strong> &mdash; segurança: os limites de taxa da ponte e-ink cobrem blocos IPv6 inteiros, e um login do ChatGPT deixado aberto termina após 15 minutos</li>
   <li><strong>v0.26.0</strong> &mdash; use o AIDaemon em um Kindle (acesso e-ink por uma bridge criptografada de ponta a ponta); edite, arquive e restaure memórias; remova dispositivos pareados; OpenCode como agente de código; trabalho commitado em Changes; atualização de segurança do SQLite e mais reforços</li>

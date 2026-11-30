@@ -3633,6 +3633,7 @@ ${callout('info', 'Probes zur Laufzeit', 'Bei eingeschalteten Probes kann der Ag
 
 <h2>Highlights aktueller Releases</h2>
 <ul>
+  <li><strong>v0.27.1</strong> &mdash; SSH über Fernzugriff: ein normales <code>ssh</code> von einem gekoppelten Computer erreicht den Computer des Daemons oder direkt deine Terminals, ohne offenen Port; eine Nachricht an einen laufenden Coding-Agent-Lead erreicht ihn sofort; Berichte zwischen Agenten enthalten ihre vollständigen Ergebnisse; ein fortgesetzter Claude-Code-Lauf erfasst seine eigenen Kosten</li>
   <li><strong>v0.27.0</strong> &mdash; ein Modell ist optional (Terminals und Coding-Agenten funktionieren ohne); Terminals von jedem Gerät, die einen Neustart des Daemons auf macOS und Linux überstehen; Terminals auf E-Ink-Readern und Markierungen mit dem Stift auf der Antwort eines Agenten; Sicherheit: Ein Kopplungscode auf deinem eigenen Bildschirm verlangt jetzt, dass du das Gerät bestätigst, ein Schutz gegen DNS-Rebinding am lokalen Listener und Grenzen für die Terminals eines E-Ink-Readers</li>
   <li><strong>v0.26.1</strong> &mdash; Sicherheit: Die Ratenbegrenzung der E-Ink-Bridge erfasst ganze IPv6-Blöcke, und eine offen gelassene ChatGPT-Anmeldung endet nach 15 Minuten</li>
   <li><strong>v0.26.0</strong> &mdash; AIDaemon auf einem Kindle nutzen (E-Ink-Zugriff über eine Ende-zu-Ende-verschlüsselte Brücke); Erinnerungen bearbeiten, archivieren und wiederherstellen; gekoppelte Geräte entfernen; OpenCode als Coding-Agent; committete Arbeit in Changes; Sicherheitsupdate für SQLite und weitere Härtung</li>

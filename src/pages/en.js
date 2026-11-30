@@ -3634,6 +3634,7 @@ ${callout('info', 'Probes at runtime', 'With probes on, the agent can create, li
 
 <h2>Recent Release Highlights</h2>
 <ul>
+  <li><strong>v0.27.1</strong> &mdash; SSH over remote access: plain <code>ssh</code> from a paired computer reaches the daemon's computer, or straight into your terminals, with no open port; a message to a running coding-agent lead reaches it at once; peer reports carry their full findings; a resumed Claude Code run records its own cost</li>
   <li><strong>v0.27.0</strong> &mdash; a model is optional (terminals and coding agents work with none); terminals from any device that survive a daemon restart on macOS and Linux; terminals on e-ink readers and pen mark up on an agent's answer; security: a pairing code shown on your own screen now asks you to confirm the device, a DNS-rebinding guard on the local listener, and limits on an e-ink reader's terminals</li>
   <li><strong>v0.26.1</strong> &mdash; security: the e-ink bridge's rate limits cover whole IPv6 blocks, and a ChatGPT sign-in left open ends after 15 minutes</li>
   <li><strong>v0.26.0</strong> &mdash; use AIDaemon from a Kindle (e-ink access through an end-to-end encrypted bridge); edit, archive and restore memories; remove paired devices; OpenCode as a coding agent; committed work in Changes; SQLite security update and more hardening</li>
