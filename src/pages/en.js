@@ -5,23 +5,23 @@ const pages = [
   {
     slug: '/',
     section: null,
-    title: 'AIDaemon Documentation — Personal AI Agent Daemon',
-    description: 'Documentation for AIDaemon: your computer from anywhere. An AI agent, a team of coding agents and your terminals, on your phone, browser or Kindle.',
+    title: 'AIDaemon Documentation — Your Computer, from Anywhere',
+    description: 'Documentation for AIDaemon: your computer from anywhere. An assistant, a team of coding agents and your terminals, on your phone, browser or Kindle.',
     content: () => `
 <h1><span class="ai">AID</span>aemon</h1>
-<p class="lead">Your computer, from anywhere: an AI agent, a team of coding agents, and your terminals, on your phone, browser or Kindle.</p>
+<p class="lead">Your computer, from anywhere: an assistant, a team of coding agents, and your terminals, on your phone, browser or Kindle.</p>
 
 ${callout('success', 'New here?', 'Start with <a href="/getting-started/build">Install</a>: download the app for macOS, Windows or Linux and open it. Current version: <strong>__AIDAEMON_VERSION__</strong>.')}
 
 <p>AIDaemon runs on your computer. Pair your phone by scanning a QR code: no tunnel, port forwarding, VPN or account. Then use it three ways:</p>
 <ul>
-  <li><strong>Ask it.</strong> An AI agent with your accounts. It looks things up, runs programs, uses a real browser, remembers what matters to you, and asks before it sends, posts, deletes or spends anything.</li>
+  <li><strong>Ask it.</strong> An assistant with your accounts. It looks things up, runs programs, uses a real browser, remembers what matters to you, and asks before it sends, posts, deletes or spends anything.</li>
   <li><strong>Run your coding agents.</strong> Claude Code, Codex, Gemini CLI and the rest work as a team: they hand work to each other in separate git worktrees, review each other, and pause when a plan runs out of usage. Point a conversation straight at one agent and your messages go to it with no AIDaemon model call in between. See <a href="/tools/cli-agents">CLI Agent Delegation</a>.</li>
   <li><strong>Open a terminal.</strong> Start a shell or a coding agent in a folder on your computer from your phone, pick it up on your laptop, check on it from a Kindle. It's the same session on every screen. See <a href="/app/terminals">Terminals</a>.</li>
 </ul>
 <p>Use it in the AIDaemon app on your Mac, Windows or Linux computer, phone or browser, in Telegram, Slack and Discord, or on an e-ink reader.</p>
 
-<p>aidaemon is a self-hosted AI agent written in Rust that runs as a background service on your machine. It connects to ChatGPT, Anthropic, Gemini, xAI or any OpenAI-compatible LLM provider, communicates through its own app (desktop, web, terminal, iOS and Android) and via Telegram, Slack, or Discord, and can execute tools, manage its own configuration, remember facts, browse the web, and spawn sub-agents — all autonomously.</p>
+<p>aidaemon is a self-hosted assistant written in Rust that runs as a background service on your machine. It connects to ChatGPT, Anthropic, Gemini, xAI or any OpenAI-compatible LLM provider, communicates through its own app (desktop, web, terminal, iOS and Android) and via Telegram, Slack, or Discord, and can execute tools, manage its own configuration, remember facts, browse the web, and spawn sub-agents — all autonomously.</p>
 
 <h2>Key Features</h2>
 <ul>

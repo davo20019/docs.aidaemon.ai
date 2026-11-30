@@ -4,23 +4,23 @@ const pages = [
   {
     slug: '/',
     section: null,
-    title: 'Documentation AIDaemon — Agent IA personnel en daemon',
-    description: 'Documentation d’AIDaemon : votre ordinateur, de partout. Un agent IA, une équipe d’agents de code et vos terminaux, sur votre téléphone, votre navigateur ou votre Kindle.',
+    title: 'Documentation AIDaemon — Votre ordinateur, de partout',
+    description: 'Documentation d’AIDaemon : votre ordinateur, de partout. Un assistant, une équipe d’agents de code et vos terminaux, sur votre téléphone, votre navigateur ou votre Kindle.',
     content: () => `
 <h1><span class="ai">AID</span>aemon</h1>
-<p class="lead">Votre ordinateur, de partout : un agent IA, une équipe d’agents de code et vos terminaux, sur votre téléphone, votre navigateur ou votre Kindle.</p>
+<p class="lead">Votre ordinateur, de partout : un assistant, une équipe d’agents de code et vos terminaux, sur votre téléphone, votre navigateur ou votre Kindle.</p>
 
 ${callout('success', 'Nouveau ici ?', 'Commencez par <a href="/getting-started/build">Installation</a> : téléchargez l’application pour macOS, Windows ou Linux et ouvrez-la. Version actuelle : <strong>__AIDAEMON_VERSION__</strong>.')}
 
 <p>AIDaemon fonctionne sur votre ordinateur. Appairez votre téléphone en scannant un QR code : ni tunnel, ni redirection de port, ni VPN, ni compte. Ensuite, utilisez-le de trois façons :</p>
 <ul>
-  <li><strong>Demandez-lui.</strong> Un agent IA avec vos comptes. Il cherche des informations, lance des programmes, utilise un vrai navigateur, retient ce qui compte pour vous et demande avant d’envoyer, de publier, de supprimer ou de dépenser quoi que ce soit.</li>
+  <li><strong>Demandez-lui.</strong> Un assistant avec vos comptes. Il cherche des informations, lance des programmes, utilise un vrai navigateur, retient ce qui compte pour vous et demande avant d’envoyer, de publier, de supprimer ou de dépenser quoi que ce soit.</li>
   <li><strong>Faites travailler vos agents de code.</strong> Claude Code, Codex, Gemini CLI et les autres travaillent en équipe : ils se passent le travail dans des git worktrees séparés, se relisent entre eux et font une pause quand un forfait arrive au bout de son utilisation. Dirigez une conversation directement vers un agent et vos messages lui arrivent sans aucun appel au modèle d’AIDaemon entre les deux. Voir <a href="/tools/cli-agents">Délégation à des agents CLI</a>.</li>
   <li><strong>Ouvrez un terminal.</strong> Lancez un shell ou un agent de code dans un dossier de votre ordinateur depuis votre téléphone, reprenez-le sur votre portable, jetez-y un œil depuis une Kindle. C’est la même session sur chaque écran. Voir <a href="/app/terminals">Terminaux</a>.</li>
 </ul>
 <p>Utilisez-le dans l’application AIDaemon sur votre ordinateur Mac, Windows ou Linux, votre téléphone ou votre navigateur, dans Telegram, Slack et Discord, ou sur une liseuse e-ink.</p>
 
-<p>aidaemon est un agent IA auto-hébergé, écrit en Rust, qui fonctionne comme un service en arrière-plan sur votre machine. Il se connecte à ChatGPT, Anthropic, Gemini, xAI ou à tout fournisseur de LLM compatible OpenAI, communique via sa propre application (bureau, web, terminal, iOS et Android) ainsi que via Telegram, Slack ou Discord, et peut exécuter des outils, gérer sa propre configuration, mémoriser des faits, naviguer sur le web et lancer des sous-agents — le tout de façon autonome.</p>
+<p>aidaemon est un assistant auto-hébergé, écrit en Rust, qui fonctionne comme un service en arrière-plan sur votre machine. Il se connecte à ChatGPT, Anthropic, Gemini, xAI ou à tout fournisseur de LLM compatible OpenAI, communique via sa propre application (bureau, web, terminal, iOS et Android) ainsi que via Telegram, Slack ou Discord, et peut exécuter des outils, gérer sa propre configuration, mémoriser des faits, naviguer sur le web et lancer des sous-agents — le tout de façon autonome.</p>
 
 <h2>Fonctionnalités clés</h2>
 <ul>
