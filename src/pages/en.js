@@ -2387,7 +2387,7 @@ ${configTable([
 <p>A coding agent&rsquo;s result is untrusted output wherever it ran, since it may follow instructions it found in a project.</p>
 
 <h2>Handing work to an agent on its own sign-in</h2>
-<p>Each coding agent says whether another agent (or AIDaemon itself) may hand it work on its own sign-in, following its maker's terms, and that is checked at every handed-off launch. Antigravity CLI on its own Google sign-in takes handed work only in a Code session you drive and watch, with Google's note shown each time. OpenCode signs in once per model provider: work handed to it runs only on its API-key providers, never a plan's sign-in. OpenCode also asks before each edit, command and web fetch, so <strong>Every command checked</strong> checks them all.</p>
+<p>Each coding agent says whether another agent (or AIDaemon itself) may hand it work on its own sign-in, following its maker's terms, and that is checked at every handed-off launch. Antigravity CLI takes handed work on its own Google sign-in, as Google's terms allow over the Agent Client Protocol. OpenCode signs in once per model provider: work handed to it runs only on its API-key providers, never a plan's sign-in. OpenCode also asks before each edit, command and web fetch, so <strong>Every command checked</strong> checks them all.</p>
 
 <h2>Antigravity CLI sign-in</h2>
 <p>Settings &rarr; Models &rarr; Coding agents offers <code>agy</code> its own sign-in (the default) or a <strong>Gemini API key</strong>: the key is kept in the keychain and handed to <code>agy acp</code> at launch, in its own data folder (<code>~/.gemini/aidaemon-agy</code>), so your own agy sign-in and sessions are untouched.</p>
@@ -3634,6 +3634,7 @@ ${callout('info', 'Probes at runtime', 'With probes on, the agent can create, li
 
 <h2>Recent Release Highlights</h2>
 <ul>
+  <li><strong>v0.27.2</strong> &mdash; Antigravity CLI takes work handed to it on its own sign-in anywhere, including background work, now that Google's terms allow it; the warning about Google's terms is gone</li>
   <li><strong>v0.27.1</strong> &mdash; SSH over remote access: plain <code>ssh</code> from a paired computer reaches the daemon's computer, or straight into your terminals, with no open port; a message to a running coding-agent lead reaches it at once; peer reports carry their full findings; a resumed Claude Code run records its own cost</li>
   <li><strong>v0.27.0</strong> &mdash; a model is optional (terminals and coding agents work with none); terminals from any device that survive a daemon restart on macOS and Linux; terminals on e-ink readers and pen mark up on an agent's answer; security: a pairing code shown on your own screen now asks you to confirm the device, a DNS-rebinding guard on the local listener, and limits on an e-ink reader's terminals</li>
   <li><strong>v0.26.1</strong> &mdash; security: the e-ink bridge's rate limits cover whole IPv6 blocks, and a ChatGPT sign-in left open ends after 15 minutes</li>
