@@ -159,7 +159,13 @@ export default {
 
     const isFallback = lang !== 'en' && !localePages.includes(page);
     const version = await latestVersion(ctx);
-    return new Response(layout(page, pages, lang, ui).replace(VERSION_TOKEN, version), {
+    // An English page served under another locale says so on its content,
+    // so hyphenation and screen readers use English rules for it.
+    const shown = isFallback ? { ...page, contentLang: 'en' } : page;
+    const html = layout(shown, pages, lang, ui)
+      .replace(/<strong>__AIDAEMON_VERSION__<\/strong>/g, `<strong class="tabular">${version}</strong>`)
+      .replace(VERSION_TOKEN, version);
+    return new Response(html, {
       headers: {
         'content-type': 'text/html;charset=UTF-8',
         'content-language': isFallback ? 'en' : lang,

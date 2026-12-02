@@ -131,8 +131,9 @@ ${renderHreflangTags(page.slug)}
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1012">
 <meta name="color-scheme" content="dark light">
-<link rel="preload" href="/fonts/Inter-400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/Inter-600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M14WQGF5W8"></script>
 <script>
@@ -145,11 +146,6 @@ ${renderHreflangTags(page.slug)}
 
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/Inter-400Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Inter-500Medium.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Inter-600SemiBold.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/JetBrainsMono-400Regular.woff2') format('woff2'); }
 
 /* AIDaemon brand tokens (dark default, light below). */
 :root {
@@ -170,8 +166,10 @@ ${renderHreflangTags(page.slug)}
   --header-bg: rgba(15, 16, 18, 0.92);
   --overlay: rgba(0, 0, 0, 0.6);
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-  --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type roles (brand fonts/web/fonts.css defines the faces and --font-*). */
+  --mono: var(--font-mono);
+  --sans: var(--font-body);
+  --display: var(--font-display);
   color-scheme: dark;
 }
 
@@ -207,11 +205,25 @@ html, body {
 
 body {
   font-family: var(--sans);
+  font-feature-settings: 'cv05', 'cv08';
   background: var(--bg-deep);
   color: var(--text-primary);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
+
+code, pre, kbd, samp, .search-kbd { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: normal; }
+.config-table, .tabular, time { font-variant-numeric: tabular-nums; }
+
+/* Prose: a 65–75 character measure; hyphenate (per the lang attribute) so long
+   compounds, German ones especially, break instead of overflowing. */
+.docs-content p, .docs-content li, .docs-content .lead, .callout {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+.docs-content > p, .docs-content > ul, .docs-content > ol, .docs-content > .callout { max-width: 37em; }
+.docs-content h1, .docs-content h2, .docs-content h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
 
@@ -387,7 +399,8 @@ a:hover { color: var(--text-primary); }
 }
 
 .docs-content h1 {
-  font-family: var(--sans);
+  font-family: var(--display);
+  font-feature-settings: 'ss02';
   font-size: 2rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -395,7 +408,8 @@ a:hover { color: var(--text-primary); }
 }
 
 .docs-content h2 {
-  font-family: var(--sans);
+  font-family: var(--display);
+  font-feature-settings: 'ss02';
   font-size: 1.3rem;
   font-weight: 600;
   margin-top: 2.5rem;
@@ -406,7 +420,8 @@ a:hover { color: var(--text-primary); }
 }
 
 .docs-content h3 {
-  font-family: var(--sans);
+  font-family: var(--display);
+  font-feature-settings: 'ss02';
   font-size: 1.05rem;
   font-weight: 600;
   margin-top: 1.75rem;
@@ -871,7 +886,7 @@ ${renderLanguageBar(page.slug, lang)}
   <a href="${docsRoot}" class="header-logo">
     <picture>
       <source srcset="/brand/logo-horizontal-light.svg" media="(prefers-color-scheme: light)">
-      <img src="/brand/logo-horizontal-dark.svg" alt="AIDaemon" width="113" height="21" class="header-logo-img">
+      <img src="/brand/logo-horizontal-dark.svg" alt="AIDaemon" width="115" height="21" class="header-logo-img">
     </picture>
     <span class="tag">${ui.docsTag}</span>
   </a>
@@ -894,7 +909,7 @@ ${renderLanguageBar(page.slug, lang)}
   ${renderSidebar(pages, page.slug, lang, ui)}
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
   <main>
-    <div class="docs-content">
+    <div class="docs-content"${page.contentLang && page.contentLang !== lang ? ` lang="${page.contentLang}"` : ''}>
       <nav aria-label="breadcrumb" class="breadcrumbs">${page.slug === '/' ? '' : `<a href="${docsRoot}">${ui.breadcrumbDocs}</a>` + (sectionName ? ` <span class="bc-sep">/</span> <span>${sectionName}</span>` : '') + ` <span class="bc-sep">/</span> <span class="bc-current">${page.title}</span>`}</nav>
       ${rewriteLinks(page.content(), lang)}
       ${renderPageNav(pages, page.slug, lang, ui)}
