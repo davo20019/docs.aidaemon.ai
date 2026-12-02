@@ -408,8 +408,8 @@ a:hover { color: var(--text-primary); }
 }
 
 .docs-content h2 {
-  font-family: var(--display);
-  font-feature-settings: 'ss02';
+  font-family: var(--sans);
+  font-feature-settings: 'cv05', 'cv08';
   font-size: 1.3rem;
   font-weight: 600;
   margin-top: 2.5rem;
@@ -420,8 +420,8 @@ a:hover { color: var(--text-primary); }
 }
 
 .docs-content h3 {
-  font-family: var(--display);
-  font-feature-settings: 'ss02';
+  font-family: var(--sans);
+  font-feature-settings: 'cv05', 'cv08';
   font-size: 1.05rem;
   font-weight: 600;
   margin-top: 1.75rem;
@@ -840,7 +840,7 @@ a:hover { color: var(--text-primary); }
 
 @media (max-width: 480px) {
   .header { padding: 0.6rem 0.75rem; }
-  .docs-content h1 { font-size: 1.4rem; }
+  .docs-content h1 { font-size: 1.75rem; } /* Figtree stays at 28px and up */
   .docs-content { padding: 1.25rem 0.75rem 2rem; }
   .docs-content p, .docs-content li {
     word-wrap: break-word;

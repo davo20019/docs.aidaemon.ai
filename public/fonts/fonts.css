@@ -70,6 +70,8 @@
 }
 /* Serifed capital I and tailed lowercase l, so names like AIDaemon never read AlDaemon. */
 body { font-family: var(--font-body); font-feature-settings: 'cv05', 'cv08'; }
-h1, h2, h3, .display { font-family: var(--font-display); font-feature-settings: 'ss02'; }
+/* Figtree only at 28px and up (fonts research); smaller headings are Inter semibold. */
+h1, .display { font-family: var(--font-display); font-feature-settings: 'ss02'; }
+h2, h3, h4 { font-family: var(--font-body); font-weight: 600; }
 code, pre, kbd, samp { font-family: var(--font-mono); font-variant-ligatures: none; }
 table, time, .tabular { font-variant-numeric: tabular-nums; }
