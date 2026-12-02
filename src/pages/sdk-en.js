@@ -11,7 +11,7 @@ const pages = [
     title: 'AIDaemon SDK for Rust',
     description: 'A general agent SDK for Rust: a small loop, tools as plain functions, behaviour as hooks, and runs you can pause, persist and resume.',
     content: () => `
-<h1>aidaemon SDK for Rust</h1>
+<h1>AIDaemon SDK for Rust</h1>
 <p class="lead">A general agent SDK for Rust: a small loop you can read in an afternoon, tools written as plain functions, behaviour (policy, memory, tracing) added as hooks, and runs you can pause, persist and resume.</p>
 
 <p>It also ships what production agents need and rarely get right: approvals, a receipt for every tool call, and handling of untrusted tool output. Those are features you turn on, not a framework you buy into.</p>
@@ -71,7 +71,7 @@ ${codeBlock(`cargo run -p aidaemon-sdk --example quickstart --features testing`,
     slug: '/sdk/install',
     section: 'SDK',
     title: 'Install',
-    description: 'Add the aidaemon SDK to a Rust project: a git dependency for now, crates.io after the 0.1.0 release, and the feature flags for each module.',
+    description: 'Add the AIDaemon SDK to a Rust project: a git dependency for now, crates.io after the 0.1.0 release, and the feature flags for each module.',
     content: () => `
 <h1>Install</h1>
 <p class="lead">Requires Rust 1.94 or newer (edition 2024).</p>
@@ -118,7 +118,7 @@ ${callout('warn', 'Breaking in 0.25', '0.25.0 drops public items nothing used: <
     slug: '/sdk/quickstart',
     section: 'SDK',
     title: 'Quickstart',
-    description: 'A working aidaemon agent in about fifteen lines of Rust: one #[tool] and the aidaemon_sdk::preset builder.',
+    description: 'A working AIDaemon agent in about fifteen lines of Rust: one #[tool] and the aidaemon_sdk::preset builder.',
     content: () => `
 <h1>Quickstart</h1>
 <p class="lead">An agent with one tool in about fifteen lines. It runs against a real model when <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code> is set, and against a scripted one otherwise.</p>
@@ -197,7 +197,7 @@ ${codeBlock(`let agent = aidaemon_sdk::preset("helper")
     slug: '/sdk/tools',
     section: 'SDK',
     title: 'Tools (#[tool])',
-    description: 'Write aidaemon agent tools with the #[tool] attribute macro: schema from the parameters, description from the doc comment, annotations declared in one place.',
+    description: 'Write AIDaemon agent tools with the #[tool] attribute macro: schema from the parameters, description from the doc comment, annotations declared in one place.',
     content: () => `
 <h1>Tools (<code>#[tool]</code>)</h1>
 <p class="lead">A tool is a function the model can call. Put <code>#[tool]</code> on a plain function and the macro writes the rest: the JSON Schema comes from the parameters, the description from the doc comment, and a type (named after the function in UpperCamelCase) that implements <code>Tool</code>.</p>
@@ -315,7 +315,7 @@ impl Tool for OrderStatus {
     slug: '/sdk/hooks',
     section: 'SDK',
     title: 'Hooks and policies',
-    description: 'Add behaviour to the aidaemon agent loop with hooks: deny, rewrite or pause tool calls, and use the ready-made policies.',
+    description: 'Add behaviour to the AIDaemon agent loop with hooks: deny, rewrite or pause tool calls, and use the ready-made policies.',
     content: () => `
 <h1>Hooks and policies</h1>
 <p class="lead">Hooks are how behaviour is added to the loop. The kernel stays small; policy, memory, logging and limits are all hooks.</p>
@@ -385,7 +385,7 @@ ${callout('info', 'Order matters', 'Hooks run in registration order. Register re
     slug: '/sdk/memory',
     section: 'SDK',
     title: 'Memory',
-    description: 'Long-term memory for aidaemon SDK agents: plug in any MemorySystem, use ScopedMemory, or swap the store and embedder underneath.',
+    description: 'Long-term memory for AIDaemon SDK agents: plug in any MemorySystem, use ScopedMemory, or swap the store and embedder underneath.',
     content: () => `
 <h1>Memory</h1>
 <p class="lead">Long-term memory is optional, and the rest of the SDK never depends on it. It plugs into an agent through a public trait, <code>MemorySystem</code>, so you can swap the whole system, or just the parts under it.</p>
@@ -419,7 +419,7 @@ let builder = Memory::builder(
     Arc::new(HashEmbedder::default()),
 );
 let system = ScopedMemory::new(builder);`, 'rust')}
-<p>It reads and writes the scope each session's latest turn was given, so your app can map many sessions to one memory (the owner's direct messages) and keep others apart (each group conversation). The host decides who may see what; the memory system only decides how to remember and recall within that scope. If you know how the aidaemon daemon remembers facts and episodes, this is the same model, available as a building block rather than as the daemon's built-in wiring.</p>
+<p>It reads and writes the scope each session's latest turn was given, so your app can map many sessions to one memory (the owner's direct messages) and keep others apart (each group conversation). The host decides who may see what; the memory system only decides how to remember and recall within that scope. If you know how the AIDaemon daemon remembers facts and episodes, this is the same model, available as a building block rather than as the daemon's built-in wiring.</p>
 
 <h2>Swap the parts instead</h2>
 <p>Under <code>Memory</code>, each part is a trait object and replaceable:</p>
@@ -437,7 +437,7 @@ let system = ScopedMemory::new(builder);`, 'rust')}
     slug: '/sdk/channels',
     section: 'SDK',
     title: 'Channels',
-    description: 'Connect an aidaemon SDK agent to Telegram, Slack, Discord or your own chat platform with ChannelRunner and the Channel trait.',
+    description: 'Connect an AIDaemon SDK agent to Telegram, Slack, Discord or your own chat platform with ChannelRunner and the Channel trait.',
     content: () => `
 <h1>Channels</h1>
 <p class="lead">A channel connects a chat platform to an agent. The contract is the <code>Channel</code> trait in <code>aidaemon-channels</code> (SDK feature <code>channels</code>). Built-in adapters exist for Telegram, Slack and Discord (features <code>telegram</code>, <code>slack</code>, <code>discord</code>).</p>
@@ -555,13 +555,13 @@ println!("{}", typed.value.priority);`, 'rust')}
     slug: '/sdk/concepts',
     section: 'SDK',
     title: 'Concepts mapping',
-    description: 'How aidaemon SDK concepts map to the Claude Agent SDK, the Vercel AI SDK and LangGraph.',
+    description: 'How AIDaemon SDK concepts map to the Claude Agent SDK, the Vercel AI SDK and LangGraph.',
     content: () => `
 <h1>Concepts mapping</h1>
 <p class="lead">Coming from the Claude Agent SDK, the Vercel AI SDK or LangGraph? A rough map. The ideas line up closely; the differences are noted.</p>
 
 <table class="config-table">
-<thead><tr><th>You know</th><th>In aidaemon</th><th>Notes</th></tr></thead>
+<thead><tr><th>You know</th><th>In AIDaemon</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Claude Agent SDK: <code>query()</code> / agent loop</td><td><code>Agent::run(session_id, message)</code></td><td>The loop is in <code>aidaemon-core</code>; model-agnostic (<code>Provider</code> trait).</td></tr>
 <tr><td>Claude Agent SDK: custom tools, MCP servers</td><td><code>#[tool]</code> / <code>Tool</code> / <code>FnTool</code>; <code>aidaemon-mcp</code> (<code>McpServer::tools()</code>)</td><td>MCP tools become ordinary <code>Tool</code>s.</td></tr>
@@ -583,7 +583,7 @@ println!("{}", typed.value.priority);`, 'rust')}
 </tbody>
 </table>
 
-<h2>Where aidaemon differs on purpose</h2>
+<h2>Where AIDaemon differs on purpose</h2>
 <ul>
   <li><strong>Receipts.</strong> Every tool call produces a receipt (what ran, with what arguments, how it ended), so a stop hook can check what happened instead of trusting the model's prose.</li>
   <li><strong>Untrusted output.</strong> Tool output is treated as untrusted unless a tool says otherwise, so policies can screen it.</li>

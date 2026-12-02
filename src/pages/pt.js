@@ -7,7 +7,7 @@ const pages = [
     title: 'Documentação do AIDaemon — Seu computador, de qualquer lugar',
     description: 'Documentação do AIDaemon: seu computador, de qualquer lugar. Um assistente, uma equipe de agentes de código e seus terminais, no celular, no navegador ou no Kindle.',
     content: () => `
-<h1><span class="ai">AID</span>aemon</h1>
+<h1>AIDaemon</h1>
 <p class="lead">Seu computador, de qualquer lugar: um assistente, uma equipe de agentes de código e seus terminais, no celular, no navegador ou no Kindle.</p>
 
 ${callout('success', 'Novo por aqui?', 'Comece pela <a href="/getting-started/build">Instalação</a>: baixe o app para macOS, Windows ou Linux e abra-o. Versão atual: <strong>__AIDAEMON_VERSION__</strong>.')}
@@ -20,7 +20,7 @@ ${callout('success', 'Novo por aqui?', 'Comece pela <a href="/getting-started/bu
 </ul>
 <p>Use-o no app do AIDaemon no seu computador Mac, Windows ou Linux, no celular ou no navegador, no Telegram, Slack e Discord, ou num leitor e-ink.</p>
 
-<p>O aidaemon é um assistente auto-hospedado, escrito em Rust, que roda como serviço em segundo plano na sua máquina. Ele se conecta ao ChatGPT, Anthropic, Gemini, xAI ou a qualquer provedor de LLM compatível com a OpenAI, conversa por meio do seu próprio app (desktop, web, terminal, iOS e Android) e pelo Telegram, Slack ou Discord, e pode executar ferramentas, gerenciar a própria configuração, lembrar de fatos, navegar na web e criar subagentes — tudo de forma autônoma.</p>
+<p>O AIDaemon é um assistente auto-hospedado, escrito em Rust, que roda como serviço em segundo plano na sua máquina. Ele se conecta ao ChatGPT, Anthropic, Gemini, xAI ou a qualquer provedor de LLM compatível com a OpenAI, conversa por meio do seu próprio app (desktop, web, terminal, iOS e Android) e pelo Telegram, Slack ou Discord, e pode executar ferramentas, gerenciar a própria configuração, lembrar de fatos, navegar na web e criar subagentes — tudo de forma autônoma.</p>
 
 <h2>Principais Recursos</h2>
 <ul>
@@ -481,7 +481,7 @@ ${configTable([
     slug: '/configuration',
     section: 'Configuration',
     title: 'Referência Completa do config.toml',
-    description: 'Referência completa do config.toml do aidaemon. Todas as seções de configuração, chaves, tipos e valores padrão.',
+    description: 'Referência completa do config.toml do AIDaemon. Todas as seções de configuração, chaves, tipos e valores padrão.',
     content: () => `
 <h1>Configuração</h1>
 <p class="lead">Referência completa do <code>config.toml</code>. Todas as seções e seus valores padrão.</p>
@@ -547,7 +547,7 @@ ${configTable([
   ['max_facts', 'integer', '20', 'Número máximo de fatos injetados no prompt do sistema'],
   ['daily_token_budget', 'integer', 'null', 'Ignorado desde a 0.20.0 (registrado uma vez na inicialização). Limite o gasto com um limite de gastos do provedor; os orçamentos por meta e o <code>subagents.task_token_budget</code> continuam valendo.'],
   ['encryption_key', 'string', 'null', 'Chave de criptografia do SQLCipher (requer o recurso <code>encryption</code>). AES-256 em repouso.'],
-  ['upgrade_backups', 'integer', '2', 'Snapshots mantidos em <code>backups/</code>, ao lado do banco de dados, um gravado quando uma nova versão do aidaemon o inicia pela primeira vez. <code>0</code> desativa.'],
+  ['upgrade_backups', 'integer', '2', 'Snapshots mantidos em <code>backups/</code>, ao lado do banco de dados, um gravado quando uma nova versão do AIDaemon o inicia pela primeira vez. <code>0</code> desativa.'],
 ])}
 
 <h3>[state.retention]</h3>
@@ -785,7 +785,7 @@ export AIDAEMON_NO_KEYCHAIN=1
 # Optional: choose a specific env file path (default: ./.env)
 export AIDAEMON_ENV_FILE=/absolute/path/to/.env`, 'bash')}
 
-<p>Nesse modo, o aidaemon lê os segredos do arquivo env selecionado (ou do ambiente do processo quando não há arquivo env) e grava as atualizações de segredos de volta nesse arquivo env &mdash; inclusive a rotação dos tokens de acesso/renovação do OAuth.</p>
+<p>Nesse modo, o AIDaemon lê os segredos do arquivo env selecionado (ou do ambiente do processo quando não há arquivo env) e grava as atualizações de segredos de volta nesse arquivo env &mdash; inclusive a rotação dos tokens de acesso/renovação do OAuth.</p>
 
 ${callout('warning', 'Segurança do Modo Somente Env', 'Mantenha o arquivo env privado (<code>chmod 600</code>) e fora do controle de versão.')}
 
@@ -919,7 +919,7 @@ mode = "check_only"`, 'toml', 'config.toml')}
     slug: '/providers',
     section: 'Configuration',
     title: 'Configuração de Provedores',
-    description: 'Configure provedores de LLM para o aidaemon: assinatura do ChatGPT, Anthropic, Google Gemini, APIs compatíveis com a OpenAI, xAI, modelos locais, fallbacks e atualizações de modelo.',
+    description: 'Configure provedores de LLM para o AIDaemon: assinatura do ChatGPT, Anthropic, Google Gemini, APIs compatíveis com a OpenAI, xAI, modelos locais, fallbacks e atualizações de modelo.',
     content: () => `
 <h1>Configuração de Provedores</h1>
 <p class="lead">A configuração da primeira execução e a página Settings do app gravam a seção <code>[provider]</code> para você. Esta página mostra o que elas gravam, para edição manual.</p>
@@ -964,7 +964,7 @@ fast = "claude-haiku-5-5"
 smart = "claude-opus-5-5"`, 'toml')}
 ${callout('info', 'URL Base', 'A raiz da API pode ser informada com ou sem um <code>/v1</code> no final (o catálogo de provedores usa <code>https://api.anthropic.com/v1</code>); as requisições sempre vão para <code>/v1/messages</code>. Antes da 0.21.0, uma URL base terminada em <code>/v1</code> era enviada para <code>/v1/v1/messages</code> e toda chamada falhava com um 404.')}
 <h3>Cache de prompt</h3>
-<p>O aidaemon usa o cache de prompt da Anthropic. O prefixo fixo (definições de ferramentas e o prompt do sistema) fica em cache por uma hora, então uma resposta depois de uma pausa, ou uma nova conversa dentro dessa hora, o lê do cache. O final da conversa mantém o cache de cinco minutos. As ferramentas adiadas são declaradas de antemão, então carregar uma com <code>load_tools</code> não reescreve mais o cache. O <code>reasoning_effort</code> (<code>low</code>, <code>medium</code>, <code>high</code>, <code>off</code>) corresponde ao raciocínio estendido.</p>
+<p>O AIDaemon usa o cache de prompt da Anthropic. O prefixo fixo (definições de ferramentas e o prompt do sistema) fica em cache por uma hora, então uma resposta depois de uma pausa, ou uma nova conversa dentro dessa hora, o lê do cache. O final da conversa mantém o cache de cinco minutos. As ferramentas adiadas são declaradas de antemão, então carregar uma com <code>load_tools</code> não reescreve mais o cache. O <code>reasoning_effort</code> (<code>low</code>, <code>medium</code>, <code>high</code>, <code>off</code>) corresponde ao raciocínio estendido.</p>
 
 <h2>Google Gemini</h2>
 <p>API nativa do Google Generative AI, com uma chave do <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
@@ -1285,9 +1285,9 @@ ${callout('info', 'Substituição de Modelo', 'Quando você define um modelo com
   <p style="margin-bottom: 0.75rem; color: var(--text-secondary); font-size: 0.85rem;">Approval needed:</p>
   <code style="display: block; margin-bottom: 1rem;">rm -rf /tmp/old-cache</code>
   <div style="display: flex; gap: 0.5rem;">
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--green); border-radius: 4px; font-size: 0.75rem; color: var(--green);">Allow</span>
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--cyan); border-radius: 4px; font-size: 0.75rem; color: var(--cyan);">Always allow</span>
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--red); border-radius: 4px; font-size: 0.75rem; color: var(--red);">Deny</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 4px; font-size: 0.75rem; color: var(--accent);">Allow</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--border-bright); border-radius: 4px; font-size: 0.75rem; color: var(--text-primary);">Always allow</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--danger); border-radius: 4px; font-size: 0.75rem; color: var(--danger);">Deny</span>
   </div>
 </div>
 
@@ -1528,9 +1528,9 @@ ${callout('info', 'Barra vs. Texto Simples', 'Estes comandos são enviados como 
   <p style="margin-bottom: 0.75rem; color: var(--text-secondary); font-size: 0.85rem;">Approval needed:</p>
   <code style="display: block; margin-bottom: 1rem;">rm -rf /tmp/old-cache</code>
   <div style="display: flex; gap: 0.5rem;">
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--green); border-radius: 4px; font-size: 0.75rem; color: var(--green);">Allow</span>
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--cyan); border-radius: 4px; font-size: 0.75rem; color: var(--cyan);">Always allow</span>
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--red); border-radius: 4px; font-size: 0.75rem; color: var(--red);">Deny</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 4px; font-size: 0.75rem; color: var(--accent);">Allow</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--border-bright); border-radius: 4px; font-size: 0.75rem; color: var(--text-primary);">Always allow</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--danger); border-radius: 4px; font-size: 0.75rem; color: var(--danger);">Deny</span>
   </div>
 </div>
 
@@ -1745,9 +1745,9 @@ ${callout('info', 'Registro de Comandos', 'Os comandos são registrados cada vez
   <p style="margin-bottom: 0.75rem; color: var(--text-secondary); font-size: 0.85rem;">Approval needed:</p>
   <code style="display: block; margin-bottom: 1rem;">rm -rf /tmp/old-cache</code>
   <div style="display: flex; gap: 0.5rem;">
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--green); border-radius: 4px; font-size: 0.75rem; color: var(--green);">Allow</span>
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--cyan); border-radius: 4px; font-size: 0.75rem; color: var(--cyan);">Always allow</span>
-    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--red); border-radius: 4px; font-size: 0.75rem; color: var(--red);">Deny</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 4px; font-size: 0.75rem; color: var(--accent);">Allow</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--border-bright); border-radius: 4px; font-size: 0.75rem; color: var(--text-primary);">Always allow</span>
+    <span style="padding: 0.4rem 0.8rem; background: var(--bg-elevated); border: 1px solid var(--danger); border-radius: 4px; font-size: 0.75rem; color: var(--danger);">Deny</span>
   </div>
 </div>
 
@@ -3330,15 +3330,15 @@ ${configTable([
     slug: '/service-install',
     section: 'Service',
     title: 'Executar como Serviço',
-    description: 'Execute o aidaemon no login com aidaemon service install (launchd, unidade de usuário do systemd, tarefa de logon do Windows) ou como um serviço de todo o sistema.',
+    description: 'Execute o AIDaemon no login com aidaemon service install (launchd, unidade de usuário do systemd, tarefa de logon do Windows) ou como um serviço de todo o sistema.',
     content: () => `
 <h1>Instalação como Serviço</h1>
-<p class="lead">Mantenha o aidaemon rodando em segundo plano, iniciando no login.</p>
+<p class="lead">Mantenha o AIDaemon rodando em segundo plano, iniciando no login.</p>
 
 <h2>Para este usuário (recomendado)</h2>
 ${codeBlock(`aidaemon service install      # this user, at login, from ~/.aidaemon (--dir to change); starts it now
 aidaemon service uninstall`, 'bash')}
-<p>Não são necessários direitos de administrador. É isso que o <strong>Run it here</strong> do app faz na primeira execução: um agente launchd no macOS, uma unidade de usuário do systemd no Linux (o lingering é ativado para que ela sobreviva à sua sessão de login) e uma tarefa de logon no Windows. O download do app para macOS executa o daemon de dentro do <code>AIdaemon.app</code>.</p>
+<p>Não são necessários direitos de administrador. É isso que o <strong>Run it here</strong> do app faz na primeira execução: um agente launchd no macOS, uma unidade de usuário do systemd no Linux (o lingering é ativado para que ela sobreviva à sua sessão de login) e uma tarefa de logon no Windows. O download do app para macOS executa o daemon de dentro do <code>AIDaemon.app</code>.</p>
 
 <h2>Em todo o sistema (legado)</h2>
 ${codeBlock(`./aidaemon install-service`, 'bash')}
@@ -3626,10 +3626,10 @@ ${callout('info', 'Sondas em tempo de execução', 'Com as sondas ativadas, o ag
     slug: '/updates',
     section: 'Updates',
     title: 'Autoatualizador',
-    description: 'Atualize o aidaemon automaticamente a partir das versões do GitHub. Três modos: enable (instala automaticamente), check_only (pergunta antes) e disable.',
+    description: 'Atualize o AIDaemon automaticamente a partir das versões do GitHub. Três modos: enable (instala automaticamente), check_only (pergunta antes) e disable.',
     content: () => `
 <h1>Autoatualizador</h1>
-<p class="lead">O aidaemon pode verificar novas versões no GitHub e se atualizar sozinho. Ele instala somente versões assinadas com a chave de release do projeto.</p>
+<p class="lead">O AIDaemon pode verificar novas versões no GitHub e se atualizar sozinho. Ele instala somente versões assinadas com a chave de release do projeto.</p>
 
 <h2>Destaques das Versões Recentes</h2>
 <ul>
@@ -3696,7 +3696,7 @@ ${configTable([
 </tbody>
 </table>
 
-${callout('info', 'Download do app para macOS', 'O daemon dentro do <code>AIdaemon.app</code> não se substitui: ele avisa quando há uma nova versão, e você instala o novo <code>.dmg</code> da <a href="https://github.com/davo20019/aidaemon/releases/latest">última versão</a> para atualizar os dois.')}
+${callout('info', 'Download do app para macOS', 'O daemon dentro do <code>AIDaemon.app</code> não se substitui: ele avisa quando há uma nova versão, e você instala o novo <code>.dmg</code> da <a href="https://github.com/davo20019/aidaemon/releases/latest">última versão</a> para atualizar os dois.')}
 ${callout('warn', 'Usuários do Homebrew', 'Se instalado pelo Homebrew, use <code>brew upgrade aidaemon</code>, ou defina <code>mode = "disable"</code>.')}
 `
   },
@@ -3712,7 +3712,7 @@ ${callout('warn', 'Usuários do Homebrew', 'Se instalado pelo Homebrew, use <cod
 <h2>Arquitetura</h2>
 <p>O sistema de terminal tem três componentes:</p>
 <ul>
-  <li><strong>daemon do aidaemon</strong> (Rust) &mdash; roda na sua máquina, inicia sessões PTY e faz a ponte com o broker por WebSocket</li>
+  <li><strong>daemon do AIDaemon</strong> (Rust) &mdash; roda na sua máquina, inicia sessões PTY e faz a ponte com o broker por WebSocket</li>
   <li><strong>Broker</strong> (Cloudflare Worker) &mdash; relay WebSocket entre o Mini App e o daemon. Cuida de autenticação, limitação de taxa e gerenciamento de sessões</li>
   <li><strong>Mini App</strong> (embutido no broker) &mdash; frontend do Mini App do Telegram com o emulador de terminal xterm.js</li>
 </ul>
@@ -3733,7 +3733,7 @@ ${callout('info', 'Criptografia de Ponta a Ponta', 'O broker é um relay transpa
 <ul>
   <li><strong>Conta na Cloudflare</strong> &mdash; o plano gratuito basta para uso pessoal</li>
   <li><strong>Um bot do Telegram</strong> &mdash; criado pelo <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a></li>
-  <li><strong>aidaemon instalado e rodando</strong> &mdash; com o canal do Telegram configurado (<a href="/telegram">guia de configuração do Telegram</a>)</li>
+  <li><strong>AIDaemon instalado e rodando</strong> &mdash; com o canal do Telegram configurado (<a href="/telegram">guia de configuração do Telegram</a>)</li>
   <li><strong>Node.js 20+</strong> e <strong>npm</strong> &mdash; para a <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">CLI wrangler</a></li>
 </ul>
 
@@ -3804,7 +3804,7 @@ ${callout('danger', 'Proteja a Sua Chave de Assinatura', 'A <code>SESSION_SIGNIN
 <p>Lista completa dos segredos disponíveis:</p>
 ${configTable([
   ['SESSION_SIGNING_KEY', 'string', '&mdash;', 'Obrigatório. Assina os tokens de autenticação. Gere com <code>openssl rand -base64 32</code>'],
-  ['TELEGRAM_BOT_TOKEN', 'string', '&mdash;', 'Obrigatório. Token do bot obtido com o @BotFather. Deve corresponder ao token na sua configuração do aidaemon'],
+  ['TELEGRAM_BOT_TOKEN', 'string', '&mdash;', 'Obrigatório. Token do bot obtido com o @BotFather. Deve corresponder ao token na sua configuração do AIDaemon'],
   ['ADMIN_API_KEY', 'string', '&mdash;', 'Opcional. Protege os endpoints de administração (gerenciamento de usuários, substituição de cotas)'],
   ['BILLING_WEBHOOK_SECRET', 'string', '&mdash;', 'Opcional. Segredo HMAC para a verificação da assinatura do webhook de cobrança'],
 ])}
@@ -3821,8 +3821,8 @@ Current Deployment ID: abc12345-...`, 'text', 'deploy output')}
 
 ${callout('info', 'Migração do Durable Object', 'A primeira implantação cria automaticamente a migração do Durable Object para <code>UserSessionStore</code>. Não são necessárias etapas manuais de migração.')}
 
-<h2>Passo 5 &mdash; Configure o aidaemon</h2>
-<p>Aponte o seu daemon do aidaemon para o seu broker auto-hospedado. Atualize o seu <code>config.toml</code>:</p>
+<h2>Passo 5 &mdash; Configure o AIDaemon</h2>
+<p>Aponte o seu daemon do AIDaemon para o seu broker auto-hospedado. Atualize o seu <code>config.toml</code>:</p>
 
 ${codeBlock(`[terminal]
 web_app_url = "https://terminal.example.com"
@@ -3834,13 +3834,13 @@ export AIDAEMON_TERMINAL_BROKER_URL="wss://terminal.example.com/v1/ws/daemon"`, 
 
 <p>Outras substituições que o daemon lê: <code>AIDAEMON_TERMINAL_BRIDGE_ENABLED</code> (ou <code>[terminal] bridge_enabled</code>, padrão true), <code>AIDAEMON_TERMINAL_DAEMON_TOKEN</code>, <code>AIDAEMON_TERMINAL_USER_ID</code>, <code>AIDAEMON_TERMINAL_DEVICE_ID</code> e <code>AIDAEMON_TERMINAL_SHELL</code>.</p>
 
-<p>Reinicie o aidaemon depois de alterar a configuração para que os novos valores entrem em vigor.</p>
+<p>Reinicie o AIDaemon depois de alterar a configuração para que os novos valores entrem em vigor.</p>
 
 <h2>Passo 6 &mdash; Configure o Telegram</h2>
 <p>Como você configura o Telegram depende de como inicia o terminal:</p>
 
 <h3>Pelo Comando /terminal (Botões Inline)</h3>
-<p>Se você usa o comando <code>/terminal</code> no chat do seu bot, a URL do Mini App vem de <code>web_app_url</code> no seu <code>config.toml</code>. Nenhuma alteração no BotFather é necessária &mdash; a URL do botão inline é definida automaticamente pelo aidaemon.</p>
+<p>Se você usa o comando <code>/terminal</code> no chat do seu bot, a URL do Mini App vem de <code>web_app_url</code> no seu <code>config.toml</code>. Nenhuma alteração no BotFather é necessária &mdash; a URL do botão inline é definida automaticamente pelo AIDaemon.</p>
 
 <h3>Pelo Botão de Menu</h3>
 <p>Se você quer o terminal acessível como um botão de menu permanente no seu bot:</p>
@@ -3869,12 +3869,12 @@ ${codeBlock(`{
 <h3>2. Teste o Mini App</h3>
 <p>Envie <code>/terminal</code> ao seu bot no Telegram. O Mini App deve abrir e mostrar a interface do terminal.</p>
 
-<h3>3. Verifique os Logs do aidaemon</h3>
-<p>Procure a conexão da ponte de terminal nos logs do aidaemon (<code>~/Library/Logs/aidaemon/stdout.log</code> no macOS, <code>~/.local/state/aidaemon/stdout.log</code> nos demais):</p>
+<h3>3. Verifique os Logs do AIDaemon</h3>
+<p>Procure a conexão da ponte de terminal nos logs do AIDaemon (<code>~/Library/Logs/aidaemon/stdout.log</code> no macOS, <code>~/.local/state/aidaemon/stdout.log</code> nos demais):</p>
 ${codeBlock(`INFO Connecting terminal bridge to broker
 INFO Terminal bridge connected`, 'text', 'aidaemon logs')}
 
-${callout('success', 'Tudo Pronto', 'Se a verificação de saúde retornar <code>"ok": true</code>, o Mini App abrir no Telegram e os logs do aidaemon mostrarem a conexão com o broker &mdash; o seu terminal auto-hospedado está totalmente operacional.')}
+${callout('success', 'Tudo Pronto', 'Se a verificação de saúde retornar <code>"ok": true</code>, o Mini App abrir no Telegram e os logs do AIDaemon mostrarem a conexão com o broker &mdash; o seu terminal auto-hospedado está totalmente operacional.')}
 
 <h2>Configuração de Cotas</h2>
 <p>O broker impõe cotas mensais por usuário para evitar abusos. Ele acompanha inícios de sessão, minutos ativos, bytes transferidos e frames WebSocket. Os limites do plano "free" padrão são generosos e mais que suficientes para uso pessoal.</p>
@@ -3905,8 +3905,8 @@ ${configTable([
 <table class="config-table">
 <thead><tr><th>Sintoma</th><th>Causa</th><th>Correção</th></tr></thead>
 <tbody>
-<tr><td>"Terminal bridge disabled" nos logs do aidaemon</td><td><code>daemon_ws_url</code> está mal configurado</td><td>Deve usar <code>wss://</code> (não <code>ws://</code>). O Cloudflare Workers exige TLS.</td></tr>
-<tr><td>O Mini App mostra "invalid session"</td><td>Token não corresponde</td><td>O <code>TELEGRAM_BOT_TOKEN</code> no broker deve corresponder exatamente ao token do bot no <code>config.toml</code> do seu aidaemon</td></tr>
+<tr><td>"Terminal bridge disabled" nos logs do AIDaemon</td><td><code>daemon_ws_url</code> está mal configurado</td><td>Deve usar <code>wss://</code> (não <code>ws://</code>). O Cloudflare Workers exige TLS.</td></tr>
+<tr><td>O Mini App mostra "invalid session"</td><td>Token não corresponde</td><td>O <code>TELEGRAM_BOT_TOKEN</code> no broker deve corresponder exatamente ao token do bot no <code>config.toml</code> do seu AIDaemon</td></tr>
 <tr><td>"Token signature mismatch"</td><td>Chave de assinatura ausente ou errada</td><td>Garanta que a <code>SESSION_SIGNING_KEY</code> esteja definida com <code>npx wrangler secret put</code></td></tr>
 <tr><td>A conexão WebSocket cai</td><td>Erro ou tempo limite do Worker</td><td>Verifique o painel da Cloudflare &rarr; Workers &amp; Pages &rarr; seu worker &rarr; Logs em busca de erros</td></tr>
 <tr><td>"daemon_auth_rate_limited"</td><td>Tentativas de conexão com falha demais</td><td>Espere 60 segundos, depois corrija o problema de autenticação e reconecte</td></tr>
