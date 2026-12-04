@@ -3634,6 +3634,7 @@ ${callout('info', 'Probes at runtime', 'With probes on, the agent can create, li
 
 <h2>Recent Release Highlights</h2>
 <ul>
+  <li><strong>v0.28.0</strong> &mdash; Teams of coding agents: when a lead hands work to other agents, the exchange is one card with a lane per agent, a shared board, and questions to you answered in one press; post-quantum key exchange on every connection (TLS, remote access including the web app, the Telegram terminal and the Kindle bridge); coding agents survive a daemon restart; steadier terminals; one consistent set of controls across the app</li>
   <li><strong>v0.27.3</strong> &mdash; Code conversations can work in their own git worktree (merge it, check it out, update it, or start a new conversation from another's branch); Settings shows how much of each coding agent's plan is left, and work goes around an agent whose plan is spent; SubQ as a chat provider and decision backend; a Paste key in the phone terminal; the new AIDaemon brand</li>
   <li><strong>v0.27.2</strong> &mdash; Antigravity CLI takes work handed to it on its own sign-in anywhere, including background work, now that Google's terms allow it; the warning about Google's terms is gone</li>
   <li><strong>v0.27.1</strong> &mdash; SSH over remote access: plain <code>ssh</code> from a paired computer reaches the daemon's computer, or straight into your terminals, with no open port; a message to a running coding-agent lead reaches it at once; peer reports carry their full findings; a resumed Claude Code run records its own cost</li>
